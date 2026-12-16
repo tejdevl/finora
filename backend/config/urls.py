@@ -58,3 +58,10 @@ urlpatterns += [
     path("api/reports/", Reports.as_view()),
     path("api/reports/export/", Reports.as_view(export=True)),
 ]
+
+from notifications.views import Inbox, CheckNow
+
+urlpatterns += [
+    path("api/notifications/", Inbox.as_view()),
+    path("api/notifications/check/", CheckNow.as_view()),
+]

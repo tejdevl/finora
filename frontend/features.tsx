@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import {
+  Bell,
   ArrowRight,
   ChartPie,
   CirclePlus,
@@ -16,6 +17,13 @@ import {
 import "./features.css";
 
 const tools = [
+  [
+    Bell,
+    "Smart notifications",
+    "Choose when to hear about budget limits and upcoming bills. Review income, savings milestones and account updates in a private inbox.",
+    "Budget alert",
+    "80% used",
+  ],
   [
     Landmark,
     "Bank account management",

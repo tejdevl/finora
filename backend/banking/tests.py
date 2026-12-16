@@ -19,6 +19,7 @@ from accounts.security import issue
 from transactions.models import Posting
 from .models import BankAccount, Statement
 from .review import suggest, money
+from notifications.models import Notification
 from .worker import extract, Invalid
 
 CSV = b"""Date,Description,Debit,Credit,Balance,Reference
@@ -152,6 +153,9 @@ class ImportTests(TransactionTestCase):
         payload["acknowledge"] = True
         self.assertEqual(self.confirm(payload).status_code, 201)
         self.assertEqual(self.confirm(payload).status_code, 200)
+        alerts = Notification.objects.for_user(self.user).filter(kind="statement")
+        self.assertEqual(alerts.filter(severity="success").count(), 1)
+        self.assertEqual(alerts.filter(severity="warning").count(), 1)
         self.assertEqual(Posting.objects.count(), 2)
 
     def test_overlap(self):
@@ -219,6 +223,7 @@ class ImportTests(TransactionTestCase):
                 self.confirm(payload)
         self.assertFalse(Statement.objects.exists())
         self.assertFalse(Posting.objects.exists())
+        self.assertEqual(Notification.objects.for_user(self.user).get().severity, "warning")
 
     def test_concurrent(self):
         payload = self.prepare()

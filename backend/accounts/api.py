@@ -19,6 +19,7 @@ from rest_framework.throttling import SimpleRateThrottle
 from rest_framework.views import APIView
 
 from .models import User, Profile, IncomeSource, LoginSession
+from notifications.events import emit
 from .security import COOKIE, clear, digest, issue
 
 pool = ThreadPoolExecutor(max_workers=2)
@@ -159,6 +160,8 @@ def replace_password(user, data):
     s.CharField(validators=[lambda p: validate_password(p, user)], trim_whitespace=False).run_validation(value)
     user.set_password(value)
     user.save(update_fields=["password"])
+    emit(user, "security", uuid4(), "Password changed",
+         "Your Finora password changed successfully. If this was unexpected, reset it immediately.", "important")
     LoginSession.objects.for_user(user).update(revoked=True)
     return clear()
 

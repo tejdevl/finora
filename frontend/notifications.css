@@ -1,0 +1,232 @@
+.alert-bell,
+.alert-bell button,
+.bar {
+  position: relative;
+}
+.alert-bell button b {
+  position: absolute;
+  right: -6px;
+  top: -3px;
+  background: #007955;
+  color: white;
+  border-radius: 20px;
+  font: 800 11px/19px "Manrope Variable";
+  min-width: 19px;
+  padding-inline: 4px;
+}
+.alert-menu {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 10px);
+  right: 0;
+  width: min(350px, 90vw);
+  max-height: 70vh;
+  overflow: auto;
+  box-shadow: 0 18px 48px #001e3230;
+  padding: 18px;
+}
+.alert-menu a,
+.notice-tools,
+.notice-tools a,
+.alert-prefs label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.alert-menu a {
+  padding: 13px 0;
+  border-top: 1px solid var(--edge);
+  font-size: 14px;
+  font-weight: 750;
+}
+.alert-menu strong {
+  display: block;
+  margin-bottom: 14px;
+}
+.alert-menu small {
+  display: block;
+  margin-top: 4px;
+  color: var(--text);
+}
+.alert-menu a:last-child,
+.notice-tools a {
+  color: var(--accent);
+  font-weight: 800;
+}
+.alert-menu a:last-child {
+  padding-bottom: 0;
+}
+.notice-icon {
+  flex: none;
+  color: var(--accent);
+  background: var(--mint);
+}
+.notice-icon.warning {
+  color: #905409;
+  background: #fff1cd;
+}
+.notice-icon.important {
+  color: #9e3345;
+  background: #ffe5eb;
+}
+.inbox {
+  overflow-wrap: anywhere;
+}
+.notice-tools {
+  flex-wrap: wrap;
+}
+.inbox h2,
+.notice-tools a {
+  margin-right: auto;
+}
+.inbox button,
+.inbox input,
+.inbox select {
+  width: auto;
+  max-width: 100%;
+  min-width: 0;
+  height: auto;
+  min-height: 38px;
+  border-radius: 11px;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 8px 12px;
+  border: 1px solid var(--edge);
+  font: 700 13px "Manrope Variable";
+  margin: 0;
+  gap: 6px;
+}
+.inbox button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.inbox button[aria-pressed="true"],
+.inbox button.btn {
+  background: #007955;
+  color: white;
+}
+.inbox input[type="search"] {
+  flex: 1 1 140px;
+  font-size: 16px;
+  font-weight: 500;
+  background: var(--bg);
+}
+.alert-list,
+.alert-prefs {
+  margin-top: 16px;
+  padding: 0;
+  overflow: hidden;
+}
+.alert-prefs,
+.alert-list > .notice-tools,
+.alert-list article {
+  padding: 18px clamp(12px, 2vw, 24px);
+}
+.alert-list form.notice-tools {
+  padding-top: 0;
+}
+.alert-list article {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 16px;
+  border-top: 1px solid var(--edge);
+}
+.alert-list article.fresh {
+  background: color-mix(in srgb, var(--mint) 37%, var(--paper));
+  box-shadow: inset 3px 0 var(--accent);
+}
+.alert-list small,
+.inbox p {
+  color: var(--text);
+  line-height: 1.65;
+}
+.inbox h3 {
+  margin: 5px 0;
+  font-size: 17px;
+}
+.inbox p {
+  margin: 6px 0 14px;
+}
+.alert-list article button {
+  background: transparent;
+}
+.alert-list .notice-tools,
+.alert-prefs label {
+  font-size: 13px;
+  font-weight: 700;
+}
+.alert-empty {
+  text-align: center;
+  padding: 30px 14px;
+  background: var(--bg);
+}
+.alert-empty svg {
+  color: var(--accent);
+}
+.alert-prefs > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.alert-prefs input {
+  min-height: auto;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+}
+.alert-prefs label {
+  flex-wrap: wrap;
+}
+@media (max-width: 800px) {
+  .alert-bell {
+    position: static;
+    margin-left: auto;
+  }
+  .alert-bell + button {
+    margin-left: 0;
+  }
+  .alert-menu {
+    top: 54px;
+  }
+  .bar:has(.alert-bell) {
+    column-gap: 6px;
+  }
+}
+@media (max-width: 560px) {
+  .inbox h2 {
+    width: 100%;
+    margin-bottom: 4px;
+  }
+  .inbox button {
+    font-size: 12px;
+    padding: 7px 9px;
+  }
+  .alert-list article {
+    display: block;
+  }
+  .alert-list article .notice-icon {
+    float: right;
+    width: 32px;
+    height: 32px;
+  }
+  .alert-list .notice-tools {
+    gap: 5px;
+  }
+  .alert-list article a {
+    width: 100%;
+    padding-block: 6px;
+  }
+  .alert-list select {
+    width: 100%;
+  }
+  .bar:has(.alert-bell) .btn svg {
+    display: none;
+  }
+}
+@media (min-width: 1001px) {
+  .features .grid > a:last-child:nth-child(3n + 1),
+  .tool-grid article:nth-last-child(2):nth-child(3n + 1) {
+    grid-column: 1/-1;
+  }
+}

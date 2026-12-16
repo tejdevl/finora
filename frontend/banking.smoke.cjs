@@ -455,6 +455,40 @@ const { randomUUID } = require("crypto");
     await click("Run report");
     await text("No activity recorded").waitFor();
     console.log("Reports filters, charts, table and downloads PASS");
+    await p.locator(".alert-bell button").click();
+    await p
+      .locator(".alert-menu")
+      .getByText(/Statement imported/)
+      .first()
+      .waitFor();
+    await click("View all notifications");
+    const inbox = p.locator(".inbox");
+    await inbox.locator("article").first().waitFor();
+    await click("Preferences");
+    await inbox.getByLabel("Budget threshold").selectOption("90");
+    await inbox.getByLabel("Remind me").selectOption("7");
+    for (const width of [1280, 768, 375, 320])
+      await layout(width, "notifications");
+    await click("Save preferences");
+    await text("Preferences saved.").waitFor();
+    await click("Check now");
+    await inbox.locator('[aria-pressed="true"]:enabled').waitFor();
+    await inbox.getByLabel("Notification type").selectOption("statement");
+    await inbox.getByLabel("Search notifications").fill("imported");
+    await inbox.getByRole("button", { name: "Search", exact: true }).click();
+    await click("Mark all read");
+    await p.getByLabel("Notifications, 0 unread").waitFor();
+    await inbox.getByRole("button", { name: "Read", exact: true }).click();
+    await inbox.getByRole("button", { name: "Mark unread" }).first().click();
+    await p.getByLabel("Notifications, 1 unread").waitFor();
+    await click("Unread (1)");
+    await inbox
+      .getByRole("button", { name: "Mark read", exact: true })
+      .waitFor();
+    p.once("dialog", (dialog) => dialog.accept());
+    await inbox.getByLabel("Delete Statement imported").click();
+    await text("No matching notifications").waitFor();
+    console.log("Notification workflow PASS");
     await p.locator('nav a[href="/features"]').click();
     await p.locator('.actions a[href="/dashboard"]').click();
     await p.locator('aside .active[href="/dashboard"]').waitFor();

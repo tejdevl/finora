@@ -1,4 +1,7 @@
+from functools import wraps
 import hashlib
+
+from notifications.events import emit
 import json
 import os
 import re
@@ -114,6 +117,26 @@ def summary(item):
     )
 
 
+def track_failure(handler):
+    # Outside confirm's atomic block so a failed import can roll back first.
+    @wraps(handler)
+    def wrapped(self, request, *args, **kwargs):
+        def failed():
+            if hasattr(self, "attempt"):
+                emit(request.user, "statement", self.attempt, "Statement import failed",
+                     "No entries were added by this attempt. Review the file and try again.", "warning")
+
+        try:
+            response = handler(self, request, *args, **kwargs)
+        except Exception:
+            failed()
+            raise
+        if response.status_code >= 400:
+            failed()
+        return response
+    return wrapped
+
+
 class Accounts(PrivateViewSet, Endpoint):
     queryset = BankAccount.objects.order_by("id")
     serializer_class = AccountSerializer
@@ -123,11 +146,17 @@ class Accounts(PrivateViewSet, Endpoint):
         return [UploadLimit()] if self.action == "extract" else []
 
     @action(detail=True, methods=["post"])
+    @track_failure
     def extract(self, request, pk=None):
         account = self.get_object()
         file = request.FILES.get("file")
         if not file:
             raise s.ValidationError("Missing file or request too large.")
+        digest = hashlib.sha256()
+        for chunk in file.chunks():
+            digest.update(chunk)
+        file.seek(0)
+        self.attempt = f"extract:{account.pk}:{digest.hexdigest()}"
         source = extract(file, request.data.get("password", ""))
         existing = (
             Statement.objects.for_user(request.user)
@@ -179,6 +208,7 @@ class Accounts(PrivateViewSet, Endpoint):
         return Response(self.preview(account, *self.unpack(request, account)))
 
     @action(detail=True, methods=["post"])
+    @track_failure
     @transaction.atomic
     def confirm(self, request, pk=None):
         # Same lock order as recurring writes. Serialize cross-account matches.
@@ -186,7 +216,11 @@ class Accounts(PrivateViewSet, Endpoint):
         account = get_object_or_404(
             self.get_queryset().select_for_update(), pk=self.get_object().pk
         )
+        self.attempt = f"confirm:{account.pk}:" + hashlib.sha256(
+            str(request.data.get("ticket", "")).encode()
+        ).hexdigest()
         source, options = self.unpack(request, account)
+        self.attempt = f"confirm:{account.pk}:" + source["digest"]
         previous = (
             Statement.objects.for_user(request.user)
             .filter(account=account, digest=source["digest"])
@@ -237,6 +271,8 @@ class Accounts(PrivateViewSet, Endpoint):
             ]
         )
         capture(owner, timezone.localdate())
+        emit(owner, "statement", f"success:{statement.pk}", "Statement imported",
+             f"{statement.count} postings added. Review your transactions in Banking.", "success")
         return Response(summary(statement), status=201)
 
 

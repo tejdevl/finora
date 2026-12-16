@@ -19,7 +19,7 @@ def annual(bill):
     return bill.amount * 365 / bill.days
 
 
-def payments(user, bills, groups, today):
+def payments(user, bills, groups, today, increases=None):
     # Recorded matches have precedence. Resolve all remaining slots together so
     # the same posting cannot satisfy two concurrent plans or adjacent dates.
     existing = Payment.objects.for_user(user).filter(
@@ -59,6 +59,8 @@ def payments(user, bills, groups, today):
                         candidates.append((abs(delta), not b.account_id, b.pk, due, p.pk, p))
                     elif -p.amount > (b.high or b.amount):
                         warnings.add(b.pk)
+                        if increases is not None:
+                            increases[b.pk] = p
     fresh = []
     for _, _, pk, due, pid, p in sorted(candidates):
         if pid not in used and due not in paid[pk]:

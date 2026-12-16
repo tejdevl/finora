@@ -1,4 +1,4 @@
-# Finora · Phase 8
+# Finora · Phase 9
 
 Personal finance workspace with email sign-in, a private profile and optional financial onboarding. [Register](http://127.0.0.1:5173/register) or [sign in](http://127.0.0.1:5173/login). The public landing page is illustrative. Authenticated dashboards have no invented balances. Import and review synthetic statements in [Banking](http://127.0.0.1:5173/dashboard/banking). Open [Income Analysis](http://127.0.0.1:5173/dashboard/income) or [Categories](http://127.0.0.1:5173/dashboard/categories) to review posted transactions.
 
@@ -6,7 +6,7 @@ See [API.md](API.md) for session rotation, request formats, onboarding fields an
 
 ## Phase 5.1 · Features and navigation
 
-Open [Features](http://127.0.0.1:5173/features) from the main navigation or either Features link on the homepage. All ten available tools use static, illustrative previews. Get Started opens registration with the existing redirect for signed-in users. Dashboard requires a session. The account shortcut opens Profile when signed in and shows the current account page during setup or account management.
+Open [Features](http://127.0.0.1:5173/features) from the main navigation or either Features link on the homepage. All eleven available tools use static, illustrative previews. Get Started opens registration with the existing redirect for signed-in users. Dashboard requires a session. The account shortcut opens Profile when signed in and shows the current account page during setup or account management.
 
 React Router handles browser history. Page changes reset scroll to the top, including Back and Forward. Motion respects the reduced-motion setting. On deployment serve index.html for client routes including /features and /dashboard/* while keeping /api/ routed to Django. No new dependencies or migrations are needed.
 
@@ -56,7 +56,7 @@ Put the generated key in DJANGO_SECRET_KEY and the role password in PGPASSWORD i
 ~~~powershell
 .\.venv\Scripts\python manage.py migrate
 .\.venv\Scripts\python manage.py makemigrations --check
-.\.venv\Scripts\python manage.py test
+.\.venv\Scripts\python manage.py test --keepdb
 .\.venv\Scripts\python manage.py runserver 127.0.0.1:8001
 ~~~
 
@@ -83,7 +83,7 @@ For deployment require HTTPS, SECURE_COOKIES=true, a random secret, explicit hos
 
 - frontend/main.tsx contains React Router routes, shared navigation, theme and page components. account.tsx owns the protected forms and session provider. The Phase 1 chart is unused. api.ts isolates HTTP calls. Theme preference alone is stored locally.
 - backend/config owns settings and URL routing. Use slash-terminated JSON endpoints under /api/, snake_case keys, decimal strings and standard HTTP status codes. DRF defaults to JWT authentication backed by revocable database sessions. Health is public. Keep CSRF protection for writes and allow only explicit CORS origins.
-- accounts defines User, PrivateRecord and PrivateViewSet. banking owns accounts, imports, the parser worker and review rules. transactions defines MoneyField and signed postings. intelligence owns private decisions, rules, receipts and monthly reports. budgets owns virtual spending limits, monthly overrides and suggestion dismissals. goals owns virtual savings and dated allocations. recurring owns schedules, review decisions and payment matches. reports assembles read-only reports and private downloads. Remaining app packages reserve analytics and notifications. Machine learning remains deferred.
+- accounts defines User, PrivateRecord and PrivateViewSet. banking owns accounts, imports, the parser worker and review rules. transactions defines MoneyField and signed postings. intelligence owns private decisions, rules, receipts and monthly reports. budgets owns virtual spending limits, monthly overrides and suggestion dismissals. goals owns virtual savings and dated allocations. recurring owns schedules, review decisions and payment matches. reports assembles read-only reports and private downloads. notifications owns the private inbox, preferences, event keys and scheduled checks. The analytics package remains reserved. Machine learning remains deferred.
 - Keep private files under backend/private outside static assets. No media route is mounted. Restrict filesystem access with OS permissions or Windows ACLs. Only synthetic data belongs in this development workspace.
 
 ## Financial invariants
@@ -99,7 +99,7 @@ From backend run the following commands. ReportLab is required at runtime for re
 .\.venv\Scripts\python manage.py migrate
 .\.venv\Scripts\python manage.py check --database default
 .\.venv\Scripts\python manage.py makemigrations --check --dry-run
-.\.venv\Scripts\python manage.py test
+.\.venv\Scripts\python manage.py test --keepdb
 ~~~
 
 Restart Django after upgrading. In frontend run npm.cmd ci and npm.cmd run build. With both servers running and Chrome installed, run npm.cmd run test:banking. This creates a random synthetic user and private sample postings in the local development database and signs out. Use a dedicated development database. Django tests use a separate test database.
@@ -182,3 +182,30 @@ Open [Reports](http://127.0.0.1:5173/dashboard/reports) after signing in. Instal
 - Downloads contain private descriptions. Keep them on a trusted device. The server generates files in memory and omits raw statements, separate reference fields, credentials, account number fields, profile details and internal IDs. Free-text descriptions can contain sensitive information. See API.md for limits. Queries and spreadsheet files run synchronously. The development rate limit uses a local cache.
 
 Phase 8 verification passed all 70 PostgreSQL tests, including eight report tests, database and migration checks, TypeScript and the production build. Chrome navigation and authenticated report layouts passed at 1280, 768, 375 and 320 px in both themes. The banking suite checked all four reporting periods, an account filter, chart rendering, a donut tooltip, pagination, search, print output and PDF, XLSX and CSV downloads. It leaves synthetic development records in PostgreSQL.
+
+## Phase 9 · Smart notifications
+
+Open [Notifications](http://127.0.0.1:5173/dashboard/notifications) or use the signed-in bell. It checks the four latest unread alerts every 45 seconds while visible and refreshes on opening and inbox actions. Open the center to search, filter, mark read or unread, clear all unread flags or confirm individual deletions. Mark all read applies across filters. Preferences control future checks. Password changes and resets always generate a security notice. All alerts stay in Finora.
+
+### Running checks
+
+From backend with the existing development environment, apply the additive migration and run a single pass. Only run the last command when you intend to generate alerts for all active users. For one signed-in user, choose Check now in the center.
+
+~~~powershell
+.\.venv\Scripts\python manage.py migrate notifications
+.\.venv\Scripts\python manage.py check_notifications
+~~~
+
+For local periodic testing use Windows Task Scheduler with the absolute virtual environment python.exe as program, manage.py check_notifications as arguments, backend as working directory and an hourly trigger. In production run the same command hourly with the application service account and environment. An example cron entry for a Linux deployment follows. Adjust paths to match the deployment and monitor the exit code. No scheduler is installed automatically.
+
+~~~text
+5 * * * * cd /srv/finora/backend && .venv/bin/python manage.py check_notifications
+~~~
+
+- Statement extraction and confirmation failures, confirmed imports and password updates generate immediate events. Preview edits and requests denied before an owned import attempt do not. Repeated failures for the same file at the same stage are grouped. No filenames, raw merchant descriptions, account numbers or credentials enter the inbox.
+- Other rules run on scheduled or explicit checks using Asia/Kolkata dates. Choose a 70%, 80% (default) or 90% alert for each effective budget. Spending above the limit, even a zero limit, has its own event. A first observation already over budget issues only the exceeded alert. This setting is independent of the budget page progress colors.
+- The current and previous months use Income Analysis salary candidates and unlinked income keywords. Review possible income before confirming. The previous month gets one recorded summary when there is evidence. Unusual spending means current classified expenses reach at least 150% of a positive average over the last three calendar months. Skip comparisons unless each owned account has boundary postings in every historical month. Coverage is still an estimate.
+- Enable reminders on the individual recurring plan as well as in preferences. One reminder per unmatched occurrence is eligible from 1, 3 (default) or 7 days before through the due date. Missing matches never establish nonpayment. A larger matching subscription debit or a possible out-of-range debit can trigger review. Active savings goals get deadline reminders within seven days. Each reached quarter of a non-archived goal is recorded once, including thresholds already reached on the first check.
+- Alerts are snapshots. Corrections, later imports and changes to preferences do not rewrite history. An offline scheduler may miss short-lived conditions. Checks process one owner at a time and load financial history in memory. Plan for this on large ledgers. Repeated or concurrent checks share stable per-owner event keys. Deletion clears the message and title and retains a hidden deduplication record. No external delivery or background transfers occur.
+
+Phase 9 verification passed all 78 PostgreSQL tests, Django checks, migration checks, TypeScript, the Vite build and both Chrome suites. The authenticated smoke test opens the dropdown, updates preferences, runs checks, searches, changes read status and confirms deletion. It checks inbox layouts in both themes at 1280, 768, 375 and 320 px and leaves synthetic development records behind.

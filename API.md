@@ -1,4 +1,4 @@
-# Finora API · Phase 8
+# Finora API · Phase 9
 
 ## Authentication
 
@@ -164,3 +164,23 @@ POST JSON to /api/reports/ for analysis or /api/reports/export/ for a file. Both
 - Rows include date, account label, description, signed amount, category, counted and uncertain. Linked income appears once. Excluded rows remain bank movements. The ten highest merchant groups use expense rows only. Budget summaries take precedence over detail rows. Goals are current snapshots. Recurring matched debits and monthly and annual estimates are distinct.
 - Export requires file equal to pdf, xlsx or csv. The response is a binary attachment. It repeats the report filters, currency, coverage notices and comparison dates. Client search and pagination have no effect on download contents.
 - A user can make 30 combined requests per minute. Selected and previous periods together allow up to 10,000 postings and 10,000 receipts. Other limits are 500 accounts, 500 rules, 500 goals, 10,000 allocations across goal history and 500 active plans. PDF allows at most 2,000 combined transactions and contribution entries and 250,000 transaction description characters. Use CSV or XLSX for larger exports. Errors use 400 for invalid or excessive requests, 403 for authentication or CSRF, 404 for unavailable accounts and 429 for throttling.
+
+## Phase 9 · Notifications
+
+All endpoints require the existing authenticated bearer session. POST also requires CSRF and a JSON object. Responses are private and no-store. GET and POST to /api/notifications/ share a 90 requests per minute per-user limit.
+
+- GET returns unread count in unread and the latest four unread items in items. Each item has id, kind, severity (info, success, warning or important), title, message, created (timestamp), read and a server-selected relative link. No owner or event key is returned.
+- POST returns the current filtered page with items, page (one-based, clamped), total, global unread and settings. Newest first, ten items per page. Optional filters are search (up to 100 characters across title and message), status (all, unread, read), kind (all or a notification type) and page.
+- Supply action list to query, read or unread with id to change an item, all to mark the entire inbox read, delete with id and literal confirm true to delete, or preferences with the complete settings object to replace preferences. Security is a filterable kind and cannot be switched off. Other kinds match the Boolean fields below. All toggles default on.
+- POST /api/notifications/check/ with {} runs the same rules as check_notifications for the caller only and returns created (new alert count). Limit three per minute per user. The polling endpoint never runs financial checks.
+- Invalid input returns 400, unauthenticated or CSRF failures 403, unavailable items 404 and throttling 429.
+
+~~~json
+{"action":"list","kind":"payment","status":"unread","search":"expected","page":1}
+~~~
+
+~~~json
+{"action":"preferences","settings":{"budget":true,"threshold":80,"income":true,"payment":true,"days":3,"price":true,"milestone":true,"deadline":true,"statement":true,"summary":true,"spending":true}}
+~~~
+
+Allowed thresholds are 70, 80 and 90. Reminder lead times are 1, 3 and 7 days. See README.md for evidence windows and scheduling.

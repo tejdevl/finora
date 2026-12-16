@@ -1,6 +1,6 @@
 # Finora contributor rules
 
-- Keep Phase 8 limited to financial reports and downloads. Preserve recurring expenses, savings goals, navigation, budgets, categorization, income decisions and monthly analysis. Defer later phases. Preserve manual decisions and immutable postings. Keep analysis local and read-only until explicit user actions. Only public previews may show sample figures. Label all demo data and placeholders.
+- Keep Phase 9 limited to private in-app alerts and preferences. Preserve reports and downloads. Preserve recurring expenses, savings goals, navigation, budgets, categorization, income decisions and monthly analysis. Defer later phases. Preserve manual decisions and immutable postings. Keep analysis local and read-only until explicit user actions. Only public previews may show sample figures. Label all demo data and placeholders.
 - Read README.md for commands and financial invariants. Use Decimal, INR and Asia/Kolkata. Separate postings, forecasts and allocations.
 - Never use real statements, credentials or personal data in fixtures, logs or Git. Keep private storage outside public routes.
 - Inherit PrivateRecord and PrivateViewSet for owner-scoped resources. Raw ORM queries are unscoped. Use for_user for every read, including exports and aggregates. Derive owner from the authenticated request and validate related objects against the same owner. Test cross-user access and anonymous denial.
@@ -49,3 +49,10 @@
 - Reuse intelligence.analysis.summarize, scoped postings, budget resolution and usage, goal progress and recurring annual estimates. Keep Decimal until chart rendering. Do not sum rate percentages or add matches, forecasts, expected income or virtual allocations to actuals. Distinguish gaps, zero values and unavailable rates.
 - Derive downloads from the same report as the screen. Include filters, dates, INR and coverage. Keep user text literal in XLSX, neutralize formula prefixes in CSV, avoid markup evaluation in PDF and omit identifying metadata. Do not persist generated files or log financial details.
 - Run PostgreSQL, TypeScript, build and both Chrome suites per README. Cover custom and calendar boundaries, ownership, unverified activity, transfers, linked income, budget precedence, all download formats, formula injection, mobile tables and both themes. Keep ReportLab in runtime requirements.
+
+## Phase 9 · Notification safeguards
+
+- Keep delivery in-app. Use only authenticated, owner-scoped, CSRF-protected and throttled endpoints with no-store responses. Keep security events mandatory. Never copy raw statement content, account identifiers, filenames, secrets, free-form labels or external URLs into messages. Derive links from the server allowlist.
+- Reuse financial services, Decimal INR and Kolkata dates. Treat missing coverage as unknown. Do not create matches, receipts, postings, allocations or financial decisions from alert checks. Keep polling lightweight, single-flight and paused in background tabs.
+- Preserve per-user locking, uniqueness and stable event keys across retries and deletion. Clear deleted content without allowing event regeneration. Emit success inside the source transaction and record failures after rollback. Keep scheduled execution idempotent and isolate failures per owner. Log only aggregate counts.
+- Test permissions, CSRF, concurrent checks, alert thresholds, income evidence, reminders, milestones, snapshots, preferences and import rollback. Use a dedicated test database and manage.py test --keepdb. Never auto-drop an existing database. Repeat the README build and Chrome checks at all four widths in both themes with synthetic records only.

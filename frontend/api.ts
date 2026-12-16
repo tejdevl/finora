@@ -21,6 +21,8 @@ export async function call(
   retry = true,
 ): Promise<any> {
   const banking =
+    path === "notifications" ||
+    path === "notifications/check" ||
     path === "reports" ||
     path === "reports/export" ||
     path === "recurring" ||

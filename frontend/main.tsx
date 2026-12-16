@@ -32,6 +32,7 @@ import mark from "./mark.svg";
 import { getHealth } from "./api";
 import "@fontsource-variable/manrope";
 import "./style.css";
+import { AlertBell, NotificationCenter } from "./notifications";
 import { Features } from "./features";
 
 import {
@@ -107,6 +108,12 @@ const features = [
     "Compare periods, explore spending trends and download your report.",
     Files,
     "reports",
+  ],
+  [
+    "Smart notifications",
+    "Choose budget alerts and payment reminders, then review updates in one inbox.",
+    Bell,
+    "notifications",
   ],
 ] as const;
 
@@ -184,6 +191,7 @@ function Header() {
           <NavLink to="/features">Features</NavLink>
           <NavLink to="/dashboard">Dashboard</NavLink>
         </nav>
+        {user && <AlertBell key={user.email} />}
         <button
           aria-label="Toggle color theme"
           onClick={async () => {
@@ -433,20 +441,10 @@ function Dashboard() {
               </Suspense>
             }
           />
-          {sections.slice(9).map(([name]) => (
-            <Route
-              key={name}
-              path={name.toLowerCase()}
-              element={
-                <>
-                  <h2>{name}</h2>
-                  <article className="panel">
-                    Placeholder · {name} is planned for a later phase.
-                  </article>
-                </>
-              }
-            />
-          ))}
+          <Route
+            path="notifications"
+            element={<NotificationCenter key={user?.email} />}
+          />
           <Route
             path="*"
             element={<Link to="/dashboard">Return to overview</Link>}
