@@ -1,0 +1,13 @@
+**/.env
+**/.env.*
+!**/.env.example
+.local/
+.venv/
+__pycache__/
+*.py[cod]
+*.sqlite3
+private/
+node_modules/
+dist/
+*.log
+*.tsbuildinfo
