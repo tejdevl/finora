@@ -20,7 +20,8 @@ export async function call(
   method = body ? "POST" : "GET",
   retry = true,
 ): Promise<any> {
-  const banking = path.startsWith("banking/");
+  const banking =
+    path.startsWith("banking/") || path.startsWith("intelligence/");
   const origin = account;
   const headers = new Headers();
   if (method !== "GET") {

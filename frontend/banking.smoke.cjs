@@ -10,6 +10,8 @@ const { randomUUID } = require("crypto");
     password = randomUUID() + "!Aa";
   let refresh = 0;
   p.on("response", (r) => {
+    if (r.status() === 429)
+      console.log("Rate limited", new URL(r.url()).pathname);
     if (r.url().endsWith("/refresh/") && r.ok()) refresh++;
   });
   try {
@@ -82,7 +84,11 @@ const { randomUUID } = require("crypto");
         "invalid,Ignore,,5",
         ...Array.from(
           { length: 20 },
-          (_, i) => "03/04/2026,Sample,," + (i + 1),
+          (_, i) =>
+            "03/04/2026," +
+            (i === 19 ? "Payroll Example" : "Sample") +
+            ",," +
+            (i + 1),
         ),
       ].join("\n"),
     );
@@ -95,6 +101,94 @@ const { randomUUID } = require("crypto");
     await click("Next rows");
     await click("Confirm import");
     await text("20 posted").waitFor();
+    await click("Income Analysis");
+    await p.getByLabel("Month", { exact: true }).fill("2026-04");
+    await text("Is this your salary for this month?").waitFor();
+    await click("Select Another Transaction");
+    await click("Cancel");
+    await click("Confirm");
+    await text("Salary · ₹20.00").waitFor();
+    p.once("dialog", (dialog) => dialog.accept());
+    await click("Remove");
+    await click("Reject");
+    await click("Select deposit");
+    const source = p.getByRole("combobox", { name: "Source" });
+    const id = await source
+      .locator("option")
+      .filter({ hasText: "Payroll Example" })
+      .getAttribute("value");
+    await source.selectOption(id);
+    await click("Save income");
+    await text("Salary · ₹20.00").waitFor();
+    await click("Add income");
+    await p.getByLabel("Amount in INR").fill("56.70");
+    await p
+      .getByLabel("Description", { exact: true })
+      .fill("Synthetic project");
+    await click("Save income");
+    await text("Freelance · ₹56.70").waitFor();
+    await p
+      .getByRole("combobox", { name: "Bank account" })
+      .selectOption({ index: 1 });
+    await text(
+      "External entries are hidden by this filter. Salary counts only after confirmation.",
+    ).waitFor();
+    await p.getByRole("combobox", { name: "Bank account" }).selectOption("0");
+    await text("Freelance · ₹56.70").waitFor();
+    for (const page of ["income", "categories"]) {
+      if (page === "categories") {
+        await p.locator(".review-note a").click();
+        await p.getByLabel("Contains").fill("corrected");
+        await click("Save rule");
+        await text("Remove rule").waitFor();
+        const field = p
+          .locator(".entry")
+          .filter({ hasText: "Corrected example" })
+          .locator("select");
+        await field.selectOption("Bills");
+        await p
+          .locator(".entry")
+          .getByText(/Manual correction/)
+          .waitFor();
+        await click("Reanalyze");
+        await p
+          .locator(".entry")
+          .getByText(/Manual correction/)
+          .waitFor();
+        if ((await field.inputValue()) !== "Bills")
+          throw Error("correction lost");
+      }
+      for (const width of [1280, 768, 375]) {
+        await p.setViewportSize({ width, height: 840 });
+        if (width === 768) await p.getByLabel("Toggle color theme").click();
+        if (
+          (await p.evaluate(() => document.documentElement.scrollWidth)) > width
+        ) {
+          throw Error("overflow");
+        }
+        console.log(page, width, "ok");
+      }
+    }
+    await p.locator(".review-note a").click();
+    await text("Salary · ₹20.00").waitFor();
+    await p
+      .locator(".entry")
+      .filter({ hasText: "Freelance" })
+      .getByRole("button", { name: "Edit" })
+      .click();
+    await p.getByLabel("Amount in INR").fill("60.80");
+    await click("Save income");
+    await text("Freelance · ₹60.80").waitFor();
+    await p.getByLabel("Month", { exact: true }).fill("2026-05");
+    await click("Enter Manually");
+    await p.getByLabel("Amount in INR").fill("123.45");
+    await p
+      .getByLabel("Description", { exact: true })
+      .fill("Synthetic external salary");
+    await click("Save income");
+    await text("Salary · ₹123.45").waitFor();
+    await p.getByLabel("Month", { exact: true }).fill("2026-04");
+    await text("Salary · ₹20.00").waitFor();
     await click("Sign out");
     await p.waitForURL("**/login");
     console.log("PASS");

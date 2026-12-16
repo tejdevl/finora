@@ -249,10 +249,19 @@ class History(Endpoint):
 
 class Ledger(Endpoint):
     def get(self, request):
-        postings = Posting.objects.for_user(request.user).order_by("-date", "-id")
+        from intelligence.analysis import postings_for
+        from intelligence.rules import classified
+        from intelligence.models import Income
+
+        postings = postings_for(request.user).order_by("-date", "-id")[:100]
+        links = {
+            i.posting_id: "Salary" if i.kind == "Salary" else "Other Income"
+            for i in Income.objects.for_user(request.user).filter(posting__in=postings)
+        }
         return Response(
             [
                 dict(
+                    category=links.get(p.pk, p.category),
                     account=p.statement.account_id,
                     statement=p.statement_id,
                     line=p.line,
@@ -262,6 +271,6 @@ class Ledger(Endpoint):
                     amount=str(p.amount),
                     balance=str(p.balance) if p.balance is not None else None,
                 )
-                for p in postings.select_related("statement")[:100]
+                for p in classified(request.user, postings)
             ]
         )

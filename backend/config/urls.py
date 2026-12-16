@@ -33,3 +33,9 @@ urlpatterns += router.urls + [
     path("api/banking/history/", History.as_view()),
     path("api/banking/postings/", Ledger.as_view()),
 ]
+
+from intelligence.views import Analysis
+
+urlpatterns += [
+    path("api/intelligence/<str:period>/<int:account>/", Analysis.as_view()),
+]

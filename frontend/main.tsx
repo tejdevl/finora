@@ -1,6 +1,6 @@
 import { createRoot } from "react-dom/client";
 import { BrowserRouter, Link, NavLink, Routes, Route } from "react-router-dom";
-import { useState, useEffect } from "react";
+import { lazy, Suspense, useState, useEffect } from "react";
 import {
   Moon,
   Sun,
@@ -36,12 +36,23 @@ import {
 } from "./account";
 import { Banking } from "./banking";
 import { call } from "./api";
+const InsightsPage = lazy(() =>
+  import("./insights").then((m) => ({ default: m.Insights })),
+);
+function Insights(props: { categories?: boolean }) {
+  return (
+    <Suspense fallback={<p role="status">Loading analysis…</p>}>
+      <InsightsPage {...props} />
+    </Suspense>
+  );
+}
+
 const sections = [
   ["Overview", LayoutDashboard],
   ["Banking", Landmark],
   ["Transactions", ArrowLeftRight],
-  ["Intelligence", Sparkles],
-  ["Analytics", ChartNoAxesCombined],
+  ["Income Analysis", Sparkles],
+  ["Categories", ChartNoAxesCombined],
   ["Budgets", ChartPie],
   ["Goals", Target],
   ["Recurring", Repeat],
@@ -59,7 +70,7 @@ const features = [
     "Spending insights",
     "See where your money goes with category breakdowns and monthly trends.",
     ChartNoAxesCombined,
-    "analytics",
+    "income",
   ],
   [
     "Smart budgets",
@@ -294,7 +305,13 @@ function Dashboard() {
           <NavLink
             key={name}
             end={name !== "Banking"}
-            to={n ? "/dashboard/" + name.toLowerCase() : "/dashboard"}
+            to={
+              name === "Income Analysis"
+                ? "/dashboard/income"
+                : n
+                  ? "/dashboard/" + name.toLowerCase()
+                  : "/dashboard"
+            }
           >
             <Icon size={19} />
             {name}
@@ -335,7 +352,11 @@ function Dashboard() {
           />
           <Route path="banking/*" element={<Banking />} />
           <Route path="transactions" element={<Banking ledger />} />
-          {sections.slice(3).map(([name]) => (
+          <Route path="income" element={<Insights />} />
+          <Route path="categories" element={<Insights categories />} />
+          <Route path="analytics" element={<Insights />} />
+          <Route path="intelligence" element={<Insights />} />
+          {sections.slice(5).map(([name]) => (
             <Route
               key={name}
               path={name.toLowerCase()}

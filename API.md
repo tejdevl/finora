@@ -1,4 +1,4 @@
-# Finora API · Phase 3
+# Finora API · Phase 4
 
 ## Authentication
 
@@ -49,5 +49,27 @@ Map distinct date and description columns plus debit and/or credit, or amount wi
 
 Review returns normalized rows, count, ready, checks, warnings, opening, closing and revision. Corrections use mapped field names. Auto imports valid unmatched rows. Equal calendar date and signed amount within the account or preview trigger review. Up to three existing descriptions and references are shown. Choose keep for a separate posting, skip for an existing match or exclude to omit a line and interrupt running reconciliation. Review again after changes. No preview writes a posting.
 
-- POST accounts/{id}/confirm/ repeats ticket and identical options plus revision and boolean acknowledge (required true for warnings). The server locks the account, recomputes matches and checks the authenticated revision. A stale preview returns 409. Invalid, expired or unresolved previews return 400. Success returns 201 with summary. Same-account replay by SHA-256 returns 200 with the original summary. No automatic merging or income classification occurs.
-- GET history/ lists confirmed summaries newest first with id, account, created, format, count and warnings. GET postings/ returns the latest 100 rows by date and ID with account, statement, line, date, description, reference, signed amount and optional balance. Monetary values are INR strings. Format timestamps in Asia/Kolkata.
+- POST accounts/{id}/confirm/ repeats ticket and identical options plus revision and boolean acknowledge (required true for warnings). The server locks the account, recomputes matches and checks the authenticated revision. A stale preview returns 409. Invalid, expired or unresolved previews return 400. Success returns 201 with summary. Same-account replay by SHA-256 returns 200 with the original summary. Category rules run on read. Confirmation alone never creates an income record.
+- GET history/ lists confirmed summaries newest first with id, account, created, format, count and warnings. GET postings/ returns the latest 100 rows by date and ID with category, account, statement, line, date, description, reference, signed amount and optional balance. Monetary values are INR strings. Format timestamps in Asia/Kolkata.
+
+## Monthly intelligence
+
+Use GET and POST /api/intelligence/{YYYY-MM}/{account}/ with private authentication, no-store and the same CSRF header on writes. Use 0 for all accounts or an owned bank account ID. Account selects a report view. Decisions belong to the user across accounts. All amounts are INR decimal strings. GET is read-only and recomputes current classifications.
+
+GET returns month, accounts, totals (salary, other, income, expenses, savings, deposits, withdrawals), rate (percentage string or null), spending by category, gaps (account aliases), previous (month, totals, gaps), rows, records, salary_set, candidates, rules, credit, debit and kinds. Rows include posting id, account, date, description, amount, category, reason, counted, uncertain, manual, linked, eligible and rejected. Candidates add confidence and reasons. A candidate requires explicit confirmation to count as salary. Records contain id, posting or null, date, amount, description and kind.
+
+POST accepts one JSON action and returns a saved boolean. Refetch GET after success. Validation failures return 400. Missing owned resources return 404 or a generic invalid deposit error. Never supply owner. Writes serialize on the authenticated user.
+
+~~~json
+{"action":"decision","posting":12,"category":"Food"}
+{"action":"decision","posting":13,"rejected":true}
+{"action":"rule","keyword":"example cafe","direction":"debit","category":"Food"}
+{"action":"remove_rule","id":1}
+{"action":"income","kind":"Salary","posting":13}
+{"action":"income","kind":"Freelance","description":"Synthetic project","date":"2026-04-10","amount":"120.50"}
+{"action":"remove_income","id":2}
+~~~
+
+- decision accepts a direction-compatible category from credit or debit, an empty string to return to automatic classification, and an optional rejected boolean for salary suggestions. Remove a linked receipt before editing its category.
+- rule matches a literal case-insensitive substring (2–80 characters) for credit or debit. Reusing a direction and keyword replaces that rule across all months.
+- income creates a receipt or replaces one in the selected month when id is included. Send the full replacement. Kinds are Salary, Freelance, Business, Rent, Interest, Gift and Other. For linked credits supply posting and optional description. For external payments omit posting and provide description, date and positive amount with up to two decimal places. Only one salary per month and one receipt per posting are allowed. See README for duplicate handling.

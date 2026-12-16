@@ -29,6 +29,7 @@ type Entry = {
   warnings: string[];
 };
 type Posting = {
+  category: string;
   statement: number;
   account: number;
   line: number;
@@ -349,7 +350,12 @@ export function Banking({ ledger = false }: { ledger?: boolean }) {
                 <strong>{p.description}</strong>
                 <p>
                   {p.date} · {find(p.account)} · Import #{p.statement}, line{" "}
-                  {p.line} {p.reference}
+                  {p.line} {p.reference} ·{" "}
+                  <Link
+                    to={"/dashboard/categories?month=" + p.date.slice(0, 7)}
+                  >
+                    {p.category}
+                  </Link>
                 </p>
               </div>
               <b>{rupees(p.amount)}</b>

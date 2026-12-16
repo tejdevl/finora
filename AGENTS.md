@@ -1,6 +1,6 @@
 # Finora contributor rules
 
-- Keep Phase 3 limited to bank accounts, ingestion, review and posting. Defer categorization, salary detection and analytics. Only public previews may show sample figures. Label all demo data and placeholders.
+- Keep Phase 4 limited to categorization, income decisions and monthly analysis. Defer budgets and goals. Preserve manual decisions and immutable postings. Keep analysis local and read-only until explicit user actions. Only public previews may show sample figures. Label all demo data and placeholders.
 - Read README.md for commands and financial invariants. Use Decimal, INR and Asia/Kolkata. Separate postings, forecasts and allocations.
 - Never use real statements, credentials or personal data in fixtures, logs or Git. Keep private storage outside public routes.
 - Inherit PrivateRecord and PrivateViewSet for owner-scoped resources. Raw ORM queries are unscoped. Use for_user for every read, including exports and aggregates. Derive owner from the authenticated request and validate related objects against the same owner. Test cross-user access and anonymous denial.
