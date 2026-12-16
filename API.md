@@ -1,4 +1,4 @@
-# Finora API · Phase 4
+# Finora API · Phase 5
 
 ## Authentication
 
@@ -73,3 +73,28 @@ POST accepts one JSON action and returns a saved boolean. Refetch GET after succ
 - decision accepts a direction-compatible category from credit or debit, an empty string to return to automatic classification, and an optional rejected boolean for salary suggestions. Remove a linked receipt before editing its category.
 - rule matches a literal case-insensitive substring (2–80 characters) for credit or debit. Reusing a direction and keyword replaces that rule across all months.
 - income creates a receipt or replaces one in the selected month when id is included. Send the full replacement. Kinds are Salary, Freelance, Business, Rent, Interest, Gift and Other. For linked credits supply posting and optional description. For external payments omit posting and provide description, date and positive amount with up to two decimal places. Only one salary per month and one receipt per posting are allowed. See README for duplicate handling.
+
+## Monthly budgets
+
+GET and POST /api/budgets/{YYYY-MM}/ use private bearer authentication, no-store and CSRF on writes. The month is an Asia/Kolkata calendar month, years 0002 through 9998. All accounts are included. Amounts are INR decimal strings. The owner comes only from authentication.
+
+GET returns month, expenses, spending by category, observed, incomplete, categories, items, summary, history, confirmed, copyable, skipped, suggestions and dismissed. History contains the three prior snapshots with month, expenses, spending, observed and incomplete. Coverage is estimated from posting dates. Confirmed includes only explicitly recorded receipts for the selected month. Suggestions include category, average and proposed limit. See README for the income cap and missing-month rules.
+
+Each item includes category, recurring (whether the effective amount comes from a series), series (underlying amount or null), limit, spent, remaining, overspent, percent (null for a zero limit) and warning (0, 75, 90 or 100). Summary is null without budgets. Otherwise it includes the same usage fields plus overall, outside, daily and pace. Overall excludes category limits from aggregation. Without it, outside reports expenses in unbudgeted categories. Daily is null after month end. Pace is null before month start.
+
+POST one action per request. Examples use synthetic values.
+
+~~~json
+{"action":"create","category":"Overall","limit":"20000.00","recurring":true}
+{"action":"edit","category":"Overall","limit":"0.00"}
+{"action":"delete","category":"Overall","recurring":true}
+{"action":"copy"}
+{"action":"dismiss","category":"Food"}
+{"action":"restore","category":"Food"}
+{"action":"reset","category":"Food"}
+~~~
+
+- Choose Overall or a Phase 4 spending category from categories. Create also accepts a customized suggestion. Limits are nonnegative strings with up to 16 whole digits and two decimal places. Duplicate creates and edits or deletions without a matching effective limit return 400.
+- Recurring defaults to false. A monthly override or skip takes precedence over the latest series event on or before the month. Reset removes the monthly override or skip. A recurring edit or deletion replaces the selected month's series event and clears its override. Later events and other monthly overrides remain independent.
+- Copy fills missing limits from the previous effective plan for this month only. Dismiss hides a suggestion for this month. Restore clears that dismissal. Writes serialize on the authenticated owner. Success returns a saved boolean. Refetch after changes. Validation returns 400, missing authentication or CSRF returns 403.
+- Phase 5 checks covered PostgreSQL CRUD, isolation, CSRF, zero limits, thresholds, new postings, corrections and suggestions plus the Chrome workflow. Requests recalculate on read and do not push changes to other tabs.

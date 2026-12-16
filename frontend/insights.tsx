@@ -45,25 +45,9 @@ type Report = {
 type Save = (fields: Record<string, unknown>) => Promise<boolean>;
 type Props = { data: Report; save: Save; account: string };
 
-const money = (value: string) => {
-  const [whole, fraction] = value.split(".");
-  return (
-    (whole.startsWith("-") ? "−" : "") +
-    "₹" +
-    BigInt(whole.replace("-", "")).toLocaleString("en-IN") +
-    "." +
-    fraction
-  );
-};
+import { money, currentMonth } from "./format";
 const options = (values: string[]) =>
   values.map((v) => <option key={v}>{v}</option>);
-const currentMonth = () =>
-  new Intl.DateTimeFormat("sv-SE", {
-    timeZone: "Asia/Kolkata",
-    year: "numeric",
-    month: "2-digit",
-  }).format(new Date());
-
 export function Insights({ categories = false }: { categories?: boolean }) {
   const [query, setQuery] = useSearchParams();
   const selected = query.get("month") || "";

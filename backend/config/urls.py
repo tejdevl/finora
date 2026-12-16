@@ -39,3 +39,7 @@ from intelligence.views import Analysis
 urlpatterns += [
     path("api/intelligence/<str:period>/<int:account>/", Analysis.as_view()),
 ]
+
+from budgets.views import Budgets
+
+urlpatterns += [path("api/budgets/<str:period>/", Budgets.as_view())]

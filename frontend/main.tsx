@@ -34,6 +34,7 @@ import {
   Profile,
   SignOut,
 } from "./account";
+import { Budgets } from "./budgets";
 import { Banking } from "./banking";
 import { call } from "./api";
 const InsightsPage = lazy(() =>
@@ -330,6 +331,7 @@ function Dashboard() {
             element={
               <>
                 <h2>Welcome{user?.name ? " back, " + user.name : ""}</h2>
+                <Budgets compact />
                 <article className="panel empty">
                   <i>
                     <Landmark />
@@ -356,7 +358,8 @@ function Dashboard() {
           <Route path="categories" element={<Insights categories />} />
           <Route path="analytics" element={<Insights />} />
           <Route path="intelligence" element={<Insights />} />
-          {sections.slice(5).map(([name]) => (
+          <Route path="budgets" element={<Budgets />} />
+          {sections.slice(6).map(([name]) => (
             <Route
               key={name}
               path={name.toLowerCase()}

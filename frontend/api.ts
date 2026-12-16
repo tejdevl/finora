@@ -21,7 +21,9 @@ export async function call(
   retry = true,
 ): Promise<any> {
   const banking =
-    path.startsWith("banking/") || path.startsWith("intelligence/");
+    path.startsWith("budgets/") ||
+    path.startsWith("banking/") ||
+    path.startsWith("intelligence/");
   const origin = account;
   const headers = new Headers();
   if (method !== "GET") {

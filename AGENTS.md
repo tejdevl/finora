@@ -1,6 +1,6 @@
 # Finora contributor rules
 
-- Keep Phase 4 limited to categorization, income decisions and monthly analysis. Defer budgets and goals. Preserve manual decisions and immutable postings. Keep analysis local and read-only until explicit user actions. Only public previews may show sample figures. Label all demo data and placeholders.
+- Keep Phase 5 limited to budgets on top of Phase 4 categorization, income decisions and monthly analysis. Defer goals and recurring expense detection. Preserve manual decisions and immutable postings. Keep analysis local and read-only until explicit user actions. Only public previews may show sample figures. Label all demo data and placeholders.
 - Read README.md for commands and financial invariants. Use Decimal, INR and Asia/Kolkata. Separate postings, forecasts and allocations.
 - Never use real statements, credentials or personal data in fixtures, logs or Git. Keep private storage outside public routes.
 - Inherit PrivateRecord and PrivateViewSet for owner-scoped resources. Raw ORM queries are unscoped. Use for_user for every read, including exports and aggregates. Derive owner from the authenticated request and validate related objects against the same owner. Test cross-user access and anonymous denial.
@@ -13,3 +13,10 @@
 - Use only generated synthetic fixtures. Install backend/requirements-test.txt for tests. Run npm.cmd run test:banking against disposable local development data with Chrome installed.
 - Treat signed previews as private data. Never log uploads, passwords, tables or tickets. Keep parsing bounded and local. Do not store raw files or infer categories from direction.
 - Preserve authenticated account binding, server revalidation, per-account locks, atomic confirmation and explicit duplicate decisions. Add synthetic regression tests for parser changes.
+
+## Phase 5 · Budget safeguards
+
+- Keep allocations virtual. Only save limits after an explicit action. Never write postings, receipts or forecasts from budget code. Resolve one effective limit per user, category and Kolkata month. Preserve other monthly overrides when a series changes.
+- Reuse Phase 4 classified expenses across owned accounts. Overall takes precedence over category allocations in summaries. Never sum both. Count confirmed Income rows only for the recommendation cap. Never assume missing months have zero spending.
+- Follow the authenticated Endpoint pattern for the aggregate API, with CSRF, scoped queries and atomic writes serialized on the user. Keep database uniqueness constraints and use additive migrations. Preserve zero limits separately from missing limits.
+- Repeat the README checks for edits. Phase 5 baseline was 42 passing PostgreSQL tests, successful TypeScript and Vite build and Chrome at 1280, 768 and 375 px. Test both themes, series exceptions, copy collisions, thresholds, isolation and fresh classification. Coverage is a posting-date heuristic and the browser test uses synthetic data only.

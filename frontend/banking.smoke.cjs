@@ -189,6 +189,57 @@ const { randomUUID } = require("crypto");
     await text("Salary · ₹123.45").waitFor();
     await p.getByLabel("Month", { exact: true }).fill("2026-04");
     await text("Salary · ₹20.00").waitFor();
+    await click("Budgets");
+    const period = p.getByLabel("Month", { exact: true });
+    await period.fill("2026-04");
+    await text("Overall budget · 2026-04")
+      .or(text("Monthly budget · 2026-04"))
+      .waitFor();
+    const create = p.locator(".limit-fields").first();
+    await create.locator("select[name=category]").selectOption("Bills");
+    await create.locator("input").fill("12.50");
+    await create.locator("select[name=scope]").selectOption("series");
+    await click("Add budget");
+    await text("Bills · ₹10.00 of ₹12.50").waitFor();
+    const layout = async (width) => {
+      await p.setViewportSize({ width, height: 840 });
+      for (const theme of [1, 2]) {
+        await p.getByLabel("Toggle color theme").click();
+        if (
+          (await p.evaluate(() => document.documentElement.scrollWidth)) > width
+        )
+          throw Error("budget overflow");
+      }
+      console.log("budgets", width, "ok");
+    };
+    await layout(1280);
+    await create.locator("input").fill("15");
+    await click("Add budget");
+    await text("Overall budget · 2026-04").waitFor();
+    await period.fill("2026-05");
+    await text("Bills · ₹0.00 of ₹12.50").waitFor();
+    await layout(768);
+    await click("Dismiss");
+    await click("Show Overall suggestion");
+    const suggestion = p.locator(".ideas input");
+    await suggestion.fill("19.99");
+    await click("Accept");
+    await text("Overall · ₹0.00 of ₹19.99").waitFor();
+    await p.getByRole("button", { name: "Edit Bills" }).click();
+    await p.locator(".limit-row input").fill("0");
+    await click("Save changes");
+    await text("Bills · ₹0.00 of ₹0.00").waitFor();
+    await layout(375);
+    await period.fill("2026-06");
+    await text("Bills · ₹0.00 of ₹12.50").waitFor();
+    p.once("dialog", (d) => d.accept());
+    await click("Copy previous month");
+    await text("Overall · ₹0.00 of ₹19.99").waitFor();
+    p.once("dialog", (d) => d.accept());
+    await p.getByRole("button", { name: "Delete Overall" }).click();
+    await text("Budgeted categories · 2026-06").waitFor();
+    await click("Overview");
+    await text("Manage budgets").waitFor();
     await click("Sign out");
     await p.waitForURL("**/login");
     console.log("PASS");
