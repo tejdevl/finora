@@ -1,6 +1,13 @@
 import { createRoot } from "react-dom/client";
-import { BrowserRouter, Link, NavLink, Routes, Route } from "react-router-dom";
-import { lazy, Suspense, useState, useEffect } from "react";
+import {
+  BrowserRouter,
+  useLocation,
+  Link,
+  NavLink,
+  Routes,
+  Route,
+} from "react-router-dom";
+import { lazy, useLayoutEffect, Suspense, useState, useEffect } from "react";
 import {
   Moon,
   Sun,
@@ -25,6 +32,7 @@ import mark from "./mark.svg";
 import { getHealth } from "./api";
 import "@fontsource-variable/manrope";
 import "./style.css";
+import { Features } from "./features";
 
 import {
   Auth,
@@ -87,8 +95,50 @@ const features = [
   ],
 ] as const;
 
+function NavigationEffects() {
+  const { pathname } = useLocation();
+  useLayoutEffect(() => {
+    const previous = history.scrollRestoration;
+    history.scrollRestoration = "manual";
+    return () => {
+      history.scrollRestoration = previous;
+    };
+  }, []);
+  useLayoutEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    document.title = pathname.startsWith("/features")
+      ? "Features · Finora"
+      : "Finora · Personal finance";
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document
+        .querySelector("main")
+        ?.animate([{ opacity: 0.45 }, { opacity: 1 }], {
+          duration: 200,
+          easing: "ease-out",
+        });
+    }
+  }, [pathname]);
+  return null;
+}
+
 function Header() {
+  const { pathname } = useLocation();
+  const accountPages: Record<string, string> = {
+    "/login": "Sign in",
+    "/register": "Register",
+    "/forgot": "Reset password",
+    "/reset": "Reset password",
+    "/settings": "Security",
+    "/profile": "Profile",
+    "/onboarding": "Setup",
+  };
+  const current = pathname.replace(/\/$/, "");
   const { user, set: setUser } = useSession();
+  const accountPath = accountPages[current]
+    ? current
+    : user
+      ? "/profile"
+      : "/login";
   useEffect(() => {
     if (user)
       set(
@@ -114,18 +164,9 @@ function Header() {
           <img src={mark} alt="" />
           Finora
         </Link>
-        <nav>
+        <nav aria-label="Primary">
           <NavLink to="/">Home</NavLink>
-          <Link
-            to="/#features"
-            onClick={() =>
-              requestAnimationFrame(() =>
-                document.getElementById("features")?.scrollIntoView(),
-              )
-            }
-          >
-            Features
-          </Link>
+          <NavLink to="/features">Features</NavLink>
           <NavLink to="/dashboard">Dashboard</NavLink>
         </nav>
         <button
@@ -144,9 +185,9 @@ function Header() {
         >
           {dark ? <Sun /> : <Moon />}
         </button>
-        <Link className="btn" to={user ? "/dashboard" : "/login"}>
-          {user ? "Dashboard" : "Sign in"} <ArrowUpRight />
-        </Link>
+        <NavLink className="btn" to={accountPath}>
+          {accountPages[accountPath]} <ArrowUpRight />
+        </NavLink>
       </div>
     </header>
   );
@@ -220,7 +261,7 @@ function Preview() {
           <span>75%</span>
         </div>
         <div>
-          Savings goal
+          Budget used
           <b>
             ₹45,000 <small>/ ₹60,000</small>
           </b>
@@ -252,9 +293,9 @@ function Home() {
               <Link className="btn" to="/register">
                 Get started <ArrowRight />
               </Link>
-              <a className="btn outline" href="#features">
+              <Link className="btn outline" to="/features">
                 View features
-              </a>
+              </Link>
             </div>
             <small className="safe">
               <ShieldCheck size={17} /> Illustrative preview · No bank
@@ -267,7 +308,9 @@ function Home() {
       <section className="wrap features" id="features">
         <div className="row">
           <h2>One place for your finances</h2>
-          <small>Planned features</small>
+          <Link className="catalog-link" to="/features">
+            Explore all features <ArrowRight size={16} />
+          </Link>
         </div>
         <div className="grid">
           {features.map(([title, copy, Icon, path]) => (
@@ -278,7 +321,10 @@ function Home() {
                 </i>
                 <ArrowUpRight size={18} />
               </div>
-              <h3>{title}</h3>
+              <h3>
+                {title}
+                {path === "goals" && <small> · Coming Soon</small>}
+              </h3>
               <p>{copy}</p>
             </Link>
           ))}
@@ -385,9 +431,11 @@ function Dashboard() {
 createRoot(document.getElementById("root")!).render(
   <BrowserRouter>
     <Session>
+      <NavigationEffects />
       <Header />
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/features" element={<Features />} />
         {(["register", "login", "forgot", "reset"] as const).map((m) => (
           <Route key={m} path={"/" + m} element={<Auth mode={m} />} />
         ))}

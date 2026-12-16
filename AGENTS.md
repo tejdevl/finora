@@ -1,6 +1,6 @@
 # Finora contributor rules
 
-- Keep Phase 5 limited to budgets on top of Phase 4 categorization, income decisions and monthly analysis. Defer goals and recurring expense detection. Preserve manual decisions and immutable postings. Keep analysis local and read-only until explicit user actions. Only public previews may show sample figures. Label all demo data and placeholders.
+- Keep Phase 5.1 limited to public features and navigation on top of Phase 5 budgets, categorization, income decisions and monthly analysis. Defer goals and recurring expense detection. Preserve manual decisions and immutable postings. Keep analysis local and read-only until explicit user actions. Only public previews may show sample figures. Label all demo data and placeholders.
 - Read README.md for commands and financial invariants. Use Decimal, INR and Asia/Kolkata. Separate postings, forecasts and allocations.
 - Never use real statements, credentials or personal data in fixtures, logs or Git. Keep private storage outside public routes.
 - Inherit PrivateRecord and PrivateViewSet for owner-scoped resources. Raw ORM queries are unscoped. Use for_user for every read, including exports and aggregates. Derive owner from the authenticated request and validate related objects against the same owner. Test cross-user access and anonymous denial.
@@ -20,3 +20,9 @@
 - Reuse Phase 4 classified expenses across owned accounts. Overall takes precedence over category allocations in summaries. Never sum both. Count confirmed Income rows only for the recommendation cap. Never assume missing months have zero spending.
 - Follow the authenticated Endpoint pattern for the aggregate API, with CSRF, scoped queries and atomic writes serialized on the user. Keep database uniqueness constraints and use additive migrations. Preserve zero limits separately from missing limits.
 - Repeat the README checks for edits. Phase 5 baseline was 42 passing PostgreSQL tests, successful TypeScript and Vite build and Chrome at 1280, 768 and 375 px. Test both themes, series exceptions, copy collisions, thresholds, isolation and fresh classification. Coverage is a posting-date heuristic and the browser test uses synthetic data only.
+
+## Phase 5.1 · Public navigation
+
+- Route Features through React Router at /features. Keep the homepage overview short and label upcoming tools Coming Soon. Use static illustrative previews only. Never request private financial records for marketing pages.
+- Keep dashboard, onboarding, profile and security routes behind Private. Preserve the password reset fragment handling. Keep active links visible at narrow widths, reset scroll on page changes and respect reduced motion.
+- Run npm.cmd run test:navigation and npm.cmd run test:banking with the local servers and Chrome. Check direct URLs, browser history and signed-in and signed-out links. Keep authentication throttles enabled. Follow README.md for shared rate limits.

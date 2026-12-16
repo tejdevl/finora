@@ -6,6 +6,7 @@
     "dev": "vite",
     "build": "tsc && vite build",
     "preview": "vite preview",
+    "test:navigation": "node navigation.smoke.cjs",
     "test:banking": "node banking.smoke.cjs"
   },
   "keywords": [],

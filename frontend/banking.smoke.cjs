@@ -240,6 +240,31 @@ const { randomUUID } = require("crypto");
     await text("Budgeted categories · 2026-06").waitFor();
     await click("Overview");
     await text("Manage budgets").waitFor();
+    await p.locator('nav a[href="/features"]').click();
+    await p.locator('.actions a[href="/dashboard"]').click();
+    await p.locator('aside .active[href="/dashboard"]').waitFor();
+    for (const path of [
+      "transactions",
+      "goals",
+      "recurring",
+      "reports",
+      "notifications",
+      "budgets",
+    ]) {
+      const link = p.locator('aside a[href="/dashboard/' + path + '"]');
+      await link.click();
+      await p
+        .locator('aside .active[href="/dashboard/' + path + '"]')
+        .waitFor();
+      await p.locator('nav .active[href="/dashboard"]').waitFor();
+    }
+    await p.reload();
+    await p.locator('aside .active[href="/dashboard/budgets"]').waitFor();
+    for (const path of ["/profile", "/settings"]) {
+      await p.locator('aside a[href="' + path + '"]').click();
+      await p.locator('header .active[href="' + path + '"]').waitFor();
+      await p.locator('nav a[href="/dashboard"]').click();
+    }
     await click("Sign out");
     await p.waitForURL("**/login");
     console.log("PASS");

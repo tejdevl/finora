@@ -1,0 +1,242 @@
+.catalog .hero {
+  padding-block: clamp(40px, 5vw, 72px);
+}
+.catalog h1 {
+  font-size: clamp(38px, 5vw, 66px);
+}
+.catalog .actions {
+  margin-bottom: 0;
+  flex-wrap: wrap;
+}
+.spend-preview {
+  --rent: #54e6ac;
+  --grocery: #91d3ff;
+  --travel: #ffcd82;
+  --food: #bfa6ff;
+  margin: 0 0 0 auto;
+  width: min(100%, 490px);
+  padding: clamp(20px, 2.4vw, 32px);
+  background:
+    radial-gradient(ellipse at top right, #075952, transparent 74%), #10243a;
+  color: #fff;
+  border-radius: 26px;
+  box-shadow: 0 20px 46px #004e4626;
+  font-variant-numeric: tabular-nums;
+}
+.spend-preview figcaption {
+  font-weight: 750;
+  font-size: 18px;
+}
+.spend-preview figcaption span {
+  font-size: 12px;
+  color: #a8ffe0;
+}
+.spend-detail {
+  display: flex;
+  align-items: center;
+  gap: 7%;
+  margin: 30px auto;
+}
+.spend-wheel {
+  width: 42%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: conic-gradient(
+    var(--rent) 49.6%,
+    transparent 49.6% 50%,
+    var(--grocery) 50% 74.6%,
+    transparent 74.6% 75%,
+    var(--travel) 75% 89.6%,
+    transparent 89.6% 90%,
+    var(--food) 90% 99.6%,
+    transparent 99.6%
+  );
+}
+.spend-wheel strong {
+  display: grid;
+  place-items: center;
+  width: 76%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #112e40;
+  font-size: clamp(16px, 1.8vw, 24px);
+  letter-spacing: -0.04em;
+}
+.spend-preview ul {
+  flex: 1;
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  font-size: 14px;
+}
+.spend-preview li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.spend-preview li:before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--rent);
+}
+.spend-preview li:nth-child(2):before {
+  background: var(--grocery);
+}
+.spend-preview li:nth-child(3):before {
+  background: var(--travel);
+}
+.spend-preview li:nth-child(4):before {
+  background: var(--food);
+}
+.spend-preview b {
+  margin-left: auto;
+}
+.spend-foot {
+  border-top: 1px solid #ffffff33;
+  padding-top: 18px;
+  font-size: 14px;
+}
+.spend-foot b {
+  color: #a8ffe0;
+}
+.tool-section {
+  padding-top: 44px;
+}
+.tool-section .row,
+.catalog figure .row {
+  flex-wrap: wrap;
+}
+.tool-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 22px;
+}
+.tool-grid article {
+  display: flex;
+  flex-direction: column;
+  transition:
+    transform 0.22s,
+    box-shadow 0.22s,
+    border-color 0.22s;
+}
+.tool-grid p {
+  margin-bottom: 20px;
+}
+.tool-example,
+.budget-example {
+  margin-top: auto;
+  padding: 14px;
+  border-radius: 14px;
+  background: var(--bg);
+  font-size: 13px;
+}
+.tool-example b,
+.budget-example em {
+  color: var(--accent);
+  font-weight: 800;
+}
+.tool-grid .budget-feature {
+  grid-column: 1/-1;
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 6%;
+  align-items: center;
+}
+.budget-feature p,
+.upcoming p {
+  margin: 0;
+}
+.budget-example {
+  margin: 0;
+  padding: 22px;
+}
+.budget-example progress {
+  display: block;
+  height: 16px;
+  margin: 14px 0;
+}
+.upcoming {
+  padding-bottom: 68px;
+}
+.upcoming .panel {
+  border-style: dashed;
+  background: transparent;
+}
+.upcoming i {
+  color: var(--text);
+  background: var(--edge);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .tool-grid article:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent);
+    box-shadow: 0 12px 26px #00533612;
+  }
+}
+@media (max-width: 1050px) {
+  .tool-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .spend-detail {
+    gap: 5%;
+  }
+  .spend-preview ul {
+    font-size: 12px;
+  }
+}
+@media (max-width: 800px) {
+  .catalog h1 {
+    font-size: clamp(32px, 9vw, 56px);
+  }
+  .spend-preview {
+    margin: 34px auto 0;
+  }
+  .catalog .hero {
+    max-width: 490px;
+  }
+  .tool-grid .budget-feature {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+}
+@media (max-width: 660px) {
+  .tool-grid {
+    grid-template-columns: 1fr;
+  }
+  .spend-preview figcaption {
+    font-size: 16px;
+  }
+  .spend-foot {
+    font-size: 12px;
+  }
+  .spend-preview ul {
+    gap: 12px;
+  }
+  .budget-example {
+    padding: 14px;
+  }
+}
+@media (max-width: 400px) {
+  .spend-detail {
+    display: grid;
+    gap: 20px;
+    margin: 18px auto;
+  }
+  .spend-wheel {
+    width: 134px;
+    margin: auto;
+  }
+  .spend-preview ul {
+    width: 100%;
+  }
+  .catalog .actions .btn {
+    flex: 1;
+    white-space: nowrap;
+  }
+}

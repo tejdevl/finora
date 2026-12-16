@@ -1,8 +1,22 @@
-# Finora · Phase 5
+# Finora · Phase 5.1
 
 Personal finance workspace with email sign-in, a private profile and optional financial onboarding. [Register](http://127.0.0.1:5173/register) or [sign in](http://127.0.0.1:5173/login). The public landing page is illustrative. Authenticated dashboards have no invented balances. Import and review synthetic statements in [Banking](http://127.0.0.1:5173/dashboard/banking). Open [Income Analysis](http://127.0.0.1:5173/dashboard/income) or [Categories](http://127.0.0.1:5173/dashboard/categories) to review posted transactions.
 
 See [API.md](API.md) for session rotation, request formats, onboarding fields and rate limits.
+
+## Phase 5.1 · Features and navigation
+
+Open [Features](http://127.0.0.1:5173/features) from the main navigation or either Features link on the homepage. The seven available tools use static, illustrative previews. Savings goals, recurring expenses and advanced reports remain Coming Soon. Get Started opens registration with the existing redirect for signed-in users. Dashboard requires a session. The account shortcut opens Profile when signed in and shows the current account page during setup or account management.
+
+React Router handles browser history. Page changes reset scroll to the top, including Back and Forward. Motion respects the reduced-motion setting. On deployment serve index.html for client routes including /features and /dashboard/* while keeping /api/ routed to Django. No new dependencies or migrations are needed.
+
+With the local servers and Chrome running, use the commands below from frontend. The navigation test checks direct loading, active links, history, signed-out redirects and both themes at 1280, 768, 375 and 320 px. The banking test also covers authenticated navigation and session restoration on a direct dashboard reload. It creates synthetic development data. Repeated reloads across suites share the development refresh throttle of 15 requests per minute per IP. If limited, wait for the window to expire before rerunning.
+
+~~~powershell
+npm.cmd run build
+npm.cmd run test:navigation
+npm.cmd run test:banking
+~~~
 
 ## Run this prepared Windows workspace
 

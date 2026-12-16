@@ -78,6 +78,26 @@ nav {
   margin: auto;
   gap: 38px;
 }
+nav a.active,
+.catalog-link {
+  color: var(--accent);
+  font-weight: 800;
+}
+nav a.active {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 7px;
+}
+.catalog-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+}
+.bar .btn.active {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
 nav a,
 aside a {
   font-weight: 650;
@@ -381,12 +401,21 @@ progress {
   }
 }
 @media (max-width: 800px) {
-  nav {
-    display: none;
+  .bar nav {
+    order: 1;
+    width: 100%;
+    justify-content: space-around;
+    gap: 0;
+    font-size: 14px;
+  }
+  .bar nav a {
+    padding: 11px 6px 16px;
   }
   .bar {
-    gap: 10px;
-    height: 70px;
+    flex-wrap: wrap;
+    padding-top: 10px;
+    gap: 2px 10px;
+    height: auto;
   }
   button {
     margin-left: auto;
