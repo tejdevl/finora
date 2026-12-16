@@ -58,14 +58,16 @@ const tools = [
     "March → April",
     "₹27,000 → ₹24,000",
   ],
-] as const;
-
-const upcoming = [
   [
     Target,
     "Savings goals",
-    "Set a target for a trip or emergency fund and follow your progress toward it.",
+    "Set a deadline and track contributions and withdrawals. Compare the monthly amount needed with your surplus without moving money.",
+    "Emergency fund",
+    "75% saved",
   ],
+] as const;
+
+const upcoming = [
   [
     Repeat,
     "Recurring expenses",

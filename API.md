@@ -1,4 +1,4 @@
-# Finora API · Phase 5
+# Finora API · Phase 6
 
 ## Authentication
 
@@ -98,3 +98,27 @@ POST one action per request. Examples use synthetic values.
 - Recurring defaults to false. A monthly override or skip takes precedence over the latest series event on or before the month. Reset removes the monthly override or skip. A recurring edit or deletion replaces the selected month's series event and clears its override. Later events and other monthly overrides remain independent.
 - Copy fills missing limits from the previous effective plan for this month only. Dismiss hides a suggestion for this month. Restore clears that dismissal. Writes serialize on the authenticated owner. Success returns a saved boolean. Refetch after changes. Validation returns 400, missing authentication or CSRF returns 403.
 - Phase 5 checks covered PostgreSQL CRUD, isolation, CSRF, zero limits, thresholds, new postings, corrections and suggestions plus the Chrome workflow. Requests recalculate on read and do not push changes to other tabs.
+
+## Savings goals
+
+GET and POST /api/goals/ use private bearer authentication, no-store and CSRF on writes. Use INR decimal strings with up to 16 whole digits and two decimal places. Dates are ISO calendar days in Asia/Kolkata.
+
+GET returns today, categories, priorities, icons, items, saved, required, surplus, shortfall, incomplete and the latest 100 owned postings with available allocation amounts. Items include id, version, editable fields, status, saved, remaining, percent, overdue, required (nullable), estimate (YYYY-MM or null) and history, newest first. History uses positive amounts for contributions and negative for withdrawals. See README for calculation and coverage limits.
+
+POST one JSON action. Synthetic examples below illustrate independent operations. Always refetch after success and use the latest goal version.
+
+~~~json
+{"action":"create","name":"Study","target":"25000.00","description":"Course","initial":"100","monthly":"800","priority":"High","icon":"Book","category":"Education","deadline":"2030-06-01"}
+{"action":"edit","goal":1,"version":1,"monthly":null}
+{"action":"add","goal":1,"version":2,"kind":"save","date":"2026-02-01","amount":"100","posting":12,"note":"Study fund"}
+{"action":"change","goal":1,"version":3,"entry":3,"kind":"save","date":"2026-02-01","amount":"90","confirm":true}
+{"action":"add","goal":1,"version":4,"kind":"withdraw","date":"2026-02-02","amount":"20"}
+{"action":"remove","goal":1,"version":5,"entry":4,"confirm":true}
+{"action":"archive","goal":1,"version":6}
+{"action":"restore","goal":1,"version":7}
+{"action":"delete","goal":1,"version":8,"confirm":true}
+~~~
+
+- Create requires name and positive target. Edit accepts a subset. Optional initial is nonnegative. Monthly is positive or null. Deadline can be null. Defaults are Custom, Medium and Target. Limits are 80 characters for name, 400 for description and 250 for note.
+- Add and change require kind, positive amount and date through today. Change replaces the entry, clearing omitted note and posting. Only save accepts a posting ID. Remove and change require the entry ID and explicit confirmation. Permanent goal deletion also requires boolean confirm.
+- Writes lock the authenticated user. Success returns 200 with id on creation or saved true otherwise. Expect 400 for validation or allocation conflicts, 403 for missing authentication or CSRF, 404 for inaccessible IDs and 409 for stale versions. Reload before retrying. Never send owner IDs.

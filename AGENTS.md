@@ -1,6 +1,6 @@
 # Finora contributor rules
 
-- Keep Phase 5.1 limited to public features and navigation on top of Phase 5 budgets, categorization, income decisions and monthly analysis. Defer goals and recurring expense detection. Preserve manual decisions and immutable postings. Keep analysis local and read-only until explicit user actions. Only public previews may show sample figures. Label all demo data and placeholders.
+- Keep Phase 6 limited to savings goals on top of public navigation, budgets, categorization, income decisions and monthly analysis. Defer recurring expense detection and later phases. Preserve manual decisions and immutable postings. Keep analysis local and read-only until explicit user actions. Only public previews may show sample figures. Label all demo data and placeholders.
 - Read README.md for commands and financial invariants. Use Decimal, INR and Asia/Kolkata. Separate postings, forecasts and allocations.
 - Never use real statements, credentials or personal data in fixtures, logs or Git. Keep private storage outside public routes.
 - Inherit PrivateRecord and PrivateViewSet for owner-scoped resources. Raw ORM queries are unscoped. Use for_user for every read, including exports and aggregates. Derive owner from the authenticated request and validate related objects against the same owner. Test cross-user access and anonymous denial.
@@ -26,3 +26,10 @@
 - Route Features through React Router at /features. Keep the homepage overview short and label upcoming tools Coming Soon. Use static illustrative previews only. Never request private financial records for marketing pages.
 - Keep dashboard, onboarding, profile and security routes behind Private. Preserve the password reset fragment handling. Keep active links visible at narrow widths, reset scroll on page changes and respect reduced motion.
 - Run npm.cmd run test:navigation and npm.cmd run test:banking with the local servers and Chrome. Check direct URLs, browser history and signed-in and signed-out links. Keep authentication throttles enabled. Follow README.md for shared rate limits.
+
+## Phase 6 · Savings safeguards
+
+- Keep goals and allocations private and virtual. No transfers, inferred savings, automated contributions, bank edits or changes to income, expenses or budgets. Keep public examples static and illustrative.
+- Serialize writes on the authenticated user inside an atomic transaction. Check versions and scoped goal, entry and posting ownership. Validate every running balance in date and ID order after edits. Enforce the absolute posting cap across all goals including archived ones. Never release linked capacity merely because of a withdrawal.
+- Derive completion from the current target and balance. Keep archive independent. Require explicit confirmation for permanent deletion and history corrections. Use Kolkata dates and Decimal arithmetic. Label surplus and historical estimates and retain coverage warnings.
+- Run the README regression commands including PostgreSQL concurrency, stale version, rollback and isolation tests. Exercise /dashboard/goals in both themes and at desktop, tablet and phone widths with synthetic data only.

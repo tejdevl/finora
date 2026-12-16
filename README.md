@@ -1,4 +1,4 @@
-# Finora · Phase 5.1
+# Finora · Phase 6
 
 Personal finance workspace with email sign-in, a private profile and optional financial onboarding. [Register](http://127.0.0.1:5173/register) or [sign in](http://127.0.0.1:5173/login). The public landing page is illustrative. Authenticated dashboards have no invented balances. Import and review synthetic statements in [Banking](http://127.0.0.1:5173/dashboard/banking). Open [Income Analysis](http://127.0.0.1:5173/dashboard/income) or [Categories](http://127.0.0.1:5173/dashboard/categories) to review posted transactions.
 
@@ -6,7 +6,7 @@ See [API.md](API.md) for session rotation, request formats, onboarding fields an
 
 ## Phase 5.1 · Features and navigation
 
-Open [Features](http://127.0.0.1:5173/features) from the main navigation or either Features link on the homepage. The seven available tools use static, illustrative previews. Savings goals, recurring expenses and advanced reports remain Coming Soon. Get Started opens registration with the existing redirect for signed-in users. Dashboard requires a session. The account shortcut opens Profile when signed in and shows the current account page during setup or account management.
+Open [Features](http://127.0.0.1:5173/features) from the main navigation or either Features link on the homepage. The eight available tools use static, illustrative previews. Recurring expenses and advanced reports remain Coming Soon. Get Started opens registration with the existing redirect for signed-in users. Dashboard requires a session. The account shortcut opens Profile when signed in and shows the current account page during setup or account management.
 
 React Router handles browser history. Page changes reset scroll to the top, including Back and Forward. Motion respects the reduced-motion setting. On deployment serve index.html for client routes including /features and /dashboard/* while keeping /api/ routed to Django. No new dependencies or migrations are needed.
 
@@ -83,7 +83,7 @@ For deployment require HTTPS, SECURE_COOKIES=true, a random secret, explicit hos
 
 - frontend/main.tsx contains React Router routes, shared navigation, theme and page components. account.tsx owns the protected forms and session provider. The Phase 1 chart is unused. api.ts isolates HTTP calls. Theme preference alone is stored locally.
 - backend/config owns settings and URL routing. Use slash-terminated JSON endpoints under /api/, snake_case keys, decimal strings and standard HTTP status codes. DRF defaults to JWT authentication backed by revocable database sessions. Health is public. Keep CSRF protection for writes and allow only explicit CORS origins.
-- accounts defines User, PrivateRecord and PrivateViewSet. banking owns accounts, imports, the parser worker and review rules. transactions defines MoneyField and signed postings. intelligence owns private decisions, rules, receipts and monthly reports. budgets owns virtual spending limits, monthly overrides and suggestion dismissals. Remaining app packages reserve analytics, goals, recurring, reports and notifications. Machine learning remains deferred.
+- accounts defines User, PrivateRecord and PrivateViewSet. banking owns accounts, imports, the parser worker and review rules. transactions defines MoneyField and signed postings. intelligence owns private decisions, rules, receipts and monthly reports. budgets owns virtual spending limits, monthly overrides and suggestion dismissals. goals owns virtual savings and dated allocations. Remaining app packages reserve analytics, recurring, reports and notifications. Machine learning remains deferred.
 - Keep private files under backend/private outside static assets. No media route is mounted. Restrict filesystem access with OS permissions or Windows ACLs. Only synthetic data belongs in this development workspace.
 
 ## Financial invariants
@@ -145,3 +145,13 @@ Use the Phase 3 upgrade commands above with the existing environments. The addit
 - Estimates can understate expenses when statements are incomplete or classifications are uncertain. The coverage check looks for postings at both month boundaries per account, so quiet days and ongoing months can trigger warnings. History compares all classified expenses regardless of budget scope. Reports read four months of postings in memory. There is no live cross-tab sync.
 
 Verification on the local PostgreSQL setup passed all 42 Django tests, database checks, migration checks and npm.cmd run build including TypeScript. The expanded npm.cmd run test:banking workflow passed in Chrome at 1280, 768 and 375 px in both themes. It adds synthetic users, imports and budgets to the development database. No new dependencies are required.
+
+## Phase 6 · Savings Goals
+
+Apply the Phase 3 upgrade commands including migrate. The additive goals.0001_initial migration creates Goal and Allocation. No new dependencies are required. Restart Django and open [Savings Goals](http://127.0.0.1:5173/dashboard/goals). The dashboard shows the first three active deadlines, oldest first, including overdue goals.
+
+- Create a goal with a positive target. Initial savings are the opening balance before all entries. Edit them via Edit goal. Use Contribute or Withdraw to record changes through today in Kolkata. History supports corrections and deletion. All entries are virtual and never move money. Monthly targets are reminders of intent only.
+- A contribution can reference either direction of posting. The picker shows the latest 100. Split a posting up to its absolute value across all goals. Archiving and withdrawing preserve the original link. Edit or delete that contribution to release it. Unlinked manual entries cannot be matched automatically.
+- Saved equals initial plus contributions less withdrawals. The running balance cannot become negative, including after a backdated correction. Same-day entries use creation order. Completed means saved meets or exceeds target. A withdrawal or higher target can reopen it. Percentages stop at 100 while saved retains excess. Archived goals are read-only until restored and excluded from the summary. Permanent deletion removes the goal and history together.
+- Required monthly amounts round up to paise across calendar months including this month and the target month. Overdue balances are due now. Flexible goals add no requirement. The estimated gap compares the combined requirement with positive current-month all-account income less classified expenses, using Income Analysis. It does not reserve funds or subtract budgets. Missing statements, incomplete months and classification errors affect the comparison.
+- Estimated finish assumes the mean net entries from up to three previous calendar months, starting no earlier than the first entry. Quiet months count. Initial savings and the ongoing month are excluded from the pace. The current month is the first projected installment. Nonpositive pace or a date beyond year 9999 gives no forecast. History currently loads in full. Reload after changes in another tab.

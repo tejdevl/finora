@@ -1,0 +1,167 @@
+.goal-overview {
+  margin: 0 0 18px;
+  overflow-wrap: anywhere;
+}
+.goal-overview :is(.row, h3, a),
+.goal-actions,
+.goal-track {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.goal-overview .row {
+  justify-content: space-between;
+  margin: 10px 0;
+}
+.goal-overview h3 {
+  margin: 0;
+}
+.goal-overview a,
+.savings-card .row > b {
+  color: var(--accent);
+  font-weight: 800;
+}
+.savings .row {
+  justify-content: space-between;
+}
+.savings summary {
+  cursor: pointer;
+  font-weight: 750;
+  padding: 8px 0;
+}
+.savings [role="alert"] {
+  padding: 12px;
+  background: var(--mint);
+  border-left: 4px solid var(--accent);
+}
+.goal-filter,
+.goal-list,
+.savings-card,
+.goal-dialog form {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+.goal-filter {
+  grid-template-columns: 2fr 1fr 1fr;
+}
+.goal-list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+}
+.savings-card .row {
+  font-size: 13px;
+}
+.savings-card i {
+  background: var(--mint);
+  color: var(--accent);
+}
+.goal-track > div:first-child {
+  flex: 1;
+  min-width: 120px;
+}
+.goal-track strong {
+  display: block;
+  font-size: 22px;
+  margin: 10px 0 2px;
+}
+.goal-ring,
+.goal-ring b {
+  display: grid;
+  place-items: center;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+}
+.goal-ring b {
+  width: 74px;
+  height: 74px;
+  background: var(--paper);
+}
+.milestones {
+  display: flex;
+  gap: 5px;
+}
+.milestones span {
+  flex: 1;
+  text-align: center;
+  border-radius: 7px;
+  padding: 6px 0;
+  font-size: 12px;
+  background: var(--bg);
+  color: var(--text);
+}
+.milestones .reached {
+  color: var(--ink);
+  background: var(--mint);
+  font-weight: 800;
+}
+.savings-card dl {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+.savings-card dt {
+  color: var(--text);
+}
+.savings-card dd {
+  margin: 0;
+  text-align: right;
+  font-weight: 750;
+}
+.savings-card details,
+.allocation {
+  border-top: 1px solid var(--edge);
+  padding-top: 10px;
+}
+.allocation {
+  margin: 10px 0;
+  display: grid;
+  gap: 8px;
+}
+.savings button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.savings .goal-dialog {
+  position: fixed;
+  margin: auto;
+  width: min(540px, 94vw);
+  max-height: 90dvh;
+  color: var(--ink);
+  background: var(--paper);
+  padding: clamp(16px, 4vw, 28px);
+}
+.goal-dialog::backdrop {
+  background: #04172999;
+}
+.goal-dialog p,
+.goal-dialog h3 {
+  margin: 0;
+}
+.goal-dialog form > * {
+  min-width: 0;
+}
+@container (max-width:750px) {
+  .goal-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .savings .figures {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@container (max-width:560px) {
+  .goal-filter {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .goal-filter label:first-child {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 550px) {
+  .goal-dialog .fields {
+    grid-template-columns: 1fr;
+  }
+}

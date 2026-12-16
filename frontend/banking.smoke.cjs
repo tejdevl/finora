@@ -190,6 +190,7 @@ const { randomUUID } = require("crypto");
     await p.getByLabel("Month", { exact: true }).fill("2026-04");
     await text("Salary · ₹20.00").waitFor();
     await click("Budgets");
+    await p.locator(".balance-plan b.plan-title").waitFor();
     const period = p.getByLabel("Month", { exact: true });
     await period.fill("2026-04");
     await text("Overall budget · 2026-04")
@@ -201,16 +202,16 @@ const { randomUUID } = require("crypto");
     await create.locator("select[name=scope]").selectOption("series");
     await click("Add budget");
     await text("Bills · ₹10.00 of ₹12.50").waitFor();
-    const layout = async (width) => {
+    const layout = async (width, area = "budgets") => {
       await p.setViewportSize({ width, height: 840 });
       for (const theme of [1, 2]) {
         await p.getByLabel("Toggle color theme").click();
         if (
           (await p.evaluate(() => document.documentElement.scrollWidth)) > width
         )
-          throw Error("budget overflow");
+          throw Error(area + " overflow");
       }
-      console.log("budgets", width, "ok");
+      console.log(area, width, "ok");
     };
     await layout(1280);
     await create.locator("input").fill("15");
@@ -240,6 +241,74 @@ const { randomUUID } = require("crypto");
     await text("Budgeted categories · 2026-06").waitFor();
     await click("Overview");
     await text("Manage budgets").waitFor();
+    await click("Manage goals");
+    await layout(1280, "goals");
+    await click("New goal");
+    const form = p.locator("dialog");
+    await form.locator("[name=name]").fill("Synthetic trip");
+    await form.locator("[name=target]").fill("40");
+    await form.locator("[name=initial]").fill("10");
+    await form.locator("[name=deadline]").fill("2030-04-01");
+    await form.locator("[name=category]").selectOption("Travel");
+    await form.locator("[name=icon]").selectOption("Plane");
+    await click("Save goal");
+    await text("25%").first().waitFor();
+    await layout(1280, "saved goal");
+    await p.getByLabel("Search goals").fill("absent");
+    await p.getByText(/No matching goals/).waitFor();
+    await p.getByLabel("Search goals").fill("");
+    await p.getByLabel("Sort by", { exact: true }).selectOption("Priority");
+    await click("Contribute");
+    await form.locator("[name=amount]").fill("30");
+    const posting = form
+      .locator("option")
+      .filter({ hasText: "2026-04-02" })
+      .first();
+    await form
+      .locator("[name=posting]")
+      .selectOption(await posting.getAttribute("value"));
+    await click("Save entry");
+    await p.locator(".savings-card").getByText("Completed").waitFor();
+    await layout(768, "goals");
+    await click("Withdraw");
+    await form.locator("[name=amount]").fill("5");
+    await form.locator("[name=note]").fill("Synthetic withdrawal");
+    await click("Save entry");
+    await click("History (2)");
+    await layout(375, "goals");
+    await p.locator(".allocation").first().getByText("Edit entry").click();
+    await form.locator("[name=amount]").fill("6");
+    p.once("dialog", (d) => d.accept());
+    await click("Save entry");
+    await p
+      .locator(".goal-track strong")
+      .filter({ hasText: "34.00" })
+      .waitFor();
+    await click("Archive");
+    await p.getByText(/No matching goals/).waitFor();
+    await p.getByLabel("Status", { exact: true }).selectOption("Archived");
+    await click("Restore");
+    await p.getByText(/No matching goals/).waitFor();
+    await p.getByLabel("Status", { exact: true }).selectOption("Current");
+    await click("Edit goal");
+    await form.locator("[name=name]").fill("Synthetic holiday");
+    await click("Save goal");
+    await text("Synthetic holiday").waitFor();
+    await click("Overview");
+    await p
+      .locator(".goal-overview")
+      .getByText(/Synthetic holiday/)
+      .waitFor();
+    await click("Manage goals");
+    await click("History (2)");
+    p.once("dialog", (d) => d.accept());
+    await p.locator(".allocation").first().getByText("Delete entry").click();
+    await text("History (1)").waitFor();
+    p.once("dialog", (d) => d.dismiss());
+    await click("Delete goal");
+    p.once("dialog", (d) => d.accept());
+    await click("Delete goal");
+    await p.getByText(/Create your first goal/).waitFor();
     await p.locator('nav a[href="/features"]').click();
     await p.locator('.actions a[href="/dashboard"]').click();
     await p.locator('aside .active[href="/dashboard"]').waitFor();

@@ -42,6 +42,7 @@ import {
   Profile,
   SignOut,
 } from "./account";
+import { Goals } from "./goals";
 import { Budgets } from "./budgets";
 import { Banking } from "./banking";
 import { call } from "./api";
@@ -63,7 +64,7 @@ const sections = [
   ["Income Analysis", Sparkles],
   ["Categories", ChartNoAxesCombined],
   ["Budgets", ChartPie],
-  ["Goals", Target],
+  ["Savings Goals", Target],
   ["Recurring", Repeat],
   ["Reports", Files],
   ["Notifications", Bell],
@@ -321,10 +322,7 @@ function Home() {
                 </i>
                 <ArrowUpRight size={18} />
               </div>
-              <h3>
-                {title}
-                {path === "goals" && <small> · Coming Soon</small>}
-              </h3>
+              <h3>{title}</h3>
               <p>{copy}</p>
             </Link>
           ))}
@@ -353,11 +351,13 @@ function Dashboard() {
             key={name}
             end={name !== "Banking"}
             to={
-              name === "Income Analysis"
-                ? "/dashboard/income"
-                : n
-                  ? "/dashboard/" + name.toLowerCase()
-                  : "/dashboard"
+              name === "Savings Goals"
+                ? "/dashboard/goals"
+                : name === "Income Analysis"
+                  ? "/dashboard/income"
+                  : n
+                    ? "/dashboard/" + name.toLowerCase()
+                    : "/dashboard"
             }
           >
             <Icon size={19} />
@@ -378,6 +378,7 @@ function Dashboard() {
               <>
                 <h2>Welcome{user?.name ? " back, " + user.name : ""}</h2>
                 <Budgets compact />
+                <Goals compact />
                 <article className="panel empty">
                   <i>
                     <Landmark />
@@ -405,7 +406,8 @@ function Dashboard() {
           <Route path="analytics" element={<Insights />} />
           <Route path="intelligence" element={<Insights />} />
           <Route path="budgets" element={<Budgets />} />
-          {sections.slice(6).map(([name]) => (
+          <Route path="goals" element={<Goals />} />
+          {sections.slice(7).map(([name]) => (
             <Route
               key={name}
               path={name.toLowerCase()}

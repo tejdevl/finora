@@ -32,7 +32,7 @@ const assert = require("node:assert/strict");
     await page.reload();
     await active("/features");
     assert.equal(await page.locator(".catalog article").count(), 10);
-    assert.equal(await page.locator(".upcoming article").count(), 3);
+    assert.equal(await page.locator(".upcoming article").count(), 2);
     for (const width of [1280, 768, 375, 320]) {
       await page.setViewportSize({ width, height: 800 });
       for (const theme of ["light", "dark"]) {
