@@ -6,9 +6,20 @@ import {
   type ReactNode,
 } from "react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
-import { LockKeyhole, UserRound, Plus, Trash2 } from "lucide-react";
+import {
+  LockKeyhole,
+  UserRound,
+  Plus,
+  Trash2,
+  LogOut,
+  Wallet,
+  Coins,
+  ChartNoAxesCombined,
+} from "lucide-react";
 import { call, restore } from "./api";
 import "./account.css";
+
+import { Contours } from "./finish";
 
 type Source = { name: string; amount: string | null; frequency: string };
 type Person = {
@@ -85,6 +96,8 @@ export function SignOut() {
     <>
       <button
         className="exit"
+        aria-label="Sign out"
+        title="Sign out"
         disabled={busy}
         onClick={() =>
           run(async () => {
@@ -94,7 +107,8 @@ export function SignOut() {
           })
         }
       >
-        Sign out
+        <LogOut size={19} />
+        <span>Sign out</span>
       </button>
       {feedback}
     </>
@@ -124,7 +138,19 @@ export function Auth({ mode }: { mode: keyof typeof pages }) {
       <Navigate to={user.completed ? "/dashboard" : "/onboarding"} replace />
     );
   return (
-    <main className="auth">
+    <main className="auth credentials">
+      <div className="welcome-art">
+        <Contours />
+        <ChartNoAxesCombined size={36} />
+        <strong>
+          Personal finance,
+          <br />
+          in one place.
+        </strong>
+        <p>
+          Review your statements, track spending and plan for the months ahead.
+        </p>
+      </div>
       <form
         className="panel editor"
         onSubmit={(e) => {
@@ -321,7 +347,10 @@ export function Profile({ start = false }: { start?: boolean }) {
             </select>
           </label>
         </div>
-        <h3>Financial profile</h3>
+        <h3>
+          <Wallet size={19} />
+          Financial profile
+        </h3>
         <p>
           All fields are optional. Estimates stay separate from actual income
           and never create transactions.
@@ -364,7 +393,10 @@ export function Profile({ start = false }: { start?: boolean }) {
             </label>
           ))}
         </div>
-        <h3>Additional expected income</h3>
+        <h3>
+          <Coins size={19} />
+          Additional expected income
+        </h3>
         {p.sources.map((v, i) => (
           <div className="source" key={i}>
             <label>

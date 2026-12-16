@@ -1,4 +1,6 @@
-# Finora API · Phase 9
+# Finora API · Phase 10
+
+Phase 10 keeps all endpoints, authentication, request formats and financial calculations unchanged. The dashboard now also reads GET /api/intelligence/{YYYY-MM}/0/ for the current Asia/Kolkata month. Reuse its totals, rate, previous period, spending, gaps and uncertainty flags. Empty rows and receipts indicate no recorded activity. Network failures have a separate error state. Budget, goal and recurring panels remain independent. The public illustrations never use private balances.
 
 ## Authentication
 

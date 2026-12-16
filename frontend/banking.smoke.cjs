@@ -1,13 +1,32 @@
+const origin =
+  process.env.FINORA_ISOLATED === "1"
+    ? "http://127.0.0.1:5174"
+    : "http://127.0.0.1:5173";
 const { chromium } = require("playwright-core");
-const { randomUUID } = require("crypto");
+const { randomUUID, randomBytes } = require("crypto");
 (async () => {
   const browser = await chromium.launch({ channel: "chrome" });
   const p = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   p.setDefaultTimeout(30000);
   const text = (s) => p.getByText(s, { exact: true }),
-    click = (s) => text(s).click();
+    click = async (s) => {
+      if (
+        [
+          "Banking",
+          "Income Analysis",
+          "Budgets",
+          "Overview",
+          "Recurring Expenses",
+          "Reports",
+          "Sign out",
+        ].includes(s) &&
+        p.viewportSize().width <= 1000
+      )
+        await p.getByLabel("Open navigation").click();
+      await text(s).click();
+    };
   const email = randomUUID() + "@example.invalid",
-    password = randomUUID() + "!Aa";
+    password = randomBytes(30).toString("base64url") + "!Aa2";
   let refresh = 0;
   p.on("response", (r) => {
     if (r.status() === 429)
@@ -16,15 +35,17 @@ const { randomUUID } = require("crypto");
   });
   try {
     for (const route of ["register", "login"]) {
-      await p.goto("http://127.0.0.1:5173/" + route);
+      await p.goto(origin + "/" + route);
       await p.locator("[name=email]").fill(email);
       await p.locator("[name=password]").fill(password);
       if (route === "register")
         await p.locator("[name=confirm]").fill(password);
-      await Promise.all([
+      const [response] = await Promise.all([
         p.waitForResponse((r) => r.url().endsWith("/auth/" + route + "/")),
         p.locator("form button").click(),
       ]);
+      if (!response.ok()) throw Error(route + " returned " + response.status());
+      if (route === "register") await p.getByText(/If eligible/).waitFor();
     }
     await click("Skip for now");
     await click("Banking");
@@ -489,6 +510,7 @@ const { randomUUID } = require("crypto");
     await inbox.getByLabel("Delete Statement imported").click();
     await text("No matching notifications").waitFor();
     console.log("Notification workflow PASS");
+    await p.setViewportSize({ width: 1280, height: 840 });
     await p.locator('nav a[href="/features"]').click();
     await p.locator('.actions a[href="/dashboard"]').click();
     await p.locator('aside .active[href="/dashboard"]').waitFor();
@@ -520,6 +542,7 @@ const { randomUUID } = require("crypto");
   } catch (e) {
     console.error(
       "Browser check failed",
+      e.message.match(/^(register|login) returned [0-9]+$/)?.[0] || "",
       e.name,
       new URL(p.url()).pathname,
       e.stack

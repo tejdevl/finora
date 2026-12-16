@@ -1,8 +1,56 @@
-# Finora · Phase 9
+# Finora · Phase 10
 
 Personal finance workspace with email sign-in, a private profile and optional financial onboarding. [Register](http://127.0.0.1:5173/register) or [sign in](http://127.0.0.1:5173/login). The public landing page is illustrative. Authenticated dashboards have no invented balances. Import and review synthetic statements in [Banking](http://127.0.0.1:5173/dashboard/banking). Open [Income Analysis](http://127.0.0.1:5173/dashboard/income) or [Categories](http://127.0.0.1:5173/dashboard/categories) to review posted transactions.
 
 See [API.md](API.md) for session rotation, request formats, onboarding fields and rate limits.
+
+## Phase 10 · Interface and browser verification
+
+Open the [dashboard](http://127.0.0.1:5173/dashboard). The sidebar collapses on desktop. At 1000 px and below, open the navigation drawer with the menu button and press Escape to dismiss it. The first keyboard link skips to the workspace. The profile, theme and alert controls remain in the header. Sidebar state lasts while the dashboard is mounted. Theme preferences use the existing account settings.
+
+The current Kolkata month uses the Income Analysis summary and category comparison. No recorded activity produces an invitation to import a statement or review income. Missing coverage can understate spending. Review the warnings before relying on any chart. Open Income Analysis for account and month filters. The budget, goals and reminders panels retain their separate data sources. The overview reads on entry and does not live-sync financial changes from other tabs.
+
+The original mark and local Manrope font remain in use. Shared tokens and workspace layouts live in frontend/premium.css. frontend/finish.tsx draws fine lines and manages decorative reflections. Touch, hidden pages and reduced motion disable pointer effects. No new dependencies or backend changes are required.
+
+### Isolated Chrome tests on Windows
+
+Use this procedure for all three suites. Run backend checks first with the normal development configuration. The retained Django test database must be reserved for synthetic tests. Keep the test server stopped while running Django tests. Never point it at an existing user database.
+
+```powershell
+Set-Location backend
+.\.venv\Scripts\python manage.py check --database default
+.\.venv\Scripts\python manage.py makemigrations --check --dry-run
+.\.venv\Scripts\python manage.py migrate --check
+.\.venv\Scripts\python manage.py test --keepdb
+```
+
+With the prepared project's test_finora on PostgreSQL port 55432, start a separate Django process from backend in a dedicated terminal. Keep these variables local to that shell.
+
+```powershell
+$env:PGDATABASE = "test_finora"
+$env:CORS_ALLOWED_ORIGINS = "http://127.0.0.1:5174"
+.\.venv\Scripts\python manage.py runserver 127.0.0.1:8010 --noreload
+```
+
+From frontend in another terminal, start a second Vite proxy. This leaves the normal 5173 and 8001 services in place.
+
+```powershell
+node --input-type=module -e "import {createServer} from 'vite';const server=await createServer({server:{port:5174,host:'127.0.0.1',proxy:{'/api/':'http://127.0.0.1:8010'}}});await server.listen();server.printUrls()"
+```
+
+Run these commands from frontend in a third terminal with Chrome installed. The environment flag selects 5174 for both original suites. Without it they target 5173. The design suite always uses 5174. Use a fresh browser context and random synthetic accounts. Test records remain in test_finora after browser runs. Stop the isolated servers with Ctrl+C when finished.
+
+```powershell
+$env:FINORA_ISOLATED = "1"
+npm.cmd run build
+npm.cmd run test:navigation
+npm.cmd run test:banking
+npm.cmd run test:design
+```
+
+The design suite checks 23 routes including historical aliases at 1440, 1280, 768, 375 and 320 px in both themes. It checks page overflow, keyboard collapse and drawer dismissal, motion preferences, primary text and field contrast tokens, and a synthetic monthly receipt. It writes representative screenshots under ignored .local/phase10. These checks do not constitute a complete accessibility audit or physical-device coverage.
+
+Phase 10 verification passed all 78 PostgreSQL tests with --keepdb, the Django system and migration checks, TypeScript, the Vite production build and all three Chrome suites. The route matrix found no horizontal page overflow in 230 combinations. Browser fixtures used the separate test database.
 
 ## Phase 5.1 · Features and navigation
 

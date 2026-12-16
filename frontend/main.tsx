@@ -7,8 +7,25 @@ import {
   Routes,
   Route,
 } from "react-router-dom";
-import { lazy, useLayoutEffect, Suspense, useState, useEffect } from "react";
 import {
+  Fragment,
+  lazy,
+  useRef,
+  useSyncExternalStore,
+  useLayoutEffect,
+  Suspense,
+  useState,
+  useEffect,
+} from "react";
+import {
+  PanelLeftClose,
+  PanelLeftOpen,
+  Menu,
+  X,
+  UserRound,
+  LockKeyhole,
+  UploadCloud,
+  CalendarDays,
   Moon,
   Sun,
   ArrowUpRight,
@@ -48,6 +65,11 @@ import { Goals } from "./goals";
 import { Budgets } from "./budgets";
 import { Banking } from "./banking";
 import { call } from "./api";
+import { Contours, Reflections } from "./finish";
+import "./premium.css";
+const Snapshot = lazy(() =>
+  import("./insights").then((m) => ({ default: m.Snapshot })),
+);
 const ReportsPage = lazy(() => import("./reports"));
 const InsightsPage = lazy(() =>
   import("./insights").then((m) => ({ default: m.Insights })),
@@ -180,8 +202,18 @@ function Header() {
     localStorage.theme = dark ? "dark" : "light";
   }, [dark]);
   return (
-    <header>
+    <header
+      className={user && current.startsWith("/dashboard") ? "workbar" : ""}
+    >
       <div className="wrap bar">
+        {user && current.startsWith("/dashboard") && (
+          <>
+            <a href="#workspace" className="skip">
+              Skip to workspace
+            </a>
+            <Sidebar />
+          </>
+        )}
         <Link className="logo" to="/">
           <img src={mark} alt="" />
           Finora
@@ -208,8 +240,14 @@ function Header() {
         >
           {dark ? <Sun /> : <Moon />}
         </button>
-        <NavLink className="btn" to={accountPath}>
-          {accountPages[accountPath]} <ArrowUpRight />
+        <NavLink
+          className="btn"
+          aria-label={accountPages[accountPath]}
+          to={accountPath}
+        >
+          {accountPath === "/profile" ? <UserRound /> : null}
+          <span>{accountPages[accountPath]}</span>
+          {accountPath !== "/profile" && <ArrowUpRight />}
         </NavLink>
       </div>
     </header>
@@ -219,15 +257,21 @@ function Header() {
 function Preview() {
   return (
     <div className="art" aria-label="Illustrative financial data">
+      <div className="plate" />
       <div className="orbit" />
       <div className="bank">
+        <Contours />
+        <div className="brand-line">
+          <img src={mark} alt="" />
+          Finora
+        </div>
         <div className="row">
           <span>Total balance</span>
-          <ChartNoAxesCombined />
         </div>
         <strong>₹1,24,500</strong>
         <span className="growth">↗ 12.4%</span>
         <svg
+          className="spark"
           viewBox="0 0 400 130"
           preserveAspectRatio="none"
           aria-hidden="true"
@@ -298,6 +342,7 @@ function Home() {
   return (
     <main>
       <div className="wash">
+        <Contours />
         <section className="wrap hero">
           <div>
             <span className="tag">
@@ -353,8 +398,24 @@ function Home() {
     </main>
   );
 }
-function Dashboard() {
-  const { user } = useSession();
+const narrow = matchMedia("(max-width: 1000px)");
+const subscribe = (update: () => void) => {
+  narrow.addEventListener("change", update);
+  return () => narrow.removeEventListener("change", update);
+};
+const groups: Record<number, string> = {
+  3: "Analysis",
+  5: "Planning",
+  8: "Activity",
+};
+function Sidebar() {
+  const mobile = useSyncExternalStore(subscribe, () => narrow.matches);
+  const drawer = useRef<HTMLDialogElement>(null);
+  const location = useLocation();
+  const [compact, collapse] = useState(false);
+  useLayoutEffect(() => {
+    drawer.current?.close();
+  }, [location.key]);
   const [status, set] = useState("Checking API");
   useEffect(() => {
     const c = new AbortController();
@@ -365,12 +426,34 @@ function Dashboard() {
       });
     return () => c.abort();
   }, []);
-  return (
-    <main className="wrap dashboard">
-      <aside>
-        {sections.map(([name, Icon], n) => (
+  const links = (
+    <aside aria-label="Workspace" id="sidebar">
+      <div className="rail-top">
+        <strong>Workspace</strong>
+        {mobile ? (
+          <button
+            aria-label="Close navigation"
+            onClick={() => drawer.current?.close()}
+          >
+            <X />
+          </button>
+        ) : (
+          <button
+            aria-label={compact ? "Expand sidebar" : "Collapse sidebar"}
+            aria-expanded={!compact}
+            title={compact ? "Expand sidebar" : "Collapse sidebar"}
+            onClick={() => collapse(!compact)}
+          >
+            {compact ? <PanelLeftOpen /> : <PanelLeftClose />}
+          </button>
+        )}
+      </div>
+      {sections.map(([name, Icon], n) => (
+        <Fragment key={name}>
+          {groups[n] && <span className="group">{groups[n]}</span>}
           <NavLink
-            key={name}
+            aria-label={name}
+            title={name}
             end={name !== "Banking"}
             to={
               name === "Recurring Expenses"
@@ -385,42 +468,116 @@ function Dashboard() {
             }
           >
             <Icon size={19} />
-            {name}
+            <span>{name}</span>
           </NavLink>
-        ))}
-        <NavLink to="/profile">Profile</NavLink>
-        <NavLink to="/settings">Security</NavLink>
-        <SignOut />
-        <small>{status}</small>
-      </aside>
+        </Fragment>
+      ))}
+      <span className="group">Account</span>
+      <NavLink title="Profile" aria-label="Profile" to="/profile">
+        <UserRound size={19} />
+        <span>Profile</span>
+      </NavLink>
+      <NavLink title="Security" aria-label="Security" to="/settings">
+        <LockKeyhole size={19} />
+        <span>Security</span>
+      </NavLink>
+      <SignOut />
+      <small data-online={status === "API online"}>{status}</small>
+    </aside>
+  );
+  return mobile ? (
+    <>
+      <button
+        className="open-drawer"
+        aria-label="Open navigation"
+        aria-haspopup="dialog"
+        onClick={() => drawer.current?.showModal()}
+      >
+        <Menu />
+      </button>
+      <dialog
+        aria-label="Workspace navigation"
+        ref={drawer}
+        className="drawer"
+        onClick={(e) => {
+          if (e.target === e.currentTarget) drawer.current?.close();
+        }}
+      >
+        {links}
+      </dialog>
+    </>
+  ) : (
+    <div className={compact ? "rail compact" : "rail"}>{links}</div>
+  );
+}
+function Dashboard() {
+  const { user } = useSession();
+  return (
+    <main id="workspace" tabIndex={-1} className="wrap dashboard">
       <section>
-        <span className="tag">{user?.currency} · Personal workspace</span>
         <Routes>
           <Route
             index
             element={
               <>
-                <h2>Welcome{user?.name ? " back, " + user.name : ""}</h2>
-                <Budgets compact />
-                <Goals compact />
-                <Recurring compact />
-                <article className="panel empty">
-                  <i>
-                    <Landmark />
-                  </i>
-                  <h3>Your bank statements</h3>
-                  <p>
-                    Review statement rows before importing them. Expected income
-                    stays in your financial profile.
-                  </p>
-                  <Link to="/dashboard/banking">Manage bank accounts</Link>
-                  <Link to={user?.completed ? "/profile" : "/onboarding"}>
-                    {user?.completed
-                      ? "Edit financial profile"
-                      : "Finish optional setup"}{" "}
-                    →
-                  </Link>
-                </article>
+                <div className="overview-title row">
+                  <div>
+                    <span className="month">
+                      <CalendarDays size={16} />
+                      {new Intl.DateTimeFormat("en-IN", {
+                        month: "long",
+                        year: "numeric",
+                        timeZone: "Asia/Kolkata",
+                      }).format(new Date())}{" "}
+                      · {user?.currency}
+                    </span>
+                    <h2>
+                      {user?.name
+                        ? "Welcome back, " + user.name
+                        : "Financial overview"}
+                    </h2>
+                  </div>
+                  <div className="shortcuts">
+                    <Link className="btn outline" to="/dashboard/reports">
+                      <Files />
+                      View reports
+                    </Link>
+                    <Link className="btn" to="/dashboard/banking/upload">
+                      <UploadCloud />
+                      Import statement
+                    </Link>
+                  </div>
+                </div>
+                <div className="overview-grid">
+                  <Suspense
+                    fallback={<p role="status">Loading monthly activity...</p>}
+                  >
+                    <Snapshot key={user?.email} />
+                  </Suspense>
+                  <Budgets compact />
+                  <div className="overview-pair">
+                    <Goals compact />
+                    <Recurring compact />
+                  </div>
+                  <article className="panel account-strip">
+                    <i>
+                      <Landmark />
+                    </i>
+                    <div>
+                      <h3>Your bank statements</h3>
+                      <p>
+                        Review rows before importing. Expected income stays in
+                        your financial profile.
+                      </p>
+                    </div>
+                    <Link to="/dashboard/banking">Manage bank accounts</Link>
+                    <Link to={user?.completed ? "/profile" : "/onboarding"}>
+                      {user?.completed
+                        ? "Edit financial profile"
+                        : "Finish optional setup"}
+                    </Link>
+                  </article>
+                </div>
               </>
             }
           />
@@ -458,6 +615,7 @@ createRoot(document.getElementById("root")!).render(
   <BrowserRouter>
     <Session>
       <NavigationEffects />
+      <Reflections />
       <Header />
       <Routes>
         <Route path="/" element={<Home />} />

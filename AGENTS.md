@@ -1,6 +1,6 @@
 # Finora contributor rules
 
-- Keep Phase 9 limited to private in-app alerts and preferences. Preserve reports and downloads. Preserve recurring expenses, savings goals, navigation, budgets, categorization, income decisions and monthly analysis. Defer later phases. Preserve manual decisions and immutable postings. Keep analysis local and read-only until explicit user actions. Only public previews may show sample figures. Label all demo data and placeholders.
+- Keep Phase 10 limited to UI and UX. Preserve private in-app alerts and preferences. Preserve reports and downloads. Preserve recurring expenses, savings goals, navigation, budgets, categorization, income decisions and monthly analysis. Defer later phases. Preserve manual decisions and immutable postings. Keep analysis local and read-only until explicit user actions. Only public previews may show sample figures. Label all demo data and placeholders.
 - Read README.md for commands and financial invariants. Use Decimal, INR and Asia/Kolkata. Separate postings, forecasts and allocations.
 - Never use real statements, credentials or personal data in fixtures, logs or Git. Keep private storage outside public routes.
 - Inherit PrivateRecord and PrivateViewSet for owner-scoped resources. Raw ORM queries are unscoped. Use for_user for every read, including exports and aggregates. Derive owner from the authenticated request and validate related objects against the same owner. Test cross-user access and anonymous denial.
@@ -56,3 +56,10 @@
 - Reuse financial services, Decimal INR and Kolkata dates. Treat missing coverage as unknown. Do not create matches, receipts, postings, allocations or financial decisions from alert checks. Keep polling lightweight, single-flight and paused in background tabs.
 - Preserve per-user locking, uniqueness and stable event keys across retries and deletion. Clear deleted content without allowing event regeneration. Emit success inside the source transaction and record failures after rollback. Keep scheduled execution idempotent and isolate failures per owner. Log only aggregate counts.
 - Test permissions, CSRF, concurrent checks, alert thresholds, income evidence, reminders, milestones, snapshots, preferences and import rollback. Use a dedicated test database and manage.py test --keepdb. Never auto-drop an existing database. Repeat the README build and Chrome checks at all four widths in both themes with synthetic records only.
+
+## Phase 10 · Interface safeguards
+
+- Keep the original mark, local fonts and shared theme tokens. Maintain accessible focus, contrast, labeled status and chart table alternatives. Keep all actions reachable with the sidebar collapsed and the mobile drawer open. Preserve the print layout.
+- Keep decoration optional. Disable reflections and shine on touch, hidden pages and reduced motion. Do not collect or persist pointer coordinates.
+- Reuse the existing monthly analysis and INR formatter. Never substitute illustrative figures or expected income for actuals. Keep empty, incomplete coverage and failed requests distinct. No changes to API contracts, schema, calculations, authentication or data ownership for styling.
+- Use the README isolated browser configuration and synthetic data. Run test --keepdb before starting the isolated server. Do not reset or drop databases. Run the build and all three Chrome suites including the five-width, two-theme route matrix. Review representative synthetic screenshots locally and keep them out of Git.

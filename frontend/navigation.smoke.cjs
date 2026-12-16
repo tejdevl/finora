@@ -1,3 +1,7 @@
+const origin =
+  process.env.FINORA_ISOLATED === "1"
+    ? "http://127.0.0.1:5174"
+    : "http://127.0.0.1:5173";
 const { chromium } = require("playwright-core");
 const assert = require("node:assert/strict");
 
@@ -5,7 +9,7 @@ const assert = require("node:assert/strict");
   const browser = await chromium.launch({ channel: "chrome" });
   try {
     const page = await browser.newPage({
-      baseURL: "http://127.0.0.1:5173",
+      baseURL: origin,
       colorScheme: "light",
     });
     page.setDefaultTimeout(8000);

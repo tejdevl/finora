@@ -1,3 +1,4 @@
+import { Contours } from "./finish";
 import { Link } from "react-router-dom";
 import {
   Bell,
@@ -125,6 +126,7 @@ export function Features() {
   return (
     <main className="catalog">
       <div className="wash">
+        <Contours />
         <section className="wrap hero">
           <div>
             <span className="tag">

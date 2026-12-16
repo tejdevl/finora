@@ -2,34 +2,11 @@
   box-sizing: border-box;
 }
 :root {
-  --ink: #10243a;
-  --text: #566778;
-  --accent: #008460;
-  --paper: white;
-  --bg: #f7faf9;
-  --mint: #e0f8ef;
-  --edge: #dde8e5;
-  --glow: #c5f5df;
   color-scheme: light;
   scroll-behavior: smooth;
 }
 [data-theme="dark"] {
-  --ink: #edf9f6;
-  --text: #adc1cc;
-  --accent: #52deac;
-  --paper: #102537;
-  --bg: #091925;
-  --mint: #123e38;
-  --edge: #27414c;
-  --glow: #155046;
   color-scheme: dark;
-}
-body {
-  background: var(--bg);
-  color: var(--ink);
-  font:
-    500 15px "Manrope Variable",
-    sans-serif;
 }
 .wrap {
   width: min(1180px, 90%);
@@ -137,12 +114,6 @@ button svg,
   font-size: 14px;
   justify-content: center;
 }
-.btn:hover,
-a.panel:hover,
-button:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 10px 24px #00533618;
-}
 .wash {
   background:
     radial-gradient(ellipse 48% 90% at 78% 50%, var(--glow), transparent),
@@ -219,26 +190,8 @@ p {
   display: grid;
   place-items: center;
 }
-.orbit {
-  position: absolute;
-  width: 82%;
-  aspect-ratio: 1;
-  border: 1px dashed #17ad804d;
-  border-radius: 50%;
-  box-shadow:
-    0 0 0 3em #46cd990c,
-    0 0 0 6em #46cd9909;
-}
 .bank {
-  width: 79%;
-  background:
-    radial-gradient(circle at 100% 0, #009473, transparent 63%),
-    linear-gradient(140deg, #083740, #005746);
   color: #e2faf1;
-  border-radius: 1.7em;
-  box-shadow: 0 2em 4em #003b3638;
-  padding: 2em;
-  transform: rotate(-5deg);
 }
 .row {
   justify-content: space-between;
@@ -258,7 +211,7 @@ p {
   border-radius: 2em;
   font-size: 0.82em;
 }
-.bank > svg {
+.bank > .spark {
   width: 100%;
   overflow: visible;
   margin: 0.65em 0;
@@ -345,12 +298,6 @@ h2 {
 .panel .row > svg {
   color: var(--text);
 }
-.dashboard {
-  display: grid;
-  grid-template-columns: 210px 1fr;
-  gap: 4%;
-  padding: 36px 0;
-}
 .dashboard section {
   min-width: 0;
 }
@@ -377,17 +324,6 @@ progress {
 @media (max-width: 1000px) {
   .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .dashboard {
-    display: block;
-  }
-  aside {
-    display: flex;
-    overflow: auto;
-    margin-bottom: 24px;
-  }
-  aside small {
-    white-space: nowrap;
   }
   nav {
     gap: 18px;

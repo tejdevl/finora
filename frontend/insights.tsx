@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import {
   BarChart,
+  Tooltip,
   Bar,
   ResponsiveContainer,
   XAxis,
@@ -10,6 +11,7 @@ import {
 import { ArrowDownLeft, ArrowUpRight, Wallet } from "lucide-react";
 import { call } from "./api";
 import "./insights.css";
+import { Contours } from "./finish";
 
 type Entry = { id: number; date: string; amount: string; description: string };
 type Row = Entry & {
@@ -224,6 +226,67 @@ function Summary({ data: d }: { data: Report }) {
   );
 }
 
+export function Snapshot() {
+  const [data, set] = useState<Report>();
+  const [failed, fail] = useState(false);
+  useEffect(() => {
+    let live = true;
+    call("intelligence/" + currentMonth() + "/0")
+      .then((d) => {
+        if (live) set(d);
+      })
+      .catch(() => {
+        if (live) fail(true);
+      });
+    return () => {
+      live = false;
+    };
+  }, []);
+  if (failed)
+    return (
+      <p role="alert">
+        Monthly activity unavailable.{" "}
+        <Link to="/dashboard/income">Open Income Analysis</Link>
+      </p>
+    );
+  if (!data) return <p role="status">Loading monthly activity...</p>;
+  if (!data.rows.length && !data.records.length)
+    return (
+      <article className="panel snapshot">
+        <Contours />
+        <div>
+          <i>
+            <Wallet />
+          </i>
+          <h3>No activity recorded this month</h3>
+          <p>
+            Import a statement or add income to see your monthly income,
+            expenses and net savings here.
+          </p>
+          <Link to="/dashboard/income">
+            Review monthly income <ArrowUpRight size={17} />
+          </Link>
+        </div>
+      </article>
+    );
+  return (
+    <div className="banking insights snapshot-data">
+      <Summary data={data} />
+      <div className="review-note row">
+        <span>
+          {data.gaps.length
+            ? "Coverage may be incomplete · " + data.gaps.join(", ")
+            : "Statement continuity unverified."}{" "}
+          {data.rows.some((r) => r.uncertain) &&
+            "Some classifications need review."}
+        </span>
+        <Link to="/dashboard/income">Review monthly income</Link>
+      </div>
+      <Comparison data={data} />
+    </div>
+  );
+}
+
 function Comparison({ data: d }: { data: Report }) {
   const chart = metrics.map(([k, name]) => ({
     name,
@@ -239,13 +302,61 @@ function Comparison({ data: d }: { data: Report }) {
             ? "Prior coverage may be incomplete."
             : "Based on available postings and receipts."}
         </p>
+        <div className="period-key">
+          <span>{d.previous.month}</span>
+          <span>{d.month}</span>
+        </div>
         <div aria-hidden="true">
           <ResponsiveContainer width="100%" height={154}>
             <BarChart data={chart} barGap={5}>
-              <XAxis dataKey="name" hide />
+              <XAxis
+                dataKey="name"
+                axisLine={false}
+                tickLine={false}
+                tick={{ fontSize: 11, fill: "var(--text)" }}
+                interval="preserveStartEnd"
+              />
+              <Tooltip
+                cursor={{ fill: "var(--mint)" }}
+                contentStyle={{
+                  background: "var(--paper)",
+                  border: "1px solid var(--edge)",
+                  borderRadius: 12,
+                }}
+                itemStyle={{ color: "var(--ink)" }}
+                formatter={(_, name, item) => {
+                  const metric = metrics.find(
+                    ([, label]) => label === item.payload.name,
+                  )?.[0];
+                  return [
+                    metric
+                      ? money(
+                          (item.dataKey === "now" ? d : d.previous).totals[
+                            metric
+                          ],
+                        )
+                      : "",
+                    String(name),
+                  ];
+                }}
+              />
               <ReferenceLine y={0} stroke="var(--edge)" />
-              <Bar dataKey="before" fill="#9db5c4" radius={5} maxBarSize={34} />
-              <Bar dataKey="now" fill="#00ab7b" radius={5} maxBarSize={34} />
+              <Bar
+                isAnimationActive={false}
+                name={d.previous.month}
+                dataKey="before"
+                fill="var(--prior)"
+                radius={5}
+                maxBarSize={34}
+              />
+              <Bar
+                isAnimationActive={false}
+                name={d.month}
+                dataKey="now"
+                fill="var(--accent)"
+                radius={5}
+                maxBarSize={34}
+              />
             </BarChart>
           </ResponsiveContainer>
         </div>
