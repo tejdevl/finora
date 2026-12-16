@@ -1,6 +1,6 @@
 # Finora contributor rules
 
-- Keep Phase 7 limited to recurring expenses and subscriptions on top of savings goals, navigation, budgets, categorization, income decisions and monthly analysis. Defer advanced reports and later phases. Preserve manual decisions and immutable postings. Keep analysis local and read-only until explicit user actions. Only public previews may show sample figures. Label all demo data and placeholders.
+- Keep Phase 8 limited to financial reports and downloads. Preserve recurring expenses, savings goals, navigation, budgets, categorization, income decisions and monthly analysis. Defer later phases. Preserve manual decisions and immutable postings. Keep analysis local and read-only until explicit user actions. Only public previews may show sample figures. Label all demo data and placeholders.
 - Read README.md for commands and financial invariants. Use Decimal, INR and Asia/Kolkata. Separate postings, forecasts and allocations.
 - Never use real statements, credentials or personal data in fixtures, logs or Git. Keep private storage outside public routes.
 - Inherit PrivateRecord and PrivateViewSet for owner-scoped resources. Raw ORM queries are unscoped. Use for_user for every read, including exports and aggregates. Derive owner from the authenticated request and validate related objects against the same owner. Test cross-user access and anonymous denial.
@@ -39,6 +39,13 @@
 - Keep local detection read-only and limited to twelve months of eligible owned debits. Never log merchant evidence or send it externally. Revalidate candidate evidence on confirmation and preserve merchant decisions. Scope every posting through statement and account ownership.
 - Serialize writes on the authenticated user before taking account locks. Preserve atomic import confirmation and database uniqueness on posting and bill/due pairs. Keep posted rows immutable. Recurring matches and forecasts must never create or recategorize expenses. Do not count forecasts in balances, income, budgets or savings.
 - Preserve the schedule anchor across short months, use Decimal INR and Kolkata dates, and distinguish estimates from matched debits. Missing coverage cannot establish nonpayment. Reminders are optional and in-app only. Cancellation never contacts a provider.
-- Follow README regression commands. Include date clamping, variable ranges, multiple plans competing for one debit, stale writes, lifecycle, coverage and owner isolation. Check detection review and reminders in Chrome at desktop, tablet and phone widths in both themes. Keep advanced reports deferred.
+- Follow README regression commands. Include date clamping, variable ranges, multiple plans competing for one debit, stale writes, lifecycle, coverage and owner isolation. Check detection review and reminders in Chrome at desktop, tablet and phone widths in both themes.
 
 - Phase 7 baseline passed all 62 PostgreSQL tests, Django checks, TypeScript, production build and both Chrome suites. Retain the clamped month-end and concurrent match regressions. Annual detection is constrained by the 12-month lookback and coverage checks are only heuristics.
+
+## Phase 8 · Reports safeguards
+
+- Keep report and export endpoints authenticated, CSRF-protected, rate-limited, no-store and read-only. Validate filters before querying. Bound comparisons, user history and export sizes. Never accept client totals, owner IDs or arbitrary spreadsheet formulas.
+- Reuse intelligence.analysis.summarize, scoped postings, budget resolution and usage, goal progress and recurring annual estimates. Keep Decimal until chart rendering. Do not sum rate percentages or add matches, forecasts, expected income or virtual allocations to actuals. Distinguish gaps, zero values and unavailable rates.
+- Derive downloads from the same report as the screen. Include filters, dates, INR and coverage. Keep user text literal in XLSX, neutralize formula prefixes in CSV, avoid markup evaluation in PDF and omit identifying metadata. Do not persist generated files or log financial details.
+- Run PostgreSQL, TypeScript, build and both Chrome suites per README. Cover custom and calendar boundaries, ownership, unverified activity, transfers, linked income, budget precedence, all download formats, formula injection, mobile tables and both themes. Keep ReportLab in runtime requirements.

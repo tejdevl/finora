@@ -51,3 +51,10 @@ urlpatterns += [path("api/goals/", Goals.as_view())]
 from recurring.views import Recurring
 
 urlpatterns += [path("api/recurring/", Recurring.as_view())]
+
+from reports.views import Reports
+
+urlpatterns += [
+    path("api/reports/", Reports.as_view()),
+    path("api/reports/export/", Reports.as_view(export=True)),
+]

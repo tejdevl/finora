@@ -1,4 +1,4 @@
-# Finora · Phase 7
+# Finora · Phase 8
 
 Personal finance workspace with email sign-in, a private profile and optional financial onboarding. [Register](http://127.0.0.1:5173/register) or [sign in](http://127.0.0.1:5173/login). The public landing page is illustrative. Authenticated dashboards have no invented balances. Import and review synthetic statements in [Banking](http://127.0.0.1:5173/dashboard/banking). Open [Income Analysis](http://127.0.0.1:5173/dashboard/income) or [Categories](http://127.0.0.1:5173/dashboard/categories) to review posted transactions.
 
@@ -6,7 +6,7 @@ See [API.md](API.md) for session rotation, request formats, onboarding fields an
 
 ## Phase 5.1 · Features and navigation
 
-Open [Features](http://127.0.0.1:5173/features) from the main navigation or either Features link on the homepage. The nine available tools use static, illustrative previews. Advanced financial reports remain Coming Soon. Get Started opens registration with the existing redirect for signed-in users. Dashboard requires a session. The account shortcut opens Profile when signed in and shows the current account page during setup or account management.
+Open [Features](http://127.0.0.1:5173/features) from the main navigation or either Features link on the homepage. All ten available tools use static, illustrative previews. Get Started opens registration with the existing redirect for signed-in users. Dashboard requires a session. The account shortcut opens Profile when signed in and shows the current account page during setup or account management.
 
 React Router handles browser history. Page changes reset scroll to the top, including Back and Forward. Motion respects the reduced-motion setting. On deployment serve index.html for client routes including /features and /dashboard/* while keeping /api/ routed to Django. No new dependencies or migrations are needed.
 
@@ -83,7 +83,7 @@ For deployment require HTTPS, SECURE_COOKIES=true, a random secret, explicit hos
 
 - frontend/main.tsx contains React Router routes, shared navigation, theme and page components. account.tsx owns the protected forms and session provider. The Phase 1 chart is unused. api.ts isolates HTTP calls. Theme preference alone is stored locally.
 - backend/config owns settings and URL routing. Use slash-terminated JSON endpoints under /api/, snake_case keys, decimal strings and standard HTTP status codes. DRF defaults to JWT authentication backed by revocable database sessions. Health is public. Keep CSRF protection for writes and allow only explicit CORS origins.
-- accounts defines User, PrivateRecord and PrivateViewSet. banking owns accounts, imports, the parser worker and review rules. transactions defines MoneyField and signed postings. intelligence owns private decisions, rules, receipts and monthly reports. budgets owns virtual spending limits, monthly overrides and suggestion dismissals. goals owns virtual savings and dated allocations. recurring owns schedules, review decisions and payment matches. Remaining app packages reserve analytics, reports and notifications. Machine learning remains deferred.
+- accounts defines User, PrivateRecord and PrivateViewSet. banking owns accounts, imports, the parser worker and review rules. transactions defines MoneyField and signed postings. intelligence owns private decisions, rules, receipts and monthly reports. budgets owns virtual spending limits, monthly overrides and suggestion dismissals. goals owns virtual savings and dated allocations. recurring owns schedules, review decisions and payment matches. reports assembles read-only reports and private downloads. Remaining app packages reserve analytics and notifications. Machine learning remains deferred.
 - Keep private files under backend/private outside static assets. No media route is mounted. Restrict filesystem access with OS permissions or Windows ACLs. Only synthetic data belongs in this development workspace.
 
 ## Financial invariants
@@ -92,7 +92,7 @@ Use Decimal with 18 digits and two decimal places for INR. Validate scale at inp
 
 ## Phase 3 upgrade and verification
 
-From backend run the following commands. Test requirements include ReportLab for synthetic PDFs. The runtime lock is requirements.txt.
+From backend run the following commands. ReportLab is required at runtime for report downloads and used in synthetic PDF tests. The runtime lock is requirements.txt.
 
 ~~~powershell
 .\.venv\Scripts\python -m pip install -r requirements-test.txt
@@ -130,7 +130,7 @@ Use the same servers and dependencies. Run the upgrade commands above including 
 - Categories applies explicit links and manual corrections first. Paired references and likely refunds, own transfers or loan credits get safety checks before personal keyword rules. Newest matching personal rule wins over general merchant rules. Clear a correction with Use automatic rules. Reanalyze reads current data without writing decisions.
 - Deposits and withdrawals include all signed movements. Income includes confirmed salary, other receipts and credits classified as Other Income. Expenses include spending categories including EMI. Investments, cash withdrawals, transfers, refunds and unclassified movements stay outside expenses. Refunds do not offset original expenses. Savings equal income minus expenses. The savings rate divides savings by income and is unavailable at zero income. Compare these estimates with the prior calendar month.
 - Scores use payroll terms, a normalized English payer name over six earlier months across accounts, nearby pay dates and amounts within 30%. Scores of at least 50 are suggested. These are local heuristics. They can miss abbreviated names, split pay or unmatched transfers. Matching references require at least six characters, opposite amounts on the same day and distinct owned accounts. No external AI calls are made.
-- Coverage warnings use the earliest and latest postings per account. Quiet days can trigger warnings. Even postings on both boundaries cannot establish complete coverage. Review uncertain entries and original statements before relying on totals. Reports currently load the selected month's rows in one response.
+- Coverage warnings use the earliest and latest postings per account. Quiet days can trigger warnings. Even postings on both boundaries cannot establish complete coverage. Review uncertain entries and original statements before relying on totals. Income Analysis loads the selected month's rows in one response.
 
 ## Phase 5 · Smart budgets
 
@@ -169,3 +169,16 @@ Apply the upgrade commands under Phase 3, including migrate, and restart Django.
 - The report loads matching history in memory. Refresh after imports or changes in another tab. No background scheduler runs.
 
 Phase 7 verification passed 62 PostgreSQL tests including 12 recurring tests, Django database and migration checks, TypeScript and the Vite production build. The navigation suite passed in Chrome at 1280, 768, 375 and 320 px. The banking suite exercised synthetic detection, confirmation, plan management and dashboard reminders at 1280, 768 and 375 px in both themes. The smoke suite leaves synthetic development data behind.
+
+## Phase 8 · Advanced financial reports
+
+Open [Reports](http://127.0.0.1:5173/dashboard/reports) after signing in. Install the updated backend requirements and restart Django. ReportLab moved from test dependencies into the runtime lock. No schema changes or data backfill are required.
+
+- Choose a calendar month, quarter, year or inclusive custom span of up to 366 days and click Run report. Calendar periods compare with the preceding full period, even for an ongoing month. Custom spans compare with the immediately preceding equal number of days. Dates use Asia/Kolkata. Trends use daily values through 31 days and calendar months for longer periods. Expand View chart data for exact values.
+- The reports service reuses Income Analysis for each date slice, including linked receipts, duplicate checks and corrections. External receipts appear only in All accounts. The transaction list includes these receipts separately from bank movements. Expected profile values are excluded everywhere. Net savings and the rate use combined income and expenses across the period. Charts use numbers for drawing only.
+- A gap means the selected account lacks a posting on a boundary of a selected calendar-month slice. The all-accounts check covers every account. This can flag quiet days or ongoing months. Even boundary postings cannot prove full coverage. Read totals as recorded amounts. Blank values indicate unavailable data or an undefined rate. Merchant estimates group normalized expense descriptions, so similar names may combine and spelling variants may split.
+- Budget rows compare selected spending with full monthly limits, including partial months and single-account views. Summary rows use Overall first, otherwise the pool of budgeted categories. Goal balances reflect current progress across all accounts, with dated contributions and withdrawals in the selected period. Goals are hidden in a single-account view. Recurring matches use stored payments by posting date. Current active commitments are estimates, with only account-specific plans in a single-account view. Neither plans nor allocations add income or expenses.
+- Search and pagination are local to the transaction table. Print and downloads include the full applied period. Downloads recalculate when requested. Refresh the report after edits elsewhere. PDF is a branded, printable tabular report. Its built-in fonts cover Western characters. Use XLSX or UTF-8 CSV for multilingual descriptions. CSV contains labeled sections. XLSX has one sheet per section and stores high-precision numbers beyond Excel's 15 digits as text.
+- Downloads contain private descriptions. Keep them on a trusted device. The server generates files in memory and omits raw statements, separate reference fields, credentials, account number fields, profile details and internal IDs. Free-text descriptions can contain sensitive information. See API.md for limits. Queries and spreadsheet files run synchronously. The development rate limit uses a local cache.
+
+Phase 8 verification passed all 70 PostgreSQL tests, including eight report tests, database and migration checks, TypeScript and the production build. Chrome navigation and authenticated report layouts passed at 1280, 768, 375 and 320 px in both themes. The banking suite checked all four reporting periods, an account filter, chart rendering, a donut tooltip, pagination, search, print output and PDF, XLSX and CSV downloads. It leaves synthetic development records in PostgreSQL.

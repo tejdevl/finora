@@ -47,6 +47,7 @@ import { Goals } from "./goals";
 import { Budgets } from "./budgets";
 import { Banking } from "./banking";
 import { call } from "./api";
+const ReportsPage = lazy(() => import("./reports"));
 const InsightsPage = lazy(() =>
   import("./insights").then((m) => ({ default: m.Insights })),
 );
@@ -100,6 +101,12 @@ const features = [
     "Review recurring debits and see which regular bills are coming up.",
     Repeat,
     "recurring",
+  ],
+  [
+    "Financial reports",
+    "Compare periods, explore spending trends and download your report.",
+    Files,
+    "reports",
   ],
 ] as const;
 
@@ -418,7 +425,15 @@ function Dashboard() {
           <Route path="budgets" element={<Budgets />} />
           <Route path="goals" element={<Goals />} />
           <Route path="recurring" element={<Recurring />} />
-          {sections.slice(8).map(([name]) => (
+          <Route
+            path="reports"
+            element={
+              <Suspense fallback={<p role="status">Loading reports…</p>}>
+                <ReportsPage />
+              </Suspense>
+            }
+          />
+          {sections.slice(9).map(([name]) => (
             <Route
               key={name}
               path={name.toLowerCase()}

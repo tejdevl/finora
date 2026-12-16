@@ -72,13 +72,12 @@ const tools = [
     "Broadband",
     "Due in 3 days",
   ],
-] as const;
-
-const upcoming = [
   [
     Files,
     "Advanced financial reports",
-    "Explore longer-term trends in income and expenses across accounts.",
+    "Compare income, spending and savings across dates or accounts. Review merchants, budgets and recurring costs, then export a private report.",
+    "Quarterly report",
+    "PDF · XLSX · CSV",
   ],
 ] as const;
 
@@ -192,23 +191,6 @@ export function Features() {
               </div>
             </div>
           </article>
-        </div>
-      </section>
-      <section className="wrap tool-section upcoming">
-        <h2>Coming Soon</h2>
-        <div className="tool-grid">
-          {upcoming.map(([Icon, title, copy]) => (
-            <article key={title} className="panel">
-              <div className="row">
-                <i>
-                  <Icon />
-                </i>
-                <small>Coming Soon</small>
-              </div>
-              <h3>{title}</h3>
-              <p>{copy}</p>
-            </article>
-          ))}
         </div>
       </section>
     </main>

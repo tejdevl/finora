@@ -21,6 +21,8 @@ export async function call(
   retry = true,
 ): Promise<any> {
   const banking =
+    path === "reports" ||
+    path === "reports/export" ||
     path === "recurring" ||
     path === "goals" ||
     path.startsWith("budgets/") ||
@@ -46,6 +48,11 @@ export async function call(
   if (res.status === 204) {
     if (!banking) forget();
     return;
+  }
+  if (res.ok && path === "reports/export") {
+    const file = await res.blob();
+    if (origin !== account) throw Error("Session changed.");
+    return file;
   }
   const result = await res
     .json()

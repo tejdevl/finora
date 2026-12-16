@@ -1,4 +1,4 @@
-# Finora API · Phase 7
+# Finora API · Phase 8
 
 ## Authentication
 
@@ -146,3 +146,21 @@ POST one action and refetch. Synthetic examples are independent.
 - Confirm accepts optional changes to suggested fields, keeping the detected merchant and account. The key is rechecked against current owned postings. Reject and dismiss return saved true. Other successes return id and version. Send current id and version for edits and state transitions. Validation returns 400, authentication or CSRF failures 403, inaccessible IDs 404 and stale proposals or plan versions 409. Cancelled plans are closed. See README for matching limits.
 
 Phase 7 verification included PostgreSQL concurrent claims on one posting, CSRF, isolation, stale evidence, preserved decisions, date boundaries, ranges and missing coverage. The Chrome suite exercised the private API through statement import, detection and lifecycle changes. No provider API or external reminders are involved.
+
+## Phase 8 · Financial reports
+
+POST JSON to /api/reports/ for analysis or /api/reports/export/ for a file. Both are read-only, require a bearer session and X-CSRFToken, and return Cache-Control no-store. Send filters in the body. Never supply an owner. Use decimal strings for returned INR amounts.
+
+~~~json
+{"period":"quarterly","start":"2026-05-10","account":0}
+~~~
+
+~~~json
+{"period":"custom","start":"2026-03-15","end":"2026-04-14","account":0,"file":"xlsx"}
+~~~
+
+- period accepts monthly, quarterly, yearly or custom. start is any ISO day in the desired calendar period. Only custom requires and accepts end. Start years run from 1900 through 9998. End must fall within 366 days inclusive and through year 9998. The prior window follows the rules in README.md. account defaults to 0 for all, otherwise use an owned bank account ID.
+- JSON includes accounts, account label, currency, period, current, previous, trends, categories, merchants, insights, budgets, goals, contributions, recurring and rows. current and previous include start, end, observed, incomplete, postings count, rate and totals with income, expenses, savings, salary, other, deposits and withdrawals. Check observed before displaying totals. Review incomplete even when observed is true. A null rate means no income. Budget rows include observed and incomplete flags for each month. Hide spending, utilization and overspending when there are no postings. A zero budget limit has no utilization percentage.
+- Rows include date, account label, description, signed amount, category, counted and uncertain. Linked income appears once. Excluded rows remain bank movements. The ten highest merchant groups use expense rows only. Budget summaries take precedence over detail rows. Goals are current snapshots. Recurring matched debits and monthly and annual estimates are distinct.
+- Export requires file equal to pdf, xlsx or csv. The response is a binary attachment. It repeats the report filters, currency, coverage notices and comparison dates. Client search and pagination have no effect on download contents.
+- A user can make 30 combined requests per minute. Selected and previous periods together allow up to 10,000 postings and 10,000 receipts. Other limits are 500 accounts, 500 rules, 500 goals, 10,000 allocations across goal history and 500 active plans. PDF allows at most 2,000 combined transactions and contribution entries and 250,000 transaction description characters. Use CSV or XLSX for larger exports. Errors use 400 for invalid or excessive requests, 403 for authentication or CSRF, 404 for unavailable accounts and 429 for throttling.

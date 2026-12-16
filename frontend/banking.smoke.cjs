@@ -373,6 +373,88 @@ const { randomUUID } = require("crypto");
     p.once("dialog", (d) => d.accept());
     await click("Cancel plan");
     await p.locator(".bill-card .tag").getByText("Cancelled").waitFor();
+    await click("Reports");
+    const report = p.locator(".reports");
+    await report.locator(".range-note").waitFor();
+    await report.getByLabel("Month", { exact: true }).fill("2026-04");
+    await click("Run report");
+    await report
+      .locator(".range-note")
+      .getByText(/2026-04-01/)
+      .waitFor();
+    await report.locator(".report-metrics").getByText("₹80.80").waitFor();
+    await report.locator(".recharts-pie-sector").first().waitFor();
+    await report.locator(".recharts-bar-rectangle").first().waitFor();
+    await report.locator(".recharts-line-dot").first().waitFor();
+    for (const width of [1280, 768, 375, 320]) {
+      await layout(width, "reports");
+      if (process.env.FINORA_REPORT_PREVIEW && width !== 320) {
+        await report.scrollIntoViewIfNeeded();
+        await p.screenshot({
+          path: process.env.FINORA_REPORT_PREVIEW + width + ".png",
+          fullPage: true,
+        });
+      }
+    }
+    await p.setViewportSize({ width: 1280, height: 840 });
+    await report
+      .locator(".recharts-pie-sector path")
+      .first()
+      .hover({ position: { x: 80, y: 12 } });
+    await report
+      .locator(".report-donut .recharts-tooltip-wrapper")
+      .waitFor({ state: "visible" });
+    await p.emulateMedia({ media: "print" });
+    const printed = await p.pdf({ format: "A4" });
+    if (printed.length < 1000) throw Error("print failed");
+    await p.emulateMedia({ media: "screen" });
+    await click("Next");
+    await report.getByText(/11–20 of/).waitFor();
+    await report.getByLabel("Search transactions").fill("Corrected");
+    await report.getByText("Corrected example", { exact: true }).waitFor();
+    for (const file of ["pdf", "xlsx", "csv"]) {
+      const [download] = await Promise.all([
+        p.waitForEvent("download"),
+        click(file.toUpperCase()),
+      ]);
+      if (
+        !download.suggestedFilename().endsWith("." + file) ||
+        (await download.failure())
+      )
+        throw Error("download failed");
+      await download.delete();
+    }
+    await report
+      .getByRole("combobox", { name: "Period", exact: true })
+      .selectOption("quarterly");
+    await report.getByLabel("Year", { exact: true }).fill("2026");
+    await report
+      .getByRole("combobox", { name: "Quarter", exact: true })
+      .selectOption("1");
+    await report
+      .getByRole("combobox", { name: "Bank account" })
+      .selectOption({ index: 1 });
+    await click("Run report");
+    await report
+      .locator(".range-note")
+      .getByText(/Synthetic savings.*2026-06-30/)
+      .waitFor();
+    await report
+      .getByRole("combobox", { name: "Period", exact: true })
+      .selectOption("yearly");
+    await click("Run report");
+    await report
+      .locator(".range-note")
+      .getByText(/2026-12-31/)
+      .waitFor();
+    await report
+      .getByRole("combobox", { name: "Period", exact: true })
+      .selectOption("custom");
+    await report.locator("[name=start]").fill("2001-01-01");
+    await report.locator("[name=end]").fill("2001-01-05");
+    await click("Run report");
+    await text("No activity recorded").waitFor();
+    console.log("Reports filters, charts, table and downloads PASS");
     await p.locator('nav a[href="/features"]').click();
     await p.locator('.actions a[href="/dashboard"]').click();
     await p.locator('aside .active[href="/dashboard"]').waitFor();

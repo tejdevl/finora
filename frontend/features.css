@@ -148,8 +148,7 @@
   gap: 6%;
   align-items: center;
 }
-.budget-feature p,
-.upcoming p {
+.budget-feature p {
   margin: 0;
 }
 .budget-example {
@@ -161,16 +160,8 @@
   height: 16px;
   margin: 14px 0;
 }
-.upcoming {
+.catalog {
   padding-bottom: 68px;
-}
-.upcoming .panel {
-  border-style: dashed;
-  background: transparent;
-}
-.upcoming i {
-  color: var(--text);
-  background: var(--edge);
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .tool-grid article:hover {
@@ -238,16 +229,5 @@
   .catalog .actions .btn {
     flex: 1;
     white-space: nowrap;
-  }
-}
-
-@media (min-width: 661px) {
-  .upcoming .tool-grid {
-    grid-template-columns: 1fr;
-  }
-}
-@media (min-width: 1051px) {
-  .tool-section .tool-grid .budget-feature {
-    grid-column: 1 / -1;
   }
 }
