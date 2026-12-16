@@ -1,6 +1,8 @@
-# Finora · Phase 1
+# Finora · Phase 3
 
-An MCA personal finance project. The landing page and dashboard show synthetic illustrations. Only the API status is live. No uploads, bank connections, login UI, transaction processing, forecasts or recommendations are enabled.
+Personal finance workspace with email sign-in, a private profile and optional financial onboarding. [Register](http://127.0.0.1:5173/register) or [sign in](http://127.0.0.1:5173/login). The public landing page is illustrative. Authenticated dashboards have no invented balances. Import and review synthetic statements in [Banking](http://127.0.0.1:5173/dashboard/banking). Categorization, salary detection and analytics remain future work.
+
+See [API.md](API.md) for session rotation, request formats, onboarding fields and rate limits.
 
 ## Run this prepared Windows workspace
 
@@ -12,7 +14,7 @@ $ctl = ".local\node_modules\@embedded-postgres\windows-x64\native\bin\pg_ctl.exe
 # If stopped
 & $ctl -D .local/data -l .local/postgres.log -o "-p 55432 -h 127.0.0.1" start
 Set-Location backend
-.\.venv\Scripts\python manage.py runserver 127.0.0.1:8000
+.\.venv\Scripts\python manage.py runserver 127.0.0.1:8001
 ~~~
 
 In another terminal from the root run the frontend commands below. To shut down the database after stopping Django, run `& $ctl -D .local/data stop` from the root with the same variable defined.
@@ -30,18 +32,18 @@ CREATE DATABASE finora OWNER finora;
 ~~~powershell
 Set-Location backend
 py -3.13 -m venv .venv
-.\.venv\Scripts\python -m pip install -r requirements.txt
+.\.venv\Scripts\python -m pip install -r requirements-test.txt
 if (!(Test-Path .env)) { Copy-Item .env.example .env }
 .\.venv\Scripts\python -c "import secrets; print(secrets.token_urlsafe(64))"
 ~~~
 
-Put the generated key in DJANGO_SECRET_KEY and the role password in PGPASSWORD in backend/.env. Match PGPORT to your server (default 5432). Shell environment values win over the file.
+Put the generated key in DJANGO_SECRET_KEY and the role password in PGPASSWORD in backend/.env. The supplied example uses 55432. Match PGPORT to your server. Shell environment values win over the file.
 
 ~~~powershell
 .\.venv\Scripts\python manage.py migrate
 .\.venv\Scripts\python manage.py makemigrations --check
 .\.venv\Scripts\python manage.py test
-.\.venv\Scripts\python manage.py runserver 127.0.0.1:8000
+.\.venv\Scripts\python manage.py runserver 127.0.0.1:8001
 ~~~
 
 ### Frontend from the repository root
@@ -53,15 +55,52 @@ npm.cmd run build
 npm.cmd run dev -- --host 127.0.0.1
 ~~~
 
-Open [Finora](http://127.0.0.1:5173/) or [Dashboard](http://127.0.0.1:5173/dashboard). Vite proxies /api/ to Django. [GET /api/health/](http://127.0.0.1:8000/api/health/) returns `{"status":"ok"}` for process liveness only.
+Open [Finora](http://127.0.0.1:5173/) or [Dashboard](http://127.0.0.1:5173/dashboard). Vite proxies /api/ to Django. [GET /api/health/](http://127.0.0.1:8001/api/health/) returns `{"status":"ok"}` for process liveness only.
+
+## Authentication setup
+
+Install updated requirements and run migrate even on a Phase 1 checkout. Use port 8001. The old port 8000 process may still serve Phase 1. For loopback HTTP only set SECURE_COOKIES=false in backend/.env. Keep DJANGO_DEBUG=false. Use 127.0.0.1 throughout.
+
+Development reset mail is written to ignored backend/private/outbox/*.eml. Open the latest message locally and follow its link. Treat the directory as sensitive and restrict its Windows ACL. Never commit or share messages. To use SMTP, set EMAIL_BACKEND=django.core.mail.backends.smtp.EmailBackend and configure EMAIL_HOST, EMAIL_PORT (587 for STARTTLS), EMAIL_HOST_USER, EMAIL_HOST_PASSWORD and DEFAULT_FROM_EMAIL. Set FRONTEND_URL to the trusted frontend origin without a trailing slash.
+
+For deployment require HTTPS, SECURE_COOKIES=true, a random secret, explicit hosts and origins, same-origin API routing and SPA fallback. Replace the development background mail thread with a monitored durable queue. See API.md for throttle limitations. Registration does not verify mailbox ownership. Use only synthetic accounts in this development project.
 
 ## Architecture
 
-- frontend/main.tsx contains React Router routes, shared navigation, theme and page components. Trend.tsx loads Recharts on demand. api.ts isolates HTTP calls. Theme preference alone is stored locally.
-- backend/config owns settings and URL routing. Use slash-terminated JSON endpoints under /api/, snake_case keys, decimal strings and standard HTTP status codes. DRF requires authenticated sessions by default. Health is public. Keep CSRF protection for writes and allow only explicit CORS origins.
-- accounts defines User, PrivateRecord and PrivateViewSet. banking contains the owner-linked display alias. transactions defines MoneyField. Remaining app packages reserve intelligence, analytics, budgets, goals, recurring, reports and notifications. Pandas, scikit-learn, pdfplumber and openpyxl are deferred until their workflows exist.
+- frontend/main.tsx contains React Router routes, shared navigation, theme and page components. account.tsx owns the protected forms and session provider. The Phase 1 chart is unused. api.ts isolates HTTP calls. Theme preference alone is stored locally.
+- backend/config owns settings and URL routing. Use slash-terminated JSON endpoints under /api/, snake_case keys, decimal strings and standard HTTP status codes. DRF defaults to JWT authentication backed by revocable database sessions. Health is public. Keep CSRF protection for writes and allow only explicit CORS origins.
+- accounts defines User, PrivateRecord and PrivateViewSet. banking owns accounts, imports, the parser worker and review rules. transactions defines MoneyField and signed postings. Remaining app packages reserve intelligence, analytics, budgets, goals, recurring, reports and notifications. Machine learning remains deferred.
 - Keep private files under backend/private outside static assets. No media route is mounted. Restrict filesystem access with OS permissions or Windows ACLs. Only synthetic data belongs in this development workspace.
 
 ## Financial invariants
 
 Use Decimal with 18 digits and two decimal places for INR. Validate scale at input and avoid floats. Use aware timestamps and Asia/Kolkata calendar boundaries. Only posted, deduplicated actual transactions affect balances. Expected income is a forecast until matched to a posting. Budgets and earmarked savings are virtual allocations and never create spending. Exclude internal transfers from aggregate income and expenses. Keep currencies separate until a conversion policy exists.
+
+## Phase 3 upgrade and verification
+
+From backend run the following commands. Test requirements include ReportLab for synthetic PDFs. The runtime lock is requirements.txt.
+
+~~~powershell
+.\.venv\Scripts\python -m pip install -r requirements-test.txt
+.\.venv\Scripts\python manage.py migrate
+.\.venv\Scripts\python manage.py check --database default
+.\.venv\Scripts\python manage.py makemigrations --check --dry-run
+.\.venv\Scripts\python manage.py test
+~~~
+
+Restart Django after upgrading. In frontend run npm.cmd ci and npm.cmd run build. With both servers running and Chrome installed, run npm.cmd run test:banking. This creates a random synthetic user and private sample postings in the local development database and signs out. Use a dedicated development database. Django tests use a separate test database.
+
+### Import workflow
+
+1. Create a savings, current or other account. Enter a bank name and alias, optionally the last four digits. Check the destination before upload. Finora does not verify the account number with a bank.
+2. Drop a synthetic statement on Import statement. Confirm the header and column mapping. Supply missing opening or closing balances if known. Select newest first for reverse order. Dates use the Indian calendar day with ISO or day-first dates.
+3. Review signs, dates, references and running balances. Fix ambiguous rows or exclude them. Retain genuine repeats individually. Choose Skip for existing postings to preserve reconciliation. An exclusion interrupts that chain. Recheck edits before confirming. Review warnings explicitly. Zero comparisons means balances are unverified.
+4. Confirmation writes a private audit record and postings in one transaction. History lists confirmed imports. Transactions displays the most recent 100 postings. Byte-identical reuploads to the same account cannot add excluded rows later. There is no undo or editing of confirmed postings in this phase.
+
+### Supported inputs and limits
+
+- UTF-8 CSV including BOM, quoted fields, Indian grouping, multiline descriptions and common comma, tab, semicolon or pipe delimiters. Single values-only XLSX sheet. Store references and long numbers as text to preserve zeros and precision. Formulas and error cells are rejected.
+- Text PDFs with ruled transaction tables or pipe-separated rows, including password-protected exports supported by pdfminer. Scanned and blank pages fail with guidance. There is no OCR. Borderless or unusual layouts can fail or omit content outside detected tables. Compare with the original and use CSV when uncertain.
+- Synthetic tests cover selected header aliases for SBI, HDFC, ICICI, Axis, Kotak and Canara. These do not establish compatibility with every bank export. Generic mapping supports other headers. Use one account, consistent columns and INR amounts per file.
+- Up to 2 MiB per file, 40 PDF pages, 1,100 extracted rows, 32 columns, 2,000 characters per cell, 350,000 serialized table characters and 1,000 review rows. XLSX limits include 150 archive members, 12 MiB uncompressed and 180× expansion per entry.
+- Processing uses private memory, a 20-second timeout, worker memory limits and two worker slots per Django process. File bytes and passwords are discarded after processing. Signed previews contain sensitive data and expire after 30 minutes. Leaving the page discards the in-memory review. Confirmed imports retain the file digest, extracted table from the header onward, mapping, corrections, decisions and checks in PostgreSQL. Protect the database and backups. Set deployment request limits, shared throttling, worker isolation, encryption and retention policies before handling sensitive material.

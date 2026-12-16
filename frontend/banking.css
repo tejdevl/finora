@@ -1,0 +1,190 @@
+.banking {
+  overflow-wrap: anywhere;
+}
+.banking .row {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.banking button {
+  margin: 0;
+  width: auto;
+  height: auto;
+  padding: 10px 14px;
+  font: inherit;
+  font-weight: 700;
+  font-size: 14px;
+}
+.banking button:not(.btn) {
+  background: var(--bg);
+  border: 1px solid var(--edge);
+}
+.banking .switcher {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  margin: 4px 0 22px;
+  border-bottom: 1px solid var(--edge);
+}
+.switcher a {
+  font-weight: 750;
+  font-size: 14px;
+  padding: 12px;
+  color: var(--text);
+}
+.switcher .active {
+  border-bottom: 3px solid var(--accent);
+  color: var(--accent);
+}
+.banking .editor {
+  margin: 0;
+  max-width: none;
+  padding: clamp(16px, 3vw, 28px);
+  box-shadow: none;
+}
+.banking .vault {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  margin-top: 18px;
+}
+.vault article {
+  background: linear-gradient(135deg, var(--paper) 55%, var(--mint));
+  transition: 0.2s;
+}
+.vault article:hover {
+  transform: translateY(-3px);
+}
+.vault a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--accent);
+  font-weight: 800;
+  margin-top: 24px;
+}
+.banking .item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 14px 0;
+  flex-wrap: wrap;
+}
+.item b {
+  margin-left: auto;
+}
+.banking p {
+  margin: 0;
+  font-size: 14px;
+}
+.flow {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.flow .drop {
+  position: relative;
+  cursor: pointer;
+  text-align: center;
+  justify-items: center;
+  border: 2px dashed var(--accent);
+  padding: 36px 12px;
+  background: var(--bg);
+  border-radius: 16px;
+  gap: 14px;
+  transition: 0.2s;
+}
+.drop svg {
+  color: var(--accent);
+}
+.drop strong {
+  font-size: 20px;
+  letter-spacing: -0.04em;
+  max-width: 100%;
+}
+.drop input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  height: 100%;
+  cursor: pointer;
+}
+.flow .drop:hover,
+.flow .drop:focus-within,
+.notice {
+  background: var(--mint);
+}
+.flow .drop:focus-within {
+  outline: 3px solid var(--accent);
+}
+.flow .maps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+  gap: 12px;
+}
+.flow .tick {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.tick input {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+.flow small svg {
+  vertical-align: middle;
+  color: var(--accent);
+}
+.flow .record {
+  padding: 18px;
+  gap: 12px;
+}
+.record .maps {
+  align-items: start;
+}
+.record textarea {
+  min-width: 0;
+  width: 100%;
+  resize: vertical;
+  font: inherit;
+  font-weight: 500;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  padding: 9px;
+  font-size: 14px;
+}
+.notice,
+.banking [role="alert"],
+.flow [aria-live]:not(:empty) {
+  background: var(--mint);
+  border-left: 3px solid var(--accent);
+  border-radius: 8px;
+  padding: 12px;
+}
+.flow [aria-live]:empty {
+  display: none;
+}
+.banking [role="alert"] {
+  margin-bottom: 14px;
+}
+@media (max-width: 600px) {
+  .switcher a {
+    padding: 9px 4px;
+    font-size: 12px;
+  }
+  .flow .maps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .record .maps label {
+    font-size: 12px;
+  }
+  .banking .item {
+    gap: 8px;
+  }
+}

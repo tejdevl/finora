@@ -1,0 +1,53 @@
+# Finora API · Phase 3
+
+## Authentication
+
+Use the same origin via Vite. Paths below are relative to /api/auth/ with trailing slashes. Responses are JSON except 204. Use Content-Type application/json except avatar. Responses are marked no-store.
+
+1. GET csrf/ returns csrf and sets an HttpOnly CSRF cookie. Include both the cookie and X-CSRFToken header with that value on every POST and PATCH. Use a consistent host throughout.
+2. POST register/ with email and password. Expect the same 200 message for new or existing addresses. Sign in separately. Passwords require 12–256 characters, Django similarity, common-password and numeric checks.
+3. POST login/ with email and password. A 200 response provides access and user_id. Keep access in memory and send Authorization: Bearer followed by the JWT on private requests. The refresh cookie is HttpOnly, SameSite Strict and limited to /api/auth/.
+4. POST refresh/ with an empty object on page load or access expiry. Rotation invalidates both old credentials. Never replay the old cookie. The original seven-day deadline does not slide. A 401 requires login. POST logout/ with an empty object revokes the cookie session and returns 204.
+5. POST forgot/ with email. A generic 200 acknowledges submission. The email link carries uid and token in the URL fragment. POST reset/ with uid, token and password within 30 minutes. Authenticated POST change/ takes current and password. Both return 204 and revoke all sessions for the affected user.
+
+## Private profile
+
+GET me/ returns email, name, currency, theme, avatar (base64 JPEG or empty), occupation, salary, savings_target, completed and sources. PATCH me/ accepts any subset except email, currency and avatar. Only the authenticated owner is addressed. Never pass owner IDs.
+
+- theme accepts system, light or dark. occupation accepts an empty string, salaried, student, freelancer, business, variable or none.
+- salary and savings_target are monthly INR decimal strings or null. Values must be nonnegative with at most 16 whole digits and two decimal places.
+- sources replaces the complete expected-income list atomically when supplied. Omit to preserve or send [] to clear. Up to 25 entries with optional name, amount and frequency (weekly, monthly, quarterly, yearly or variable). Amount follows the same decimal rules and refers to one period.
+- completed is a boolean. Skip leaves the profile incomplete. No estimate creates a posting.
+- POST avatar/ as multipart form field avatar. JPEG or PNG only, still images up to 2 MiB and 12 million pixels. Server decodes, resizes and re-encodes JPEG up to 320 × 320. Returns the updated private profile.
+
+Validation failures return 400, missing or invalid access and CSRF failures return 403, and throttling returns 429. Errors may contain detail, a list of messages or a mapping of field errors. Use GET /api/health/ for public process liveness.
+
+## Operational limits
+
+Access lasts five minutes. Login, register and forgot each allow six requests per normalized address per hour. Public authentication writes except logout, plus change and avatar, each allow 15 requests per client IP per minute. Development throttles use Django's process-local cache and direct client IP. Configure shared throttling, trusted proxy handling and upload limits before deployment. Periodically purge expired LoginSession rows. Do not log request bodies, cookies, authorization headers, email content or reset links.
+
+## Banking
+
+All paths below are relative to /api/banking/. Use the same bearer header, session refresh and CSRF rules as for private profiles. Use JSON unless specified. Never send owner IDs. Unowned account lookups return 404. All responses are private and marked no-store.
+
+- GET or POST accounts/ lists or creates accounts. GET or PATCH accounts/{id}/ reads or edits an account. Fields are bank, alias (each up to 80 characters), kind (savings, current, other) and optional last_four (empty or four digit string). Show only a masked suffix.
+- POST accounts/{id}/extract/ uses multipart file and optional password. Let the browser set the multipart boundary. Maximum 12 attempts per user per minute. Success returns ticket, headers (first 30 rows), profile, header and mapping. A previously confirmed file returns imported with the existing summary. Keep the signed, readable ticket in memory only. It binds the table and digest to this owner and account for 30 minutes.
+- POST accounts/{id}/review/ accepts ticket and options. Header and column indexes start at zero. Edit keys are one-based extracted table lines. Example options follow.
+
+~~~json
+{
+  "header": 0,
+  "mapping": {"date":0,"description":1,"debit":2,"credit":3,"balance":4,"reference":5},
+  "opening": "100.00",
+  "closing": "",
+  "reverse": false,
+  "edits": {"2":{"values":{"description":"Synthetic example"},"choice":"keep"}}
+}
+~~~
+
+Map distinct date and description columns plus debit and/or credit, or amount with optional direction. Amount alone requires an explicit sign or DR/CR suffix. Direction accepts DR, CR, debit or credit with unsigned magnitude. Balance and reference are optional. Dates use day first or ISO. Set reverse for descending order. Opening and closing can come from two-cell labeled rows or explicit overrides.
+
+Review returns normalized rows, count, ready, checks, warnings, opening, closing and revision. Corrections use mapped field names. Auto imports valid unmatched rows. Equal calendar date and signed amount within the account or preview trigger review. Up to three existing descriptions and references are shown. Choose keep for a separate posting, skip for an existing match or exclude to omit a line and interrupt running reconciliation. Review again after changes. No preview writes a posting.
+
+- POST accounts/{id}/confirm/ repeats ticket and identical options plus revision and boolean acknowledge (required true for warnings). The server locks the account, recomputes matches and checks the authenticated revision. A stale preview returns 409. Invalid, expired or unresolved previews return 400. Success returns 201 with summary. Same-account replay by SHA-256 returns 200 with the original summary. No automatic merging or income classification occurs.
+- GET history/ lists confirmed summaries newest first with id, account, created, format, count and warnings. GET postings/ returns the latest 100 rows by date and ID with account, statement, line, date, description, reference, signed amount and optional balance. Monetary values are INR strings. Format timestamps in Asia/Kolkata.

@@ -1,6 +1,6 @@
 import { createRoot } from "react-dom/client";
 import { BrowserRouter, Link, NavLink, Routes, Route } from "react-router-dom";
-import { useState, useEffect, lazy, Suspense } from "react";
+import { useState, useEffect } from "react";
 import {
   Moon,
   Sun,
@@ -26,7 +26,16 @@ import { getHealth } from "./api";
 import "@fontsource-variable/manrope";
 import "./style.css";
 
-const Trend = lazy(() => import("./Trend"));
+import {
+  Auth,
+  Session,
+  useSession,
+  Private,
+  Profile,
+  SignOut,
+} from "./account";
+import { Banking } from "./banking";
+import { call } from "./api";
 const sections = [
   ["Overview", LayoutDashboard],
   ["Banking", Landmark],
@@ -42,7 +51,7 @@ const sections = [
 const features = [
   [
     "Statement analysis",
-    "Turn bank statements into organized transactions and spot income automatically.",
+    "Turn bank statements into organized transactions and review each entry before importing.",
     FileText,
     "banking",
   ],
@@ -67,6 +76,15 @@ const features = [
 ] as const;
 
 function Header() {
+  const { user, set: setUser } = useSession();
+  useEffect(() => {
+    if (user)
+      set(
+        user.theme === "system"
+          ? matchMedia("(prefers-color-scheme: dark)").matches
+          : user.theme === "dark",
+      );
+  }, [user?.theme]);
   const [dark, set] = useState(
     () =>
       localStorage.theme === "dark" ||
@@ -98,11 +116,24 @@ function Header() {
           </Link>
           <NavLink to="/dashboard">Dashboard</NavLink>
         </nav>
-        <button aria-label="Toggle color theme" onClick={() => set(!dark)}>
+        <button
+          aria-label="Toggle color theme"
+          onClick={async () => {
+            set(!dark);
+            if (user)
+              try {
+                setUser(
+                  await call("me", { theme: dark ? "light" : "dark" }, "PATCH"),
+                );
+              } catch {
+                set(dark);
+              }
+          }}
+        >
           {dark ? <Sun /> : <Moon />}
         </button>
-        <Link className="btn" to="/dashboard">
-          Open dashboard <ArrowUpRight />
+        <Link className="btn" to={user ? "/dashboard" : "/login"}>
+          {user ? "Dashboard" : "Sign in"} <ArrowUpRight />
         </Link>
       </div>
     </header>
@@ -206,15 +237,16 @@ function Home() {
               income, spending and savings into one clear view.
             </p>
             <div className="actions">
-              <Link className="btn" to="/dashboard">
-                Explore dashboard <ArrowRight />
+              <Link className="btn" to="/register">
+                Get started <ArrowRight />
               </Link>
               <a className="btn outline" href="#features">
                 View features
               </a>
             </div>
             <small className="safe">
-              <ShieldCheck size={17} /> Demo mode · No bank connection required
+              <ShieldCheck size={17} /> Illustrative preview · No bank
+              connection required
             </small>
           </div>
           <Preview />
@@ -244,6 +276,7 @@ function Home() {
   );
 }
 function Dashboard() {
+  const { user } = useSession();
   const [status, set] = useState("Checking API");
   useEffect(() => {
     const c = new AbortController();
@@ -260,55 +293,49 @@ function Dashboard() {
         {sections.map(([name, Icon], n) => (
           <NavLink
             key={name}
-            end
+            end={name !== "Banking"}
             to={n ? "/dashboard/" + name.toLowerCase() : "/dashboard"}
           >
             <Icon size={19} />
             {name}
           </NavLink>
         ))}
+        <NavLink to="/profile">Profile</NavLink>
+        <NavLink to="/settings">Security</NavLink>
+        <SignOut />
         <small>{status}</small>
       </aside>
       <section>
-        <span className="tag">Demo · Illustrative data</span>
+        <span className="tag">{user?.currency} · Personal workspace</span>
         <Routes>
           <Route
             index
             element={
               <>
-                <h2>Financial overview</h2>
-                <p>June 2026</p>
-                <div className="grid stats">
-                  {[
-                    ["Income", "₹75,000"],
-                    ["Expenses", "₹42,000"],
-                    ["Net savings", "₹33,000"],
-                  ].map(([label, value]) => (
-                    <article key={label} className="panel">
-                      {label}
-                      <h2>{value}</h2>
-                    </article>
-                  ))}
-                  <article className="panel trend">
-                    <h3>Monthly cash flow</h3>
-                    <Suspense fallback="Loading chart…">
-                      <Trend />
-                    </Suspense>
-                  </article>
-                  <article className="panel">
-                    <i>
-                      <Target />
-                    </i>
-                    <h3>Savings goal</h3>
-                    <p>Emergency fund</p>
-                    <progress value={75} max={100} />
-                    <b>₹45,000 of ₹60,000</b>
-                  </article>
-                </div>
+                <h2>Welcome{user?.name ? " back, " + user.name : ""}</h2>
+                <article className="panel empty">
+                  <i>
+                    <Landmark />
+                  </i>
+                  <h3>Your bank statements</h3>
+                  <p>
+                    Review statement rows before importing them. Expected income
+                    stays in your financial profile.
+                  </p>
+                  <Link to="/dashboard/banking">Manage bank accounts</Link>
+                  <Link to={user?.completed ? "/profile" : "/onboarding"}>
+                    {user?.completed
+                      ? "Edit financial profile"
+                      : "Finish optional setup"}{" "}
+                    →
+                  </Link>
+                </article>
               </>
             }
           />
-          {sections.slice(1).map(([name]) => (
+          <Route path="banking/*" element={<Banking />} />
+          <Route path="transactions" element={<Banking ledger />} />
+          {sections.slice(3).map(([name]) => (
             <Route
               key={name}
               path={name.toLowerCase()}
@@ -333,11 +360,47 @@ function Dashboard() {
 }
 createRoot(document.getElementById("root")!).render(
   <BrowserRouter>
-    <Header />
-    <Routes>
-      <Route path="/" element={<Home />} />
-      <Route path="/dashboard/*" element={<Dashboard />} />
-      <Route path="*" element={<Link to="/">Return home</Link>} />
-    </Routes>
+    <Session>
+      <Header />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        {(["register", "login", "forgot", "reset"] as const).map((m) => (
+          <Route key={m} path={"/" + m} element={<Auth mode={m} />} />
+        ))}
+        <Route
+          path="/dashboard/*"
+          element={
+            <Private>
+              <Dashboard />
+            </Private>
+          }
+        />
+        <Route
+          path="/onboarding"
+          element={
+            <Private>
+              <Profile start />
+            </Private>
+          }
+        />
+        <Route
+          path="/profile"
+          element={
+            <Private>
+              <Profile />
+            </Private>
+          }
+        />
+        <Route
+          path="/settings"
+          element={
+            <Private>
+              <Auth mode="change" />
+            </Private>
+          }
+        />
+        <Route path="*" element={<Link to="/">Return home</Link>} />
+      </Routes>
+    </Session>
   </BrowserRouter>,
 );

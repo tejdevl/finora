@@ -12,3 +12,24 @@ def health(request):
 
 
 urlpatterns = [path("api/health/", health)]
+
+from accounts import api
+
+urlpatterns += [
+    path(f"api/auth/{name}/", view.as_view())
+    for name, view in {
+        "csrf": api.Csrf, "register": api.Register, "login": api.Login,
+        "refresh": api.Refresh, "logout": api.Logout, "forgot": api.Forgot,
+        "reset": api.Reset, "change": api.Change, "me": api.Me, "avatar": api.Avatar,
+    }.items()
+]
+
+from rest_framework.routers import SimpleRouter
+from banking.views import Accounts, History, Ledger
+
+router = SimpleRouter()
+router.register("api/banking/accounts", Accounts)
+urlpatterns += router.urls + [
+    path("api/banking/history/", History.as_view()),
+    path("api/banking/postings/", Ledger.as_view()),
+]
