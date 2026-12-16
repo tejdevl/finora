@@ -1,4 +1,4 @@
-# Finora API · Phase 6
+# Finora API · Phase 7
 
 ## Authentication
 
@@ -122,3 +122,27 @@ POST one JSON action. Synthetic examples below illustrate independent operations
 - Create requires name and positive target. Edit accepts a subset. Optional initial is nonnegative. Monthly is positive or null. Deadline can be null. Defaults are Custom, Medium and Target. Limits are 80 characters for name, 400 for description and 250 for note.
 - Add and change require kind, positive amount and date through today. Change replaces the entry, clearing omitted note and posting. Only save accepts a posting ID. Remove and change require the entry ID and explicit confirmation. Permanent goal deletion also requires boolean confirm.
 - Writes lock the authenticated user. Success returns 200 with id on creation or saved true otherwise. Expect 400 for validation or allocation conflicts, 403 for missing authentication or CSRF, 404 for inaccessible IDs and 409 for stale versions. Reload before retrying. Never send owner IDs.
+
+## Recurring expenses
+
+GET and POST /api/recurring/ use private bearer authentication, no-store and CSRF on writes. Amounts are positive INR decimal strings with up to 16 whole digits and two decimal places. Use ISO calendar dates in Asia/Kolkata.
+
+GET returns today, categories, frequencies, accounts, candidates, items, monthly, annual, week, month, income, above_income, budgets and incomplete. Week and month are unmatched estimates through today plus 7 and 30 days. Each budget comparison has category, amount, limit and over. Each candidate includes an opaque key, suggested fields, confidence, reason, matches and increase. Items include id, version, status, plan fields, history, pending, increase and duplicate. History contains Paid matches with posting id, description, date, due and positive amount. Pending entries carry due, amount and status (Upcoming, Due Today or Unverified Overdue).
+
+POST one action and refetch. Synthetic examples are independent.
+
+~~~json
+{"action":"create","name":"Example power","merchant":"Example Electricity","category":"Utilities","account":null,"frequency":"Monthly","amount":"500.00","low":"300","high":"700","due":"2027-01-31","notes":"Home","reminder":true}
+{"action":"confirm","key":"<candidate key>","name":"Example plan","reminder":true}
+{"action":"reject","key":"<candidate key>"}
+{"action":"dismiss","key":"<candidate key>"}
+{"action":"edit","id":1,"version":1,"name":"Example gym","category":"Membership","frequency":"Custom","days":14,"amount":"200","due":"2027-02-01"}
+{"action":"pause","id":1,"version":2}
+{"action":"resume","id":1,"version":3}
+{"action":"cancel","id":1,"version":4}
+~~~
+
+- Create and edit take a full plan. Name (100 characters), category, amount, frequency and due are required. Merchant defaults to name (160 characters), account to all owned accounts, notes to empty (500 characters) and reminder to false. Supply both low and high for variable payments. Custom alone requires days from 1 through 730. Other frequencies are Weekly, Monthly, Quarterly and Yearly. Categories are Subscription, Rent, Utilities, Insurance, EMI, Membership and Other.
+- Confirm accepts optional changes to suggested fields, keeping the detected merchant and account. The key is rechecked against current owned postings. Reject and dismiss return saved true. Other successes return id and version. Send current id and version for edits and state transitions. Validation returns 400, authentication or CSRF failures 403, inaccessible IDs 404 and stale proposals or plan versions 409. Cancelled plans are closed. See README for matching limits.
+
+Phase 7 verification included PostgreSQL concurrent claims on one posting, CSRF, isolation, stale evidence, preserved decisions, date boundaries, ranges and missing coverage. The Chrome suite exercised the private API through statement import, detection and lifecycle changes. No provider API or external reminders are involved.

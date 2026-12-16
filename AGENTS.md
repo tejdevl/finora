@@ -1,6 +1,6 @@
 # Finora contributor rules
 
-- Keep Phase 6 limited to savings goals on top of public navigation, budgets, categorization, income decisions and monthly analysis. Defer recurring expense detection and later phases. Preserve manual decisions and immutable postings. Keep analysis local and read-only until explicit user actions. Only public previews may show sample figures. Label all demo data and placeholders.
+- Keep Phase 7 limited to recurring expenses and subscriptions on top of savings goals, navigation, budgets, categorization, income decisions and monthly analysis. Defer advanced reports and later phases. Preserve manual decisions and immutable postings. Keep analysis local and read-only until explicit user actions. Only public previews may show sample figures. Label all demo data and placeholders.
 - Read README.md for commands and financial invariants. Use Decimal, INR and Asia/Kolkata. Separate postings, forecasts and allocations.
 - Never use real statements, credentials or personal data in fixtures, logs or Git. Keep private storage outside public routes.
 - Inherit PrivateRecord and PrivateViewSet for owner-scoped resources. Raw ORM queries are unscoped. Use for_user for every read, including exports and aggregates. Derive owner from the authenticated request and validate related objects against the same owner. Test cross-user access and anonymous denial.
@@ -33,3 +33,12 @@
 - Serialize writes on the authenticated user inside an atomic transaction. Check versions and scoped goal, entry and posting ownership. Validate every running balance in date and ID order after edits. Enforce the absolute posting cap across all goals including archived ones. Never release linked capacity merely because of a withdrawal.
 - Derive completion from the current target and balance. Keep archive independent. Require explicit confirmation for permanent deletion and history corrections. Use Kolkata dates and Decimal arithmetic. Label surplus and historical estimates and retain coverage warnings.
 - Run the README regression commands including PostgreSQL concurrency, stale version, rollback and isolation tests. Exercise /dashboard/goals in both themes and at desktop, tablet and phone widths with synthetic data only.
+
+## Phase 7 · Recurring safeguards
+
+- Keep local detection read-only and limited to twelve months of eligible owned debits. Never log merchant evidence or send it externally. Revalidate candidate evidence on confirmation and preserve merchant decisions. Scope every posting through statement and account ownership.
+- Serialize writes on the authenticated user before taking account locks. Preserve atomic import confirmation and database uniqueness on posting and bill/due pairs. Keep posted rows immutable. Recurring matches and forecasts must never create or recategorize expenses. Do not count forecasts in balances, income, budgets or savings.
+- Preserve the schedule anchor across short months, use Decimal INR and Kolkata dates, and distinguish estimates from matched debits. Missing coverage cannot establish nonpayment. Reminders are optional and in-app only. Cancellation never contacts a provider.
+- Follow README regression commands. Include date clamping, variable ranges, multiple plans competing for one debit, stale writes, lifecycle, coverage and owner isolation. Check detection review and reminders in Chrome at desktop, tablet and phone widths in both themes. Keep advanced reports deferred.
+
+- Phase 7 baseline passed all 62 PostgreSQL tests, Django checks, TypeScript, production build and both Chrome suites. Retain the clamped month-end and concurrent match regressions. Annual detection is constrained by the 12-month lookback and coverage checks are only heuristics.

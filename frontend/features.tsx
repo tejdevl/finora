@@ -65,14 +65,16 @@ const tools = [
     "Emergency fund",
     "75% saved",
   ],
-] as const;
-
-const upcoming = [
   [
     Repeat,
     "Recurring expenses",
-    "Review repeated payments to spot subscriptions and plan for regular bills.",
+    "Review suggested subscriptions, compare monthly commitments with income and budgets, and see upcoming bills without scheduling transfers.",
+    "Broadband",
+    "Due in 3 days",
   ],
+] as const;
+
+const upcoming = [
   [
     Files,
     "Advanced financial reports",

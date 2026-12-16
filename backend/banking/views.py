@@ -18,6 +18,9 @@ from rest_framework.response import Response
 from rest_framework.throttling import UserRateThrottle
 
 from accounts.api import Endpoint
+from accounts.models import User
+from django.utils import timezone
+from recurring.analysis import capture
 from accounts.views import PrivateViewSet
 from transactions.models import Posting
 from .models import BankAccount, Statement
@@ -178,6 +181,8 @@ class Accounts(PrivateViewSet, Endpoint):
     @action(detail=True, methods=["post"])
     @transaction.atomic
     def confirm(self, request, pk=None):
+        # Same lock order as recurring writes. Serialize cross-account matches.
+        owner = User.objects.select_for_update().get(pk=request.user.pk)
         account = get_object_or_404(
             self.get_queryset().select_for_update(), pk=self.get_object().pk
         )
@@ -231,6 +236,7 @@ class Accounts(PrivateViewSet, Endpoint):
                 if r["choice"] in ("auto", "keep")
             ]
         )
+        capture(owner, timezone.localdate())
         return Response(summary(statement), status=201)
 
 

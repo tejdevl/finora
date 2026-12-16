@@ -21,6 +21,7 @@ export async function call(
   retry = true,
 ): Promise<any> {
   const banking =
+    path === "recurring" ||
     path === "goals" ||
     path.startsWith("budgets/") ||
     path.startsWith("banking/") ||

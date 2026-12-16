@@ -47,3 +47,7 @@ urlpatterns += [path("api/budgets/<str:period>/", Budgets.as_view())]
 from goals.views import Goals
 
 urlpatterns += [path("api/goals/", Goals.as_view())]
+
+from recurring.views import Recurring
+
+urlpatterns += [path("api/recurring/", Recurring.as_view())]

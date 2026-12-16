@@ -309,6 +309,70 @@ const { randomUUID } = require("crypto");
     p.once("dialog", (d) => d.accept());
     await click("Delete goal");
     await p.getByText(/Create your first goal/).waitFor();
+    await click("Banking");
+    await p.locator(".vault a").first().click();
+    const today = new Intl.DateTimeFormat("sv-SE", {
+      timeZone: "Asia/Kolkata",
+    }).format(new Date());
+    const day = new Date(today + "T00:00:00Z");
+    file.buffer = Buffer.from(
+      [
+        "Date,Description,Debit,Credit",
+        ...[3, 2, 1].map((n) => {
+          const date = new Date(
+            Date.UTC(day.getUTCFullYear(), day.getUTCMonth() - n, 7),
+          );
+          return (
+            date.toISOString().slice(0, 10) +
+            ",Example Electricity," +
+            (120 + n) +
+            ","
+          );
+        }),
+      ].join("\n"),
+    );
+    await upload();
+    await click("Preview transactions");
+    await click("Confirm import");
+    await text("3 posted").waitFor();
+    await click("Recurring Expenses");
+    await text("Edit suggestion").waitFor();
+    await layout(1280, "recurring");
+    await click("Edit suggestion");
+    await form.locator("[name=name]").fill("Synthetic power");
+    await click("Confirm suggestion");
+    await text("Matched debits (3)").waitFor();
+    await click("New plan");
+    await form.locator("[name=name]").fill("Synthetic video");
+    await form.locator("[name=amount]").fill("50");
+    await form.locator("[name=reminder]").check();
+    await click("Save plan");
+    await p.locator(".bill-card").getByText("Synthetic video").waitFor();
+    await layout(768, "recurring");
+    await p.getByLabel("Search plans").fill("video");
+    await click("Pause");
+    await p.locator(".bill-card .tag").getByText("Paused").waitFor();
+    await click("Resume");
+    await p.locator(".bill-card .tag").getByText("Active").waitFor();
+    await click("Edit plan");
+    await form.locator("[name=amount]").fill("55");
+    await click("Save plan");
+    await p.locator(".bill-card strong").filter({ hasText: "55.00" }).waitFor();
+    await layout(375, "recurring");
+    await p
+      .getByLabel("Payment status", { exact: true })
+      .selectOption("Due Today");
+    await p.locator(".bill-scroll").getByText("Due Today").waitFor();
+    await click("Overview");
+    await p
+      .locator(".goal-overview")
+      .getByText(/Synthetic video/)
+      .waitFor();
+    await click("Manage recurring expenses");
+    await p.getByLabel("Search plans").fill("video");
+    p.once("dialog", (d) => d.accept());
+    await click("Cancel plan");
+    await p.locator(".bill-card .tag").getByText("Cancelled").waitFor();
     await p.locator('nav a[href="/features"]').click();
     await p.locator('.actions a[href="/dashboard"]').click();
     await p.locator('aside .active[href="/dashboard"]').waitFor();

@@ -42,6 +42,7 @@ import {
   Profile,
   SignOut,
 } from "./account";
+import { Recurring } from "./recurring";
 import { Goals } from "./goals";
 import { Budgets } from "./budgets";
 import { Banking } from "./banking";
@@ -65,7 +66,7 @@ const sections = [
   ["Categories", ChartNoAxesCombined],
   ["Budgets", ChartPie],
   ["Savings Goals", Target],
-  ["Recurring", Repeat],
+  ["Recurring Expenses", Repeat],
   ["Reports", Files],
   ["Notifications", Bell],
 ] as const;
@@ -93,6 +94,12 @@ const features = [
     "Track progress toward the things that matter to you.",
     Target,
     "goals",
+  ],
+  [
+    "Recurring expenses",
+    "Review recurring debits and see which regular bills are coming up.",
+    Repeat,
+    "recurring",
   ],
 ] as const;
 
@@ -351,13 +358,15 @@ function Dashboard() {
             key={name}
             end={name !== "Banking"}
             to={
-              name === "Savings Goals"
-                ? "/dashboard/goals"
-                : name === "Income Analysis"
-                  ? "/dashboard/income"
-                  : n
-                    ? "/dashboard/" + name.toLowerCase()
-                    : "/dashboard"
+              name === "Recurring Expenses"
+                ? "/dashboard/recurring"
+                : name === "Savings Goals"
+                  ? "/dashboard/goals"
+                  : name === "Income Analysis"
+                    ? "/dashboard/income"
+                    : n
+                      ? "/dashboard/" + name.toLowerCase()
+                      : "/dashboard"
             }
           >
             <Icon size={19} />
@@ -379,6 +388,7 @@ function Dashboard() {
                 <h2>Welcome{user?.name ? " back, " + user.name : ""}</h2>
                 <Budgets compact />
                 <Goals compact />
+                <Recurring compact />
                 <article className="panel empty">
                   <i>
                     <Landmark />
@@ -407,7 +417,8 @@ function Dashboard() {
           <Route path="intelligence" element={<Insights />} />
           <Route path="budgets" element={<Budgets />} />
           <Route path="goals" element={<Goals />} />
-          {sections.slice(7).map(([name]) => (
+          <Route path="recurring" element={<Recurring />} />
+          {sections.slice(8).map(([name]) => (
             <Route
               key={name}
               path={name.toLowerCase()}
