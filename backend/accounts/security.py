@@ -1,6 +1,7 @@
 from datetime import timedelta
 from hashlib import sha256
 import secrets
+from uuid import uuid4
 
 import jwt
 from django.conf import settings
@@ -32,15 +33,17 @@ class Access(BaseAuthentication):
                                 options={"require": ["exp", "sid"]})
             session = LoginSession.objects.select_related("owner").get(
                 pk=claims["sid"], revoked=False, expires__gt=timezone.now(), owner__is_active=True)
+            if session.owner.email_verified is False:
+                raise AuthenticationFailed("Session expired.")
             return session.owner, session
         except (ValueError, jwt.InvalidTokenError, LoginSession.DoesNotExist):
             raise AuthenticationFailed("Session expired.")
 
 
-def issue(user, expires=None):
+def issue(user, expires=None, family=None):
     now = timezone.now()
     secret = secrets.token_urlsafe(48)
-    session = LoginSession.objects.create(owner=user, digest=digest(secret),
+    session = LoginSession.objects.create(owner=user, family=family or uuid4(), digest=digest(secret),
                                           expires=expires or now + timedelta(days=7))
     token = jwt.encode({"sid": session.pk, "exp": now + timedelta(minutes=5)},
                        settings.SECRET_KEY, algorithm="HS256")

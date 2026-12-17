@@ -3,11 +3,12 @@ import hashlib
 
 from notifications.events import emit
 import json
-import os
+from http.client import HTTPException
 import re
 from pathlib import Path
 import subprocess
-import sys
+from django.conf import settings
+from .parser_service import isolated, parse
 from threading import BoundedSemaphore
 
 from django.core import signing
@@ -18,7 +19,7 @@ from django.utils.crypto import salted_hmac, constant_time_compare
 from rest_framework import serializers as s
 from rest_framework.decorators import action
 from rest_framework.response import Response
-from rest_framework.throttling import UserRateThrottle
+from accounts.throttles import UserRateThrottle
 
 from accounts.api import Endpoint
 from accounts.models import User
@@ -78,22 +79,10 @@ def extract(file, password):
     if not slots.acquire(blocking=False):
         raise s.ValidationError("Parser busy. Try again shortly.")
     try:
-        env = {
-            k: v
-            for k, v in os.environ.items()
-            if k.upper() in {"SYSTEMROOT", "PATH", "TEMP", "TMP", "WINDIR"}
-        }
-        result = subprocess.run(
-            [sys.executable, "-I", str(Path(__file__).with_name("worker.py")), fmt],
-            input=json.dumps(password).encode() + b"\n" + data,
-            timeout=20,
-            env={**env, "OPENBLAS_NUM_THREADS": "1"},
-            stdout=subprocess.PIPE,
-            stderr=subprocess.DEVNULL,
-            check=True,
-        )
-        table = json.loads(result.stdout)
-    except (OSError, ValueError, subprocess.SubprocessError):
+        body = json.dumps(password).encode() + b"\n" + data
+        runner = isolated if settings.PRODUCTION else parse
+        table = json.loads(runner(fmt, body))
+    except (OSError, ValueError, HTTPException, subprocess.SubprocessError):
         raise s.ValidationError(
             "Parsing failed or exceeded resource limits. Try a smaller export."
         ) from None
@@ -143,7 +132,7 @@ class Accounts(PrivateViewSet, Endpoint):
     http_method_names = ["get", "post", "patch", "options", "head"]
 
     def get_throttles(self):
-        return [UploadLimit()] if self.action == "extract" else []
+        return [UploadLimit()] if self.action == "extract" else super().get_throttles()
 
     @action(detail=True, methods=["post"])
     @track_failure

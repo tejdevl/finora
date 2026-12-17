@@ -117,6 +117,8 @@ export function SignOut() {
 const pages = {
   login: ["Welcome back", "Sign in"],
   register: ["Create your account", "Register"],
+  verify: ["Verify your email", "Confirm email"],
+  resend: ["Request verification", "Send verification link"],
   forgot: ["Forgot your password?", "Send reset link"],
   reset: ["Choose a new password", "Reset password"],
   change: ["Account security", "Change password"],
@@ -128,11 +130,13 @@ export function Auth({ mode }: { mode: keyof typeof pages }) {
   const [title, action] = pages[mode],
     login = mode === "login",
     change = mode === "change",
+    verify = mode === "verify",
+    emailOnly = mode === "forgot" || mode === "resend",
     reset = mode === "reset";
   const [uid, token] = useState(() => location.hash.slice(1).split("/"))[0];
   useEffect(() => {
-    if (reset) history.replaceState(null, "", location.pathname);
-  }, [reset]);
+    if (reset || verify) history.replaceState(null, "", location.pathname);
+  }, [reset, verify]);
   if (user && (login || mode === "register"))
     return (
       <Navigate to={user.completed ? "/dashboard" : "/onboarding"} replace />
@@ -163,7 +167,7 @@ export function Auth({ mode }: { mode: keyof typeof pages }) {
             delete data.confirm;
             const result = await call(
               mode,
-              reset ? { ...data, uid, token } : data,
+              reset || verify ? { ...data, uid, token } : data,
             );
             form.reset();
             if (login) {
@@ -183,7 +187,7 @@ export function Auth({ mode }: { mode: keyof typeof pages }) {
           <LockKeyhole />
         </i>
         <h2>{title}</h2>
-        {!reset && !change && (
+        {!reset && !verify && !change && (
           <label>
             Email address
             <input type="email" name="email" autoComplete="email" required />
@@ -200,20 +204,22 @@ export function Auth({ mode }: { mode: keyof typeof pages }) {
             />
           </label>
         )}
-        {mode !== "forgot" && (
+        {!emailOnly && (
           <label>
-            {login ? "Password" : "New password"}
+            {login || verify ? "Password" : "New password"}
             <input
               name="password"
               type="password"
               required
               minLength={login ? 1 : 12}
               maxLength={256}
-              autoComplete={login ? "current-password" : "new-password"}
+              autoComplete={
+                login || verify ? "current-password" : "new-password"
+              }
             />
           </label>
         )}
-        {!login && mode !== "forgot" && (
+        {!login && !emailOnly && !verify && (
           <>
             <small>
               Use 12 or more characters. Avoid common phrases and personal
@@ -237,6 +243,7 @@ export function Auth({ mode }: { mode: keyof typeof pages }) {
         {login ? (
           <>
             <Link to="/forgot">Forgot password?</Link>
+            <Link to="/resend">Resend verification email</Link>
             <Link to="/register">Create an account</Link>
           </>
         ) : (

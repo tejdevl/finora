@@ -171,6 +171,8 @@ function Header() {
     "/login": "Sign in",
     "/register": "Register",
     "/forgot": "Reset password",
+    "/verify": "Verify email",
+    "/resend": "Verify email",
     "/reset": "Reset password",
     "/settings": "Security",
     "/profile": "Profile",
@@ -620,7 +622,9 @@ createRoot(document.getElementById("root")!).render(
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/features" element={<Features />} />
-        {(["register", "login", "forgot", "reset"] as const).map((m) => (
+        {(
+          ["register", "login", "forgot", "reset", "verify", "resend"] as const
+        ).map((m) => (
           <Route key={m} path={"/" + m} element={<Auth mode={m} />} />
         ))}
         <Route

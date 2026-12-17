@@ -1,0 +1,56 @@
+limit_req_zone $binary_remote_addr zone=api:10m rate=15r/s;
+limit_req_zone $binary_remote_addr zone=admin:1m rate=2r/s;
+limit_req_status 429;
+server_tokens off;
+access_log off;
+error_log /dev/stderr crit;
+client_max_body_size 256k;
+client_body_timeout 15s;
+client_header_timeout 10s;
+client_body_buffer_size 4m;
+server {
+    listen 8080;
+    server_name ${FINORA_HOST};
+    if ($host != "${FINORA_HOST}") { return 444; }
+    return 308 https://${FINORA_HOST}$uri;
+}
+server {
+    listen 8443 ssl;
+    server_name ${FINORA_HOST};
+    if ($host != "${FINORA_HOST}") { return 444; }
+    ssl_certificate /tls/fullchain.pem;
+    ssl_certificate_key /tls/privkey.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    root /usr/share/nginx/html;
+    add_header Strict-Transport-Security "max-age=31536000; includeSubDomains; preload" always;
+    add_header X-Content-Type-Options nosniff always;
+    add_header Referrer-Policy no-referrer always;
+    add_header X-Frame-Options DENY always;
+    add_header Permissions-Policy "camera=(), microphone=(), geolocation=()" always;
+    add_header Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'" always;
+    proxy_hide_header Strict-Transport-Security;
+    proxy_hide_header Referrer-Policy;
+    proxy_hide_header X-Frame-Options;
+    proxy_hide_header X-Content-Type-Options;
+    proxy_set_header Host $http_host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $remote_addr;
+    proxy_set_header X-Forwarded-Proto https;
+    proxy_set_header Forwarded "";
+    proxy_read_timeout 80s;
+    proxy_buffering off;
+    location /api/ {
+        limit_req zone=api burst=40 nodelay;
+        client_max_body_size 4m;
+        proxy_pass http://api:8001;
+    }
+    location /admin/ {
+        allow ${ADMIN_CIDR};
+        deny all;
+        limit_req zone=admin burst=8 nodelay;
+        proxy_pass http://api:8001;
+    }
+    location ~ ^/(static|assets)/ { try_files $uri =404; }
+    location / { try_files $uri /index.html; }
+}
+

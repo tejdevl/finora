@@ -4,7 +4,8 @@ from pathlib import Path
 from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-load_dotenv(BASE_DIR / ".env")
+if os.getenv("DJANGO_SETTINGS_MODULE") != "config.production":
+    load_dotenv(BASE_DIR / ".env")
 SECRET_KEY = os.environ["DJANGO_SECRET_KEY"]
 DEBUG = os.getenv("DJANGO_DEBUG", "false").lower() == "true"
 ALLOWED_HOSTS = os.getenv("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1").split(",")
@@ -133,3 +134,13 @@ DEFAULT_FROM_EMAIL = os.getenv("DEFAULT_FROM_EMAIL", "Finora <no-reply@example.i
 FILE_UPLOAD_HANDLERS = ["django.core.files.uploadhandler.MemoryFileUploadHandler"]
 FILE_UPLOAD_MAX_MEMORY_SIZE = 2200000
 REST_FRAMEWORK["NUM_PROXIES"] = 0
+
+PRODUCTION = False
+VERIFY_EMAIL = os.getenv("VERIFY_EMAIL", "false").lower() == "true"
+STATIC_ROOT = BASE_DIR / "staticfiles"
+DATA_UPLOAD_MAX_NUMBER_FILES = 1
+DATA_UPLOAD_MAX_NUMBER_FIELDS = 100
+DATA_UPLOAD_MAX_MEMORY_SIZE = 4 << 20
+MIDDLEWARE.insert(0, "config.guard.Boundary")
+if os.getenv("FINORA_TEST_DB", "").startswith("test_finora_"):
+    DATABASES["default"]["TEST"] = {"NAME": os.environ["FINORA_TEST_DB"]}

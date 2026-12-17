@@ -34,6 +34,8 @@ def limit_memory():
     else:
         import resource
 
+        resource.setrlimit(resource.RLIMIT_CPU, (15, 16))
+        resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
         resource.setrlimit(resource.RLIMIT_AS, (1536 << 20, 1536 << 20))
 
 

@@ -1,0 +1,177 @@
+name: finora
+x-safe: &safe
+  restart: unless-stopped
+  security_opt: [no-new-privileges:true]
+  cap_drop: [ALL]
+  read_only: true
+  tmpfs: ["/tmp:rw,nosuid,nodev,noexec,size=64m"]
+  pids_limit: 100
+  logging:
+    driver: local
+    options: {max-size: 5m, max-file: "3"}
+
+x-env: &env
+  FINORA_HOST: ${FINORA_HOST:?required}
+  TRUSTED_PROXY: 172.28.10.2
+  DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?required}
+  REDIS_PASSWORD: ${REDIS_PASSWORD:?required}
+  PGDATABASE: finora
+  PGHOST: db
+  PGUSER: finora_api
+  PGPASSWORD: ${RUNTIME_PASSWORD:?required}
+  EMAIL_HOST: ${EMAIL_HOST:?required}
+  DEFAULT_FROM_EMAIL: ${DEFAULT_FROM_EMAIL:?required}
+
+x-backend: &backend
+  <<: *safe
+  build: {context: backend, target: runtime}
+  environment: *env
+  user: "10001:10001"
+  networks: [data]
+  depends_on:
+    migrate: {condition: service_completed_successfully}
+    redis: {condition: service_healthy}
+
+services:
+  db:
+    <<: *safe
+    image: postgres:17-bookworm
+    user: postgres
+    tmpfs: [/tmp, "/var/run/postgresql:uid=999,gid=999"]
+    command: [postgres, -c, log_min_error_statement=panic, -c, log_min_messages=panic, -c, log_statement=none]
+    networks: [data]
+    environment:
+      POSTGRES_DB: finora
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?required}
+      MIGRATOR_PASSWORD: ${MIGRATOR_PASSWORD:?required}
+      RUNTIME_PASSWORD: ${RUNTIME_PASSWORD:?required}
+    volumes:
+      - database:/var/lib/postgresql/data
+      - ./deploy/roles.sql:/docker-entrypoint-initdb.d/roles.sql:ro
+    healthcheck:
+      test: [CMD, pg_isready, -h, 127.0.0.1, -U, postgres, -d, finora]
+      interval: 5s
+      retries: 20
+      timeout: 4s
+  redis:
+    <<: *safe
+    image: redis:7.4-bookworm
+    user: redis
+    networks: [data]
+    environment:
+      REDISCLI_AUTH: ${REDIS_PASSWORD:?required}
+    command:
+      - sh
+      - -ec
+      - |
+        umask 077
+        printf 'requirepass %s\n' "$$REDISCLI_AUTH" > /tmp/redis.conf
+        exec redis-server /tmp/redis.conf --appendonly yes --maxmemory 128mb --maxmemory-policy noeviction
+    volumes: [counters:/data]
+    healthcheck:
+      test: [CMD-SHELL, "redis-cli ping | grep -q PONG"]
+      interval: 10s
+      timeout: 4s
+      retries: 5
+  migrate:
+    <<: *backend
+    environment:
+      <<: *env
+      PGUSER: finora_migrate
+      PGPASSWORD: ${MIGRATOR_PASSWORD:?required}
+    depends_on:
+      db: {condition: service_healthy}
+    restart: "no"
+    command: [sh, -ec, "python manage.py check --deploy --fail-level WARNING && python manage.py migrate --noinput && python manage.py restrict_runtime"]
+  parser:
+    <<: *safe
+    image: finora-parser:local
+    build: {context: backend, target: runtime}
+    user: "10001:10001"
+    network_mode: none
+    mem_limit: 1600m
+    cpus: 1.5
+    volumes: [socket:/run/parser]
+    command: [gunicorn, banking.parser_service:application, --bind, "unix:/run/parser/worker.sock", --workers, "2", --timeout, "25", --log-level, critical]
+    healthcheck:
+      test: [CMD, python, -c, "import socket; socket.socket(socket.AF_UNIX).connect('/run/parser/worker.sock')"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+  api:
+    <<: *backend
+    networks: [data, edge]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+      redis: {condition: service_healthy}
+      parser: {condition: service_healthy}
+    volumes: [socket:/run/parser:ro]
+    mem_limit: 2g
+    healthcheck:
+      test: [CMD, python, -c, "import socket; socket.create_connection(('127.0.0.1',8001),3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+  schedule:
+    <<: *backend
+    command: [python, manage.py, worker, schedule]
+    healthcheck:
+      test: [CMD, python, manage.py, worker, schedule, --health]
+      interval: 1m
+      timeout: 20s
+      retries: 3
+  mail:
+    <<: *backend
+    networks: [data, outbound]
+    environment:
+      <<: *env
+      EMAIL_PORT: ${EMAIL_PORT:-587}
+      EMAIL_HOST_USER: ${EMAIL_HOST_USER:-}
+      EMAIL_HOST_PASSWORD: ${EMAIL_HOST_PASSWORD:-}
+    command: [python, manage.py, worker, mail]
+    healthcheck:
+      test: [CMD, python, manage.py, worker, mail, --health]
+      interval: 1m
+      timeout: 20s
+      retries: 3
+  proxy:
+    <<: *safe
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+      additional_contexts:
+        backend_assets: service:api
+    user: "101:101"
+    depends_on:
+      api: {condition: service_healthy}
+    environment:
+      FINORA_HOST: ${FINORA_HOST:?required}
+      ADMIN_CIDR: ${ADMIN_CIDR:-127.0.0.1/32}
+      NGINX_ENVSUBST_FILTER: "^(FINORA_HOST|ADMIN_CIDR)$"
+    tmpfs: ["/tmp:uid=101,gid=101", "/etc/nginx/conf.d:uid=101,gid=101"]
+    networks:
+      edge: {ipv4_address: 172.28.10.2}
+      public:
+    ports:
+      - "${BIND_IP:-127.0.0.1}:${HTTP_PORT:-8080}:8080"
+      - "${BIND_IP:-127.0.0.1}:${HTTPS_PORT:-8443}:8443"
+    volumes: [./deploy/tls:/tls:ro]
+    healthcheck:
+      test: [CMD-SHELL, "wget -q --no-check-certificate -O /dev/null --header='Host: '\"$$FINORA_HOST\" https://127.0.0.1:8443/api/ready/"]
+      interval: 15s
+      retries: 5
+      timeout: 6s
+
+networks:
+  data: {internal: true}
+  edge:
+    internal: true
+    ipam:
+      config: [{subnet: 172.28.10.0/24}]
+  outbound: {}
+  public: {}
+volumes:
+  database: {}
+  counters: {}
+  socket: {}
+

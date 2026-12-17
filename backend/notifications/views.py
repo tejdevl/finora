@@ -3,7 +3,7 @@ from django.db.models import Q
 from django.shortcuts import get_object_or_404
 from rest_framework import serializers as s
 from rest_framework.response import Response
-from rest_framework.throttling import UserRateThrottle
+from accounts.throttles import UserRateThrottle
 
 from accounts.api import Endpoint
 from accounts.models import User

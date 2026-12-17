@@ -1,6 +1,6 @@
 # Finora contributor rules
 
-- Keep Phase 10 limited to UI and UX. Preserve private in-app alerts and preferences. Preserve reports and downloads. Preserve recurring expenses, savings goals, navigation, budgets, categorization, income decisions and monthly analysis. Defer later phases. Preserve manual decisions and immutable postings. Keep analysis local and read-only until explicit user actions. Only public previews may show sample figures. Label all demo data and placeholders.
+- Keep Phase 11 limited to security and deployment. Preserve the Phase 10 UI and UX. Preserve private in-app alerts and preferences. Preserve reports and downloads. Preserve recurring expenses, savings goals, navigation, budgets, categorization, income decisions and monthly analysis. Defer later phases. Preserve manual decisions and immutable postings. Keep analysis local and read-only until explicit user actions. Only public previews may show sample figures. Label all demo data and placeholders.
 - Read README.md for commands and financial invariants. Use Decimal, INR and Asia/Kolkata. Separate postings, forecasts and allocations.
 - Never use real statements, credentials or personal data in fixtures, logs or Git. Keep private storage outside public routes.
 - Inherit PrivateRecord and PrivateViewSet for owner-scoped resources. Raw ORM queries are unscoped. Use for_user for every read, including exports and aggregates. Derive owner from the authenticated request and validate related objects against the same owner. Test cross-user access and anonymous denial.
@@ -63,3 +63,9 @@
 - Keep decoration optional. Disable reflections and shine on touch, hidden pages and reduced motion. Do not collect or persist pointer coordinates.
 - Reuse the existing monthly analysis and INR formatter. Never substitute illustrative figures or expected income for actuals. Keep empty, incomplete coverage and failed requests distinct. No changes to API contracts, schema, calculations, authentication or data ownership for styling.
 - Use the README isolated browser configuration and synthetic data. Run test --keepdb before starting the isolated server. Do not reset or drop databases. Run the build and all three Chrome suites including the five-width, two-theme route matrix. Review representative synthetic screenshots locally and keep them out of Git.
+
+## Phase 11 · Release safeguards
+
+- Read DEPLOYMENT.md and API.md. Preserve the legacy null verification state and the pending account gate. Keep revocation, CSRF, signed links, generic responses and queue invalidation under test. Never expose user financial models, credentials or free-form activity in admin or audit logs.
+- Use isolated synthetic databases with unique FINORA_TEST_DB names and --keepdb. Use additive migrations only. Never drop, reset or restore over a database. Never run a restore drill against live data or send external mail from tests.
+- Keep the runtime role separate from migrations. Preserve trusted proxy isolation, non-root services, the networkless parser, locked background tasks and fail-closed Redis throttles. Run deploy/check.py, backend and Chrome suites, dependency checks, the isolated recovery drill and container CI before a release. Do not publish without approval.

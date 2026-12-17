@@ -212,5 +212,8 @@ def download(report, kind):
         raise ValidationError("PDF is too large. Shorten the range or use CSV or XLSX.")
     content = {"pdf": pdf, "csv": csv_file, "xlsx": workbook}[kind](report)
     response = HttpResponse(content, content_type=MIME[kind])
+    response["Content-Security-Policy"] = "default-src 'none'; sandbox"
+    response["Cross-Origin-Resource-Policy"] = "same-origin"
+    response["X-Content-Type-Options"] = "nosniff"
     response["Content-Disposition"] = f'attachment; filename="Finora-{report["current"]["start"]}.{kind}"'
     return response

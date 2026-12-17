@@ -6,7 +6,8 @@ from uuid import uuid4
 from django.conf import settings
 from django.contrib.auth.password_validation import validate_password
 from django.contrib.auth.tokens import default_token_generator as reset
-from django.core.mail import send_mail
+from .delivery import enqueue, process_one, send, verification
+from .operations import audit
 from django.db import connection, connections, transaction
 from django.middleware.csrf import get_token
 from django.utils import timezone
@@ -15,7 +16,7 @@ from rest_framework import serializers as s
 from rest_framework.authentication import SessionAuthentication
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
-from rest_framework.throttling import SimpleRateThrottle
+from .throttles import AddressBase, Standard
 from rest_framework.views import APIView
 
 from .models import User, Profile, IncomeSource, LoginSession
@@ -26,7 +27,7 @@ pool = ThreadPoolExecutor(max_workers=2)
 error = s.ValidationError
 
 
-class Limit(SimpleRateThrottle):
+class Limit(AddressBase):
     scope = "auth"
 
     def get_cache_key(self, request, view):
@@ -41,6 +42,8 @@ class AddressLimit(Limit):
 
 
 class Endpoint(APIView):
+    throttle_classes = [Standard]
+
     def initial(self, request, *args, **kwargs):
         SessionAuthentication().enforce_csrf(request)
         if request.method in ('PATCH', 'POST') and not isinstance(request.data, dict):
@@ -92,7 +95,16 @@ class Register(Public):
         with connection.cursor() as cursor:
             cursor.execute("SELECT pg_advisory_xact_lock(hashtext(%s))", [email])
         if not User.objects.filter(email__iexact=email).exists():
+            if settings.VERIFY_EMAIL:
+                user.email_verified = False
             user.save()
+            audit("registered", user)
+            if settings.VERIFY_EMAIL:
+                enqueue(user, "verify")
+                if not settings.PRODUCTION:
+                    transaction.on_commit(lambda: pool.submit(deliver, user.email))
+        if settings.VERIFY_EMAIL:
+            return Response({"detail": "If eligible, check your email to verify your account before signing in."})
         return Response({"detail": "If eligible, your account is ready. Please sign in."})
 
 
@@ -105,36 +117,54 @@ class Login(Public):
         user = User.objects.select_for_update().filter(email__iexact=email, is_active=True).first()
         if not user:
             User().set_password(value)
-        if not user or not user.check_password(value):
-            raise error("Incorrect email or password.")
+        if not user or not user.check_password(value) or user.email_verified is False:
+            audit("login_denied")
+            return Response({"detail": "Incorrect credentials or email verification required."}, status=400)
+        audit("login", user)
         LoginSession.objects.filter(digest=digest(request.COOKIES.get(COOKIE, ""))).update(revoked=True)
         return issue(user)
+
+
+def locked_session(request):
+    key = digest(request.COOKIES.get(COOKIE, ""))
+    owner = LoginSession.objects.filter(digest=key).values_list("owner_id", flat=True).first()
+    if owner is not None:
+        User.objects.select_for_update().get(pk=owner)
+        return LoginSession.objects.select_for_update().filter(owner_id=owner, digest=key).first()
 
 
 class Refresh(Public):
     @transaction.atomic
     def post(self, request):
-        session = LoginSession.objects.select_for_update().select_related("owner").filter(
-            digest=digest(request.COOKIES.get(COOKIE, "")), revoked=False,
-            expires__gt=timezone.now(), owner__is_active=True).first()
-        if not session:
+        session = locked_session(request)
+        if (not session or session.revoked or session.expires <= timezone.now()
+                or not session.owner.is_active or session.owner.email_verified is False):
             return Response({"detail": "Please sign in."}, status=401)
         session.revoked = True
-        session.save(update_fields=["revoked"])
-        return issue(session.owner, session.expires)
+        session.family = session.family or uuid4()
+        session.save(update_fields=["revoked", "family"])
+        return issue(session.owner, session.expires, session.family)
 
 
 class Logout(Public):
-    throttle_classes = []
+    throttle_classes = [Limit]
 
+    @transaction.atomic
     def post(self, request):
-        LoginSession.objects.filter(digest=digest(request.COOKIES.get(COOKIE, ""))).update(revoked=True)
+        session = locked_session(request)
+        if session:
+            related = LoginSession.objects.for_user(session.owner)
+            if session.family:
+                related.filter(family=session.family).update(revoked=True)
+            else:
+                related.filter(pk=session.pk).update(revoked=True)
+            audit("logout", session.owner)
         return clear()
 
 
 def deliver(email):
     try:
-        send_reset(email)
+        process_one(email)
     finally:
         connections.close_all()
 
@@ -142,16 +172,47 @@ def deliver(email):
 def send_reset(email):
     user = lookup(email)
     if user:
-        link = f"{settings.FRONTEND_URL}/reset#{user.pk}/{reset.make_token(user)}"
-        send_mail("Reset your Finora password", f"Open within 30 minutes:\n{link}",
-                  settings.DEFAULT_FROM_EMAIL, [user.email])
+        send(user, "reset")
+
+
+def queue(user, purpose):
+    enqueue(user, purpose)
+    if not settings.PRODUCTION:
+        pool.submit(deliver, user.email)
+
+
+class Resend(Public):
+    throttle_classes = [Limit, AddressLimit]
+
+    def post(self, request):
+        user = lookup(address(request.data))
+        if user and user.email_verified is False:
+            queue(user, "verify")
+        return Response({"detail": "If verification is pending, check your inbox."})
+
+
+class Verify(Public):
+    @transaction.atomic
+    def post(self, request):
+        uid = s.IntegerField(min_value=1, max_value=2**63-1).run_validation(request.data.get("uid"))
+        user = User.objects.select_for_update().filter(pk=uid, is_active=True, email_verified=False).first()
+        if not user or not verification.check_token(user, str(request.data.get("token", ""))):
+            raise error("Invalid or expired link.")
+        if not user.check_password(password(request.data)):
+            raise error("Check your password or request a password reset.")
+        user.email_verified = True
+        user.save(update_fields=["email_verified"])
+        audit("verified", user)
+        return Response({"detail": "Email verified. Sign in to continue."})
 
 
 class Forgot(Public):
     throttle_classes = [Limit, AddressLimit]
 
     def post(self, request):
-        pool.submit(deliver, address(request.data))
+        user = lookup(address(request.data))
+        if user:
+            queue(user, "reset")
         return Response({"detail": "If an account matches, a reset link will arrive shortly."})
 
 
@@ -160,6 +221,7 @@ def replace_password(user, data):
     s.CharField(validators=[lambda p: validate_password(p, user)], trim_whitespace=False).run_validation(value)
     user.set_password(value)
     user.save(update_fields=["password"])
+    audit("password_changed", user)
     emit(user, "security", uuid4(), "Password changed",
          "Your Finora password changed successfully. If this was unexpected, reset it immediately.", "important")
     LoginSession.objects.for_user(user).update(revoked=True)
@@ -173,6 +235,10 @@ class Reset(Public):
         user = User.objects.select_for_update().filter(pk=uid, is_active=True).first()
         if not user or not reset.check_token(user, str(request.data.get("token", ""))):
             raise error("Invalid or expired link.")
+        if user.email_verified is False:
+            user.email_verified = True
+            user.save(update_fields=["email_verified"])
+            audit("verified_by_reset", user)
         return replace_password(user, request.data)
 
 

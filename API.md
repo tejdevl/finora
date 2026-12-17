@@ -1,4 +1,14 @@
-# Finora API · Phase 10
+# Finora API · Phase 11
+
+## Production security differences
+
+- New production registrations and development registrations with VERIFY_EMAIL=true require email proof. Existing accounts have a null verification state and remain eligible for sign-in. False indicates pending and True indicates verified. No user records are backfilled. A successful emailed password reset also verifies a pending account.
+- POST /api/auth/resend/ with email returns a generic response. Open the verification link at /verify#uid/token and explicitly POST /api/auth/verify/ with uid, token and the registration password. The UI removes the fragment on mount. Use the same CSRF header and cookie as registration. Success returns 200 and requires sign-in. Links expire after 30 minutes, and verification cannot be replayed. A wrong password or invalid link returns 400. Never log fragments.
+- The production outbox queues verification and reset messages transactionally. Development also attempts immediate delivery. The worker retries pending jobs. Activation does not bypass pending verification. Logout revokes the refresh family including rotated descendants. Operator revocation invalidates all active API sessions and staff session hashes.
+- GET /api/health/ is public liveness. GET /api/ready/ returns 200 or a generic 503 for dependency failures. Admin is on the restricted /admin/ path using Django staff sessions, independent of bearer tokens.
+- Production uses atomic rolling windows in Redis and rejects throttled calls on store failure. Standard private views use 180 requests/minute per user unless a module overrides it. Resend follows registration limits. Logout and verify use 15/minute per IP. Admin POST uses 10/minute per IP. At the edge bursts are also limited. Requests over 256 KiB normally return 413. Multipart allows 2,200,000 bytes for one file with the original 2 MiB file cap. Review and confirmation JSON allow 4 MiB.
+
+## Prior contracts
 
 Phase 10 keeps all endpoints, authentication, request formats and financial calculations unchanged. The dashboard now also reads GET /api/intelligence/{YYYY-MM}/0/ for the current Asia/Kolkata month. Reuse its totals, rate, previous period, spending, gaps and uncertainty flags. Empty rows and receipts indicate no recorded activity. Network failures have a separate error state. Budget, goal and recurring panels remain independent. The public illustrations never use private balances.
 
@@ -26,7 +36,7 @@ Validation failures return 400, missing or invalid access and CSRF failures retu
 
 ## Operational limits
 
-Access lasts five minutes. Login, register and forgot each allow six requests per normalized address per hour. Public authentication writes except logout, plus change and avatar, each allow 15 requests per client IP per minute. Development throttles use Django's process-local cache and direct client IP. Configure shared throttling, trusted proxy handling and upload limits before deployment. Periodically purge expired LoginSession rows. Do not log request bodies, cookies, authorization headers, email content or reset links.
+Access lasts five minutes. Login, register and forgot each allow six requests per normalized address per hour. Public authentication writes except logout, plus change and avatar, each allow 15 requests per client IP per minute. Development throttles use Django's process-local cache and direct client IP. Use the Phase 11 production configuration and scheduled cleanup. Do not log request bodies, cookies, authorization headers, email content or reset links.
 
 ## Banking
 

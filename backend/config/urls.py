@@ -14,13 +14,17 @@ def health(request):
 urlpatterns = [path("api/health/", health)]
 
 from accounts import api
+from accounts.admin import site
+from .status import ready
+
+urlpatterns += [path("admin/", site.urls), path("api/ready/", ready)]
 
 urlpatterns += [
     path(f"api/auth/{name}/", view.as_view())
     for name, view in {
         "csrf": api.Csrf, "register": api.Register, "login": api.Login,
         "refresh": api.Refresh, "logout": api.Logout, "forgot": api.Forgot,
-        "reset": api.Reset, "change": api.Change, "me": api.Me, "avatar": api.Avatar,
+        "verify": api.Verify, "resend": api.Resend, "reset": api.Reset, "change": api.Change, "me": api.Me, "avatar": api.Avatar,
     }.items()
 ]
 

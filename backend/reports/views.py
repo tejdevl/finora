@@ -3,7 +3,7 @@ from decimal import localcontext
 
 from rest_framework import serializers as s
 from rest_framework.response import Response
-from rest_framework.throttling import UserRateThrottle
+from accounts.throttles import UserRateThrottle
 
 from accounts.api import Endpoint
 from intelligence.analysis import shift

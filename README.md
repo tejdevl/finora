@@ -1,8 +1,23 @@
-# Finora · Phase 10
+# Finora · Phase 11
 
 Personal finance workspace with email sign-in, a private profile and optional financial onboarding. [Register](http://127.0.0.1:5173/register) or [sign in](http://127.0.0.1:5173/login). The public landing page is illustrative. Authenticated dashboards have no invented balances. Import and review synthetic statements in [Banking](http://127.0.0.1:5173/dashboard/banking). Open [Income Analysis](http://127.0.0.1:5173/dashboard/income) or [Categories](http://127.0.0.1:5173/dashboard/categories) to review posted transactions.
 
 See [API.md](API.md) for session rotation, request formats, onboarding fields and rate limits.
+
+## Phase 11 · Security and production
+
+Review [the deployment runbook](DEPLOYMENT.md) before using the [production stack](compose.production.yaml). Local ports and Phase 10 design remain unchanged. Install backend/requirements-test.txt into the existing virtual environment and run manage.py migrate before restarting the local server. The two new migrations add verification and session fields, mail tasks, job status and security events. Existing accounts retain access. Development registration keeps immediate login unless VERIFY_EMAIL=true. Use the private development outbox for local verification. Production requires verification for new registrations, STARTTLS mail, Redis and a trusted TLS proxy.
+
+For an isolated backend run from the repository root in PowerShell use a new test database name. Do not point a test run at a database holding user records. Keep this name for the subsequent isolated browser server in place of test_finora.
+
+```powershell
+$env:FINORA_TEST_DB = "test_finora_" + [guid]::NewGuid().ToString("N")
+.\backend\.venv\Scripts\python deploy/check.py
+Set-Location backend
+.\.venv\Scripts\python manage.py test --keepdb
+```
+
+Phase 11 verification passed 88 tests on PostgreSQL, system and migration checks, deployment checks with synthetic settings, TypeScript, production build and the three Phase 10 Chrome suites. The security suite uses an in-process Redis emulator for concurrent Lua tests. Native PostgreSQL encrypted restore checks passed. Docker, real Redis, live TLS routing and SMTP still require staging validation. The GitHub workflow includes a disposable container smoke test and dependency checks.
 
 ## Phase 10 · Interface and browser verification
 

@@ -1,0 +1,11 @@
+.env*
+.venv
+private
+**/__pycache__
+*.log
+staticfiles
+*.pem
+*.key
+*.sql
+*.dump
+

@@ -1,0 +1,14 @@
+**
+!frontend
+frontend/**
+!frontend/*.tsx
+!frontend/*.ts
+!frontend/*.css
+!frontend/*.svg
+!frontend/*.html
+!frontend/*.json
+!frontend/Dockerfile
+!deploy
+deploy/**
+!deploy/nginx.conf.template
+

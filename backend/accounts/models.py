@@ -4,6 +4,14 @@ from django.db import models
 
 
 class User(AbstractUser):
+    # Null is a grandfathered account. Only explicit False blocks access.
+    email_verified = models.BooleanField(null=True)
+    session_epoch = models.PositiveIntegerField(null=True, editable=False)
+
+    def get_session_auth_hash(self):
+        from django.utils.crypto import salted_hmac
+        return salted_hmac("finora.admin", f"{self.password}:{self.session_epoch}", algorithm="sha256").hexdigest()
+
     currency = models.CharField(max_length=3, default=settings.DEFAULT_CURRENCY)
 
 
@@ -41,6 +49,30 @@ class IncomeSource(PrivateRecord):
 
 
 class LoginSession(PrivateRecord):
+    family = models.UUIDField(null=True, db_index=True)
     digest = models.CharField(max_length=64, unique=True)
     expires = models.DateTimeField()
     revoked = models.BooleanField(default=False)
+
+
+
+class SecurityEvent(models.Model):
+    created = models.DateTimeField(auto_now_add=True)
+    action = models.CharField(max_length=32)
+    actor_id = models.BigIntegerField(null=True)
+    subject_id = models.BigIntegerField(null=True)
+
+
+class MailTask(PrivateRecord):
+    from django.utils.timezone import now
+    purpose = models.CharField(max_length=12)
+    fingerprint = models.CharField(max_length=64)
+    created = models.DateTimeField(auto_now_add=True)
+    due = models.DateTimeField(default=now, db_index=True)
+    attempts = models.PositiveSmallIntegerField(default=0)
+
+
+class JobPulse(models.Model):
+    name = models.CharField(primary_key=True, max_length=32)
+    succeeded = models.DateTimeField(null=True)
+    failed = models.BooleanField(default=False)
