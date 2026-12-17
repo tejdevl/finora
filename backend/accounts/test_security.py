@@ -153,3 +153,23 @@ class SecurityTests(TestCase):
                                          content_type="application/json").status_code, 413)
         self.assertEqual(self.client.get("/api/ready/").status_code, 200)
 
+
+class ParserBoundaryTests(TestCase):
+    def test_child_and_request_limits(self):
+        from io import BytesIO
+        from banking.parser_service import application
+
+        body = b'""\nDate,Description,Amount\n01/01/2026,Sample,1'
+        def request(path, length):
+            status = []
+            result = application({
+                "PATH_INFO": path, "CONTENT_LENGTH": str(length),
+                "REQUEST_METHOD": "POST", "wsgi.input": BytesIO(body),
+            }, lambda code, headers: status.append(code))
+            return status[0], result[0]
+
+        status, data = request("/csv", len(body))
+        self.assertEqual(status, "200 OK")
+        self.assertIn(b"Sample", data)
+        for path, size in [("/csv", 3 << 20), ("/exe", len(body)), ("/csv", 0)]:
+            self.assertEqual(request(path, size), ("400 Bad Request", b""))

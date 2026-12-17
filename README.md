@@ -17,7 +17,7 @@ Set-Location backend
 .\.venv\Scripts\python manage.py test --keepdb
 ```
 
-Phase 11 verification passed 88 tests on PostgreSQL, system and migration checks, deployment checks with synthetic settings, TypeScript, production build and the three Phase 10 Chrome suites. The security suite uses an in-process Redis emulator for concurrent Lua tests. Native PostgreSQL encrypted restore checks passed. Docker, real Redis, live TLS routing and SMTP still require staging validation. The GitHub workflow includes a disposable container smoke test and dependency checks.
+Phase 11 verification passed 88 tests on PostgreSQL, system and migration checks, deployment checks with synthetic settings, TypeScript, production build and the three Phase 10 Chrome suites. The security suite uses an in-process Redis emulator for concurrent Lua tests. Native PostgreSQL encrypted restore checks passed. See [Phase 11.1 release verification](DEPLOYMENT.md#phase-111-release-verification--17-december-2026) for the subsequent native service tests and outstanding container gates. The GitHub workflow includes a disposable container smoke test and dependency checks.
 
 ## Phase 10 · Interface and browser verification
 

@@ -64,3 +64,23 @@ python deploy/backup.py restore /protected/unique-date.enc
 
 The tool authenticates the entire archive before creating a randomly named restore_finora_ database from template0. It never targets a supplied database name. Verify migrations, controlled counts and invariants before planning any separately approved cutover. Restore does not recreate production grants. Keep failed drill databases isolated for review. deploy/drill.py automates a round trip on a synthetic test_finora_ source only. No script drops a database.
 
+
+## Phase 11.1 release verification · 17 December 2026
+
+**Release blocked.** The latest inspected [push run](https://github.com/tejdevl/finora/actions/runs/49958593964) covers 7e4576a. Dependencies passed. The combined backend step and the container smoke step failed. GitHub returned 403 for the detailed job logs. The recovery and Chrome steps were skipped on that runner. Changes below have only local verification.
+
+The original CI environment reproduced one failure in 88 tests. The health test expects the development origin on port 5173. The workflow now scopes the 5174 override to the isolated browser server, generates a per-run signing key, separates backend steps and pins updated actions without persisting checkout credentials. No production origin or throttle changed. The smoke job checks the certificate, exercises more SPA routes, tests worker pulses and concurrent Redis limits, inspects parser interfaces and prints service states on exit. Run it only in a clean ephemeral GitHub Actions checkout. The key belongs to UID 101 with mode 0600. Both the runner and proxy need access to the public certificate.
+
+### Local evidence
+
+- PostgreSQL 17 passed 89/89 tests with --keepdb, including a new parser child and request limit regression. Django system, migration drift, migration status and synthetic deployment checks passed. Encrypted backup recovery, counts, overwrite refusal and tamper rejection passed on a synthetic source.
+- On a separate fresh loopback cluster, roles.sql, migrate and restrict_runtime succeeded. Only the migrator had schema CREATE among the two application roles. Runtime posting deletion, statement updates and migration history inserts were denied by privilege checks. Audit inserts were permitted. Schedule and mail each passed --once and --health. The local STARTTLS sink received verification and reset messages over a trusted ephemeral certificate. No external mail was sent.
+- Native Nginx 1.30.9 served the built SPA and asset requests over certificate-verified HTTPS at /dashboard/reports, /dashboard/goals, /features and /verify. Health and readiness returned 200. Anonymous profile access and disallowed admin access returned 403. This rehearsal substituted loopback listeners, host, paths, test certificate, threaded Django WSGI upstream and Redis connection for container networking and Gunicorn.
+- Native Redis 7.4.11 (community Windows build) admitted 5 of 40 concurrent Lua calls at a limit of 5. Of 20 concurrent CSRF-valid refresh requests without sessions, 15 returned 401 and 5 returned 429.
+- TypeScript, Vite production build and all three isolated Chrome suites passed. pip-audit found no known advisories in requirements-test.txt including runtime dependencies. npm audit reported zero vulnerabilities. Gitleaks found no matches in 11 commits across local refs. These scans cannot rule out all exposures. Linux x86-64 Python 3.13 binary dependency resolution, actionlint and Bash syntax checks passed.
+
+### Required before release
+
+1. Review and push the local fixes through the normal authorized process. Require green checks, dependencies and containers jobs for that exact revision. Inspect the failing stage and sanitized service states if it fails. Never publish complete environment dumps or SMTP bodies.
+2. Docker was unavailable locally. Verify Compose validation, image builds, cold startup, volume permissions, worker health, Gunicorn routing, Nginx admin assets, parser Unix socket and network isolation in the Linux job. Repeat after a restart with the same synthetic volumes. Confirm Redis limits across workers and migration/runtime grants in the running stack.
+3. Rehearse verification and reset end to end with the container mail worker and an isolated STARTTLS sink on a private staging network. Trust the test CA only inside the rehearsal worker. Check retry and stale pulse monitoring, scheduled execution and encrypted recovery before any approved cutover. Retain the HTTPS, management network and operator requirements above.
