@@ -69,3 +69,7 @@
 - Read DEPLOYMENT.md and API.md. Preserve the legacy null verification state and the pending account gate. Keep revocation, CSRF, signed links, generic responses and queue invalidation under test. Never expose user financial models, credentials or free-form activity in admin or audit logs.
 - Use isolated synthetic databases with unique FINORA_TEST_DB names and --keepdb. Use additive migrations only. Never drop, reset or restore over a database. Never run a restore drill against live data or send external mail from tests.
 - Keep the runtime role separate from migrations. Preserve trusted proxy isolation, non-root services, the networkless parser, locked background tasks and fail-closed Redis throttles. Run deploy/check.py, backend and Chrome suites, dependency checks, the isolated recovery drill and container CI before a release. Do not publish without approval.
+
+## Phase 12 · Demonstration safeguards
+
+Keep seed_demo development-only and loopback-only. Require explicit cleanup confirmation and verified local proof of the generated non-staff identity. Never reuse a matching address alone. Keep credentials, statements, screenshots and exports under ignored .local. Preserve the original snapshot on reruns. Use the existing import, receipt, matching and notification services. Exercise cleanup only in an isolated test database with --keepdb.

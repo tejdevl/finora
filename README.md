@@ -272,3 +272,7 @@ For local periodic testing use Windows Task Scheduler with the absolute virtual 
 - Alerts are snapshots. Corrections, later imports and changes to preferences do not rewrite history. An offline scheduler may miss short-lived conditions. Checks process one owner at a time and load financial history in memory. Plan for this on large ledgers. Repeated or concurrent checks share stable per-owner event keys. Deletion clears the message and title and retains a hidden deduplication record. No external delivery or background transfers occur.
 
 Phase 9 verification passed all 78 PostgreSQL tests, Django checks, migration checks, TypeScript, the Vite build and both Chrome suites. The authenticated smoke test opens the dropdown, updates preferences, runs checks, searches, changes read status and confirms deletion. It checks inbox layouts in both themes at 1280, 768, 375 and 320 px and leaves synthetic development records behind.
+
+## Phase 12 · Local demonstration
+
+See [DEMO.md](DEMO.md) for the guarded seed and cleanup commands, private credentials location, synthetic statement lab and walkthrough. No schema or frontend changes are required.
