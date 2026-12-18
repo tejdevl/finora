@@ -1,0 +1,40 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #197565
+title Component dependencies
+left to right direction
+rectangle "Route components" as N0
+rectangle "frontend/api.ts" as N1
+N0 --> N1 : call and restore
+rectangle "DRF views" as N2
+N1 --> N2 : JSON or multipart
+rectangle "accounts" as N3
+N2 --> N3 : access and CSRF
+rectangle "LoginSession" as N4
+N3 --> N4 : session lookup
+rectangle "banking.views" as N5
+rectangle "worker and review" as N6
+N5 --> N6 : parse and normalize
+N6 --> N5 : reviewed input
+rectangle "Statement and Posting" as N7
+N5 --> N7 : commit
+rectangle "recurring.analysis" as N8
+N5 --> N8 : capture matches
+rectangle "intelligence.analysis" as N9
+N8 --> N9 : eligible debits
+rectangle "budgets and goals" as N10
+N10 --> N9 : monthly totals
+rectangle "intelligence.rules" as N11
+N9 --> N11 : classification
+rectangle "reports.views" as N12
+rectangle "reports.analysis" as N13
+N12 --> N13 : build
+N13 --> N9 : shared totals
+rectangle "reports.exports" as N14
+N12 --> N14 : render download
+rectangle "notifications.checks" as N15
+N15 --> N13 : aggregate period
+rectangle "notifications.events" as N16
+N15 --> N16 : deduplicate
+@enduml

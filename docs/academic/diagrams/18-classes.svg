@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="832" viewBox="0 0 1180 832" role="img"><title>UML classes · banking request boundary</title><desc>Selected real classes and operations. Triangles point to base classes. Dashed arrows show dependencies.</desc><defs><marker id="end" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#197565"/></marker></defs>
+<rect x="0" y="0" width="1180" height="832" rx="0" fill="#f6faf9" stroke="none"/>
+<rect x="0" y="0" width="1180" height="105" rx="0" fill="#10283e" stroke="none"/>
+<text x="32" y="24" fill="#81e3c2" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="700">F I N O R A     /     SYSTEM DESIGN     •     18</text>
+<text x="32" y="58" fill="white" text-anchor="start" font-family="Arial, sans-serif" font-size="25" font-weight="700">UML classes · banking request boundary</text>
+<text x="32" y="85" fill="#e1f4f2" text-anchor="start" font-family="Arial, sans-serif" font-size="15" font-weight="500">Selected real classes and operations. Triangles point to base classes. Dashed arrows show dependencies.</text>
+<rect x="30" y="150" width="330" height="105" rx="7" fill="white" stroke="#197565"/>
+<rect x="30" y="150" width="330" height="42" rx="6" fill="#c9f3e3" stroke="none"/>
+<text x="195" y="177" fill="#15483e" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700">PrivateViewSet</text>
+<text x="195" y="228" fill="#152f45" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="500">get_queryset() / perform_create()</text>
+<rect x="420" y="150" width="330" height="105" rx="7" fill="white" stroke="#197565"/>
+<rect x="420" y="150" width="330" height="42" rx="6" fill="#c9f3e3" stroke="none"/>
+<text x="585" y="177" fill="#15483e" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700">Endpoint</text>
+<text x="585" y="228" fill="#152f45" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="500">initial() / finalize_response()</text>
+<rect x="810" y="150" width="330" height="105" rx="7" fill="white" stroke="#197565"/>
+<rect x="810" y="150" width="330" height="42" rx="6" fill="#c9f3e3" stroke="none"/>
+<text x="975" y="177" fill="#15483e" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700">PrivateRecord</text>
+<text x="975" y="228" fill="#152f45" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="500">owner : User</text>
+<rect x="30" y="380" width="330" height="105" rx="7" fill="white" stroke="#197565"/>
+<rect x="30" y="380" width="330" height="42" rx="6" fill="#c9f3e3" stroke="none"/>
+<text x="195" y="407" fill="#15483e" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700">Accounts</text>
+<text x="195" y="458" fill="#152f45" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="500">extract() / review() / confirm()</text>
+<rect x="420" y="380" width="330" height="105" rx="7" fill="white" stroke="#197565"/>
+<rect x="420" y="380" width="330" height="42" rx="6" fill="#c9f3e3" stroke="none"/>
+<text x="585" y="407" fill="#15483e" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700">AccountSerializer</text>
+<text x="585" y="458" fill="#152f45" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="500">validate(attrs)</text>
+<rect x="810" y="380" width="330" height="105" rx="7" fill="white" stroke="#197565"/>
+<rect x="810" y="380" width="330" height="42" rx="6" fill="#c9f3e3" stroke="none"/>
+<text x="975" y="407" fill="#15483e" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700">BankAccount</text>
+<text x="975" y="458" fill="#152f45" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="500">alias / bank / kind / last_four</text>
+<rect x="30" y="610" width="330" height="105" rx="7" fill="white" stroke="#197565"/>
+<rect x="30" y="610" width="330" height="42" rx="6" fill="#c9f3e3" stroke="none"/>
+<text x="195" y="637" fill="#15483e" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700">History</text>
+<text x="195" y="688" fill="#152f45" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="500">get(request)</text>
+<rect x="420" y="610" width="330" height="105" rx="7" fill="white" stroke="#197565"/>
+<rect x="420" y="610" width="330" height="42" rx="6" fill="#c9f3e3" stroke="none"/>
+<text x="585" y="637" fill="#15483e" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700">Statement</text>
+<text x="585" y="688" fill="#152f45" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="500">digest / audit / count</text>
+<rect x="810" y="610" width="330" height="105" rx="7" fill="white" stroke="#197565"/>
+<rect x="810" y="610" width="330" height="42" rx="6" fill="#c9f3e3" stroke="none"/>
+<text x="975" y="637" fill="#15483e" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700">Posting</text>
+<text x="975" y="688" fill="#152f45" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="500">line / date / amount / balance</text>
+<path d="M195 380 L195 276" stroke="#197565" stroke-width="1.8"  />
+<path d="M195 256 l-10 20 h20 Z" fill="white" stroke="#197565"/>
+<path d="M305 380 L475 276" stroke="#197565" stroke-width="1.8"  />
+<path d="M475 256 l-10 20 h20 Z" fill="white" stroke="#197565"/>
+<path d="M975 380 L975 276" stroke="#197565" stroke-width="1.8"  />
+<path d="M975 256 l-10 20 h20 Z" fill="white" stroke="#197565"/>
+<path d="M360 432 L420 432" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" stroke-dasharray="6 5"/>
+<path d="M750 432 L810 432" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" stroke-dasharray="6 5"/>
+<path d="M360 662 L420 662" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" stroke-dasharray="6 5"/>
+<path d="M810 662 L750 662" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<path d="M695 610 L865 487" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<text x="30" y="789" fill="#245248" text-anchor="start" font-family="Arial, sans-serif" font-size="15" font-weight="500">Statement and Posting also inherit PrivateRecord. History inherits Endpoint. These additional bases are omitted for clarity.</text>
+</svg>

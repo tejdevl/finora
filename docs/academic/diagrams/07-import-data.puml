@@ -1,0 +1,29 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #197565
+title DFD level 2 · statement import
+left to right direction
+rectangle "Account holder" as N0
+rectangle "2.1 Extract" as N1
+N0 --> N1 : statement and account
+N1 --> N0 : signed table and headers
+rectangle "2.2 Normalize" as N2
+N0 --> N2 : ticket and mapping
+rectangle "2.3 Reconcile" as N3
+N2 --> N3 : rows and edits
+database "D2 Ledger" as N4
+N4 --> N3 : previous fingerprints
+N3 --> N0 : warnings and revision
+rectangle "2.4 Revalidate" as N5
+N0 --> N5 : confirmed options
+rectangle "2.5 Commit" as N6
+N5 --> N6 : fresh preview
+N4 --> N5 : current matches
+N6 --> N4 : audit and postings
+database "D4 Planning" as N7
+N6 --> N7 : payment evidence
+database "D5 Inbox" as N8
+N6 --> N8 : import event
+N6 --> N0 : import summary
+@enduml

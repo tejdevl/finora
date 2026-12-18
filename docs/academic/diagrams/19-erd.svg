@@ -1,0 +1,345 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="3720" viewBox="0 0 1220 3720" role="img"><title>Complete ERD · foreign keys and cardinality</title><desc>Read from child to referenced parent. Multiplicity at left counts children per parent. A repeated parent denotes the same table.</desc><defs><marker id="end" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#197565"/></marker></defs>
+<rect x="0" y="0" width="1220" height="3720" rx="0" fill="#f6faf9" stroke="none"/>
+<rect x="0" y="0" width="1220" height="105" rx="0" fill="#10283e" stroke="none"/>
+<text x="32" y="24" fill="#81e3c2" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="700">F I N O R A     /     SYSTEM DESIGN     •     19</text>
+<text x="32" y="58" fill="white" text-anchor="start" font-family="Arial, sans-serif" font-size="25" font-weight="700">Complete ERD · foreign keys and cardinality</text>
+<text x="32" y="85" fill="#e1f4f2" text-anchor="start" font-family="Arial, sans-serif" font-size="15" font-weight="500">Read from child to referenced parent. Multiplicity at left counts children per parent. A repeated parent denotes the same table.</text>
+<rect x="22" y="136" width="1176" height="91" rx="10" fill="white" stroke="none"/>
+<rect x="34" y="146" width="372" height="71" rx="10" fill="#daf5ee" stroke="none"/>
+<text x="54" y="178.5" fill="#114b43" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700">accounts_incomesource</text>
+<text x="54" y="200.5" fill="#315551" text-anchor="start" font-family="Arial, sans-serif" font-size="14" font-weight="500">PK  id   /   5 columns</text>
+<path d="M406 188 L830 188" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<text x="442" y="180" fill="#152f45" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">0..*</text>
+<text x="619" y="180" fill="#1c6156" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">owner_id   /   CASCADE</text>
+<text x="794" y="180" fill="#152f45" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">1</text>
+<rect x="836" y="163" width="342" height="35" rx="6" fill="#eaf1f7" stroke="none"/>
+<text x="850" y="186" fill="#152f45" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="600">accounts_user</text>
+<rect x="22" y="239" width="1176" height="91" rx="10" fill="white" stroke="none"/>
+<rect x="34" y="249" width="372" height="71" rx="10" fill="#daf5ee" stroke="none"/>
+<text x="54" y="281.5" fill="#114b43" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700">accounts_jobpulse</text>
+<text x="54" y="303.5" fill="#315551" text-anchor="start" font-family="Arial, sans-serif" font-size="14" font-weight="500">PK  name   /   3 columns</text>
+<text x="447" y="288.5" fill="#496475" text-anchor="start" font-family="Arial, sans-serif" font-size="15" font-weight="500">No outbound foreign key</text>
+<rect x="22" y="342" width="1176" height="91" rx="10" fill="white" stroke="none"/>
+<rect x="34" y="352" width="372" height="71" rx="10" fill="#daf5ee" stroke="none"/>
+<text x="54" y="384.5" fill="#114b43" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700">accounts_loginsession</text>
+<text x="54" y="406.5" fill="#315551" text-anchor="start" font-family="Arial, sans-serif" font-size="14" font-weight="500">PK  id   /   6 columns</text>
+<path d="M406 394 L830 394" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<text x="442" y="386" fill="#152f45" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">0..*</text>
+<text x="619" y="386" fill="#1c6156" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">owner_id   /   CASCADE</text>
+<text x="794" y="386" fill="#152f45" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">1</text>
+<rect x="836" y="369" width="342" height="35" rx="6" fill="#eaf1f7" stroke="none"/>
+<text x="850" y="392" fill="#152f45" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="600">accounts_user</text>
+<rect x="22" y="445" width="1176" height="91" rx="10" fill="white" stroke="none"/>
+<rect x="34" y="455" width="372" height="71" rx="10" fill="#daf5ee" stroke="none"/>
+<text x="54" y="487.5" fill="#114b43" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700">accounts_mailtask</text>
+<text x="54" y="509.5" fill="#315551" text-anchor="start" font-family="Arial, sans-serif" font-size="14" font-weight="500">PK  id   /   7 columns</text>
+<path d="M406 497 L830 497" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<text x="442" y="489" fill="#152f45" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">0..*</text>
+<text x="619" y="489" fill="#1c6156" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">owner_id   /   CASCADE</text>
+<text x="794" y="489" fill="#152f45" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">1</text>
+<rect x="836" y="472" width="342" height="35" rx="6" fill="#eaf1f7" stroke="none"/>
+<text x="850" y="495" fill="#152f45" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="600">accounts_user</text>
+<rect x="22" y="548" width="1176" height="91" rx="10" fill="white" stroke="none"/>
+<rect x="34" y="558" width="372" height="71" rx="10" fill="#daf5ee" stroke="none"/>
+<text x="54" y="590.5" fill="#114b43" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700">accounts_profile</text>
+<text x="54" y="612.5" fill="#315551" text-anchor="start" font-family="Arial, sans-serif" font-size="14" font-weight="500">PK  id   /   8 columns</text>
+<path d="M406 600 L830 600" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<text x="442" y="592" fill="#152f45" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">0..1</text>
+<text x="619" y="592" fill="#1c6156" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">owner_id   /   CASCADE</text>
+<text x="794" y="592" fill="#152f45" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">1</text>
+<rect x="836" y="575" width="342" height="35" rx="6" fill="#eaf1f7" stroke="none"/>
+<text x="850" y="598" fill="#152f45" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="600">accounts_user</text>
+<rect x="22" y="651" width="1176" height="91" rx="10" fill="white" stroke="none"/>
+<rect x="34" y="661" width="372" height="71" rx="10" fill="#daf5ee" stroke="none"/>
+<text x="54" y="693.5" fill="#114b43" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700">accounts_securityevent</text>
+<text x="54" y="715.5" fill="#315551" text-anchor="start" font-family="Arial, sans-serif" font-size="14" font-weight="500">PK  id   /   5 columns</text>
+<text x="447" y="700.5" fill="#496475" text-anchor="start" font-family="Arial, sans-serif" font-size="15" font-weight="500">No outbound foreign key</text>
+<rect x="22" y="754" width="1176" height="91" rx="10" fill="white" stroke="none"/>
+<rect x="34" y="764" width="372" height="71" rx="10" fill="#daf5ee" stroke="none"/>
+<text x="54" y="796.5" fill="#114b43" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700">accounts_user</text>
+<text x="54" y="818.5" fill="#315551" text-anchor="start" font-family="Arial, sans-serif" font-size="14" font-weight="500">PK  id   /   14 columns</text>
+<text x="447" y="803.5" fill="#496475" text-anchor="start" font-family="Arial, sans-serif" font-size="15" font-weight="500">No outbound foreign key</text>
+<rect x="22" y="857" width="1176" height="134" rx="10" fill="white" stroke="none"/>
+<rect x="34" y="867" width="372" height="114" rx="10" fill="#daf5ee" stroke="none"/>
+<text x="54" y="921.0" fill="#114b43" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700">accounts_user_groups</text>
+<text x="54" y="943.0" fill="#315551" text-anchor="start" font-family="Arial, sans-serif" font-size="14" font-weight="500">PK  id   /   3 columns</text>
+<path d="M406 909 L830 909" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<text x="442" y="901" fill="#152f45" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">0..*</text>
+<text x="619" y="901" fill="#1c6156" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">user_id   /   CASCADE</text>
+<text x="794" y="901" fill="#152f45" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">1</text>
+<rect x="836" y="884" width="342" height="35" rx="6" fill="#eaf1f7" stroke="none"/>
+<text x="850" y="907" fill="#152f45" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="600">accounts_user</text>
+<path d="M406 952 L830 952" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<text x="442" y="944" fill="#152f45" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">0..*</text>
+<text x="619" y="944" fill="#1c6156" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">group_id   /   CASCADE</text>
+<text x="794" y="944" fill="#152f45" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">1</text>
+<rect x="836" y="927" width="342" height="35" rx="6" fill="#eaf1f7" stroke="none"/>
+<text x="850" y="950" fill="#152f45" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="600">auth_group</text>
+<rect x="22" y="1003" width="1176" height="134" rx="10" fill="white" stroke="none"/>
+<rect x="34" y="1013" width="372" height="114" rx="10" fill="#daf5ee" stroke="none"/>
+<text x="54" y="1067.0" fill="#114b43" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700">accounts_user_user_permissions</text>
+<text x="54" y="1089.0" fill="#315551" text-anchor="start" font-family="Arial, sans-serif" font-size="14" font-weight="500">PK  id   /   3 columns</text>
+<path d="M406 1055 L830 1055" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<text x="442" y="1047" fill="#152f45" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">0..*</text>
+<text x="619" y="1047" fill="#1c6156" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">user_id   /   CASCADE</text>
+<text x="794" y="1047" fill="#152f45" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">1</text>
+<rect x="836" y="1030" width="342" height="35" rx="6" fill="#eaf1f7" stroke="none"/>
+<text x="850" y="1053" fill="#152f45" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="600">accounts_user</text>
+<path d="M406 1098 L830 1098" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<text x="442" y="1090" fill="#152f45" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">0..*</text>
+<text x="619" y="1090" fill="#1c6156" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">permission_id   /   CASCADE</text>
+<text x="794" y="1090" fill="#152f45" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">1</text>
+<rect x="836" y="1073" width="342" height="35" rx="6" fill="#eaf1f7" stroke="none"/>
+<text x="850" y="1096" fill="#152f45" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="600">auth_permission</text>
+<rect x="22" y="1149" width="1176" height="134" rx="10" fill="white" stroke="none"/>
+<rect x="34" y="1159" width="372" height="114" rx="10" fill="#daf5ee" stroke="none"/>
+<text x="54" y="1213.0" fill="#114b43" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700">django_admin_log</text>
+<text x="54" y="1235.0" fill="#315551" text-anchor="start" font-family="Arial, sans-serif" font-size="14" font-weight="500">PK  id   /   8 columns</text>
+<path d="M406 1201 L830 1201" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<text x="442" y="1193" fill="#152f45" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">0..*</text>
+<text x="619" y="1193" fill="#1c6156" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">user_id   /   CASCADE</text>
+<text x="794" y="1193" fill="#152f45" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">1</text>
+<rect x="836" y="1176" width="342" height="35" rx="6" fill="#eaf1f7" stroke="none"/>
+<text x="850" y="1199" fill="#152f45" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="600">accounts_user</text>
+<path d="M406 1244 L830 1244" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<text x="442" y="1236" fill="#152f45" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">0..*</text>
+<text x="619" y="1236" fill="#1c6156" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">content_type_id   /   SET_NULL</text>
+<text x="794" y="1236" fill="#152f45" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">0..1</text>
+<rect x="836" y="1219" width="342" height="35" rx="6" fill="#eaf1f7" stroke="none"/>
+<text x="850" y="1242" fill="#152f45" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="600">django_content_type</text>
+<rect x="22" y="1295" width="1176" height="91" rx="10" fill="white" stroke="none"/>
+<rect x="34" y="1305" width="372" height="71" rx="10" fill="#daf5ee" stroke="none"/>
+<text x="54" y="1337.5" fill="#114b43" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700">auth_group</text>
+<text x="54" y="1359.5" fill="#315551" text-anchor="start" font-family="Arial, sans-serif" font-size="14" font-weight="500">PK  id   /   2 columns</text>
+<text x="447" y="1344.5" fill="#496475" text-anchor="start" font-family="Arial, sans-serif" font-size="15" font-weight="500">No outbound foreign key</text>
+<rect x="22" y="1398" width="1176" height="134" rx="10" fill="white" stroke="none"/>
+<rect x="34" y="1408" width="372" height="114" rx="10" fill="#daf5ee" stroke="none"/>
+<text x="54" y="1462.0" fill="#114b43" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700">auth_group_permissions</text>
+<text x="54" y="1484.0" fill="#315551" text-anchor="start" font-family="Arial, sans-serif" font-size="14" font-weight="500">PK  id   /   3 columns</text>
+<path d="M406 1450 L830 1450" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<text x="442" y="1442" fill="#152f45" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">0..*</text>
+<text x="619" y="1442" fill="#1c6156" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">group_id   /   CASCADE</text>
+<text x="794" y="1442" fill="#152f45" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">1</text>
+<rect x="836" y="1425" width="342" height="35" rx="6" fill="#eaf1f7" stroke="none"/>
+<text x="850" y="1448" fill="#152f45" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="600">auth_group</text>
+<path d="M406 1493 L830 1493" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<text x="442" y="1485" fill="#152f45" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">0..*</text>
+<text x="619" y="1485" fill="#1c6156" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">permission_id   /   CASCADE</text>
+<text x="794" y="1485" fill="#152f45" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">1</text>
+<rect x="836" y="1468" width="342" height="35" rx="6" fill="#eaf1f7" stroke="none"/>
+<text x="850" y="1491" fill="#152f45" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="600">auth_permission</text>
+<rect x="22" y="1544" width="1176" height="91" rx="10" fill="white" stroke="none"/>
+<rect x="34" y="1554" width="372" height="71" rx="10" fill="#daf5ee" stroke="none"/>
+<text x="54" y="1586.5" fill="#114b43" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700">auth_permission</text>
+<text x="54" y="1608.5" fill="#315551" text-anchor="start" font-family="Arial, sans-serif" font-size="14" font-weight="500">PK  id   /   4 columns</text>
+<path d="M406 1596 L830 1596" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<text x="442" y="1588" fill="#152f45" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">0..*</text>
+<text x="619" y="1588" fill="#1c6156" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">content_type_id   /   CASCADE</text>
+<text x="794" y="1588" fill="#152f45" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">1</text>
+<rect x="836" y="1571" width="342" height="35" rx="6" fill="#eaf1f7" stroke="none"/>
+<text x="850" y="1594" fill="#152f45" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="600">django_content_type</text>
+<rect x="22" y="1647" width="1176" height="91" rx="10" fill="white" stroke="none"/>
+<rect x="34" y="1657" width="372" height="71" rx="10" fill="#daf5ee" stroke="none"/>
+<text x="54" y="1689.5" fill="#114b43" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700">banking_bankaccount</text>
+<text x="54" y="1711.5" fill="#315551" text-anchor="start" font-family="Arial, sans-serif" font-size="14" font-weight="500">PK  id   /   6 columns</text>
+<path d="M406 1699 L830 1699" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<text x="442" y="1691" fill="#152f45" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">0..*</text>
+<text x="619" y="1691" fill="#1c6156" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">owner_id   /   CASCADE</text>
+<text x="794" y="1691" fill="#152f45" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">1</text>
+<rect x="836" y="1674" width="342" height="35" rx="6" fill="#eaf1f7" stroke="none"/>
+<text x="850" y="1697" fill="#152f45" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="600">accounts_user</text>
+<rect x="22" y="1750" width="1176" height="134" rx="10" fill="white" stroke="none"/>
+<rect x="34" y="1760" width="372" height="114" rx="10" fill="#daf5ee" stroke="none"/>
+<text x="54" y="1814.0" fill="#114b43" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700">banking_statement</text>
+<text x="54" y="1836.0" fill="#315551" text-anchor="start" font-family="Arial, sans-serif" font-size="14" font-weight="500">PK  id   /   8 columns</text>
+<path d="M406 1802 L830 1802" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<text x="442" y="1794" fill="#152f45" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">0..*</text>
+<text x="619" y="1794" fill="#1c6156" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">owner_id   /   CASCADE</text>
+<text x="794" y="1794" fill="#152f45" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">1</text>
+<rect x="836" y="1777" width="342" height="35" rx="6" fill="#eaf1f7" stroke="none"/>
+<text x="850" y="1800" fill="#152f45" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="600">accounts_user</text>
+<path d="M406 1845 L830 1845" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<text x="442" y="1837" fill="#152f45" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">0..*</text>
+<text x="619" y="1837" fill="#1c6156" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">account_id   /   PROTECT</text>
+<text x="794" y="1837" fill="#152f45" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">1</text>
+<rect x="836" y="1820" width="342" height="35" rx="6" fill="#eaf1f7" stroke="none"/>
+<text x="850" y="1843" fill="#152f45" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="600">banking_bankaccount</text>
+<rect x="22" y="1896" width="1176" height="91" rx="10" fill="white" stroke="none"/>
+<rect x="34" y="1906" width="372" height="71" rx="10" fill="#daf5ee" stroke="none"/>
+<text x="54" y="1938.5" fill="#114b43" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700">budgets_budget</text>
+<text x="54" y="1960.5" fill="#315551" text-anchor="start" font-family="Arial, sans-serif" font-size="14" font-weight="500">PK  id   /   6 columns</text>
+<path d="M406 1948 L830 1948" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<text x="442" y="1940" fill="#152f45" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">0..*</text>
+<text x="619" y="1940" fill="#1c6156" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">owner_id   /   CASCADE</text>
+<text x="794" y="1940" fill="#152f45" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">1</text>
+<rect x="836" y="1923" width="342" height="35" rx="6" fill="#eaf1f7" stroke="none"/>
+<text x="850" y="1946" fill="#152f45" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="600">accounts_user</text>
+<rect x="22" y="1999" width="1176" height="91" rx="10" fill="white" stroke="none"/>
+<rect x="34" y="2009" width="372" height="71" rx="10" fill="#daf5ee" stroke="none"/>
+<text x="54" y="2041.5" fill="#114b43" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700">django_content_type</text>
+<text x="54" y="2063.5" fill="#315551" text-anchor="start" font-family="Arial, sans-serif" font-size="14" font-weight="500">PK  id   /   3 columns</text>
+<text x="447" y="2048.5" fill="#496475" text-anchor="start" font-family="Arial, sans-serif" font-size="15" font-weight="500">No outbound foreign key</text>
+<rect x="22" y="2102" width="1176" height="177" rx="10" fill="white" stroke="none"/>
+<rect x="34" y="2112" width="372" height="157" rx="10" fill="#daf5ee" stroke="none"/>
+<text x="54" y="2187.5" fill="#114b43" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700">goals_allocation</text>
+<text x="54" y="2209.5" fill="#315551" text-anchor="start" font-family="Arial, sans-serif" font-size="14" font-weight="500">PK  id   /   7 columns</text>
+<path d="M406 2154 L830 2154" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<text x="442" y="2146" fill="#152f45" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">0..*</text>
+<text x="619" y="2146" fill="#1c6156" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">owner_id   /   CASCADE</text>
+<text x="794" y="2146" fill="#152f45" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">1</text>
+<rect x="836" y="2129" width="342" height="35" rx="6" fill="#eaf1f7" stroke="none"/>
+<text x="850" y="2152" fill="#152f45" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="600">accounts_user</text>
+<path d="M406 2197 L830 2197" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<text x="442" y="2189" fill="#152f45" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">0..*</text>
+<text x="619" y="2189" fill="#1c6156" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">goal_id   /   CASCADE</text>
+<text x="794" y="2189" fill="#152f45" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">1</text>
+<rect x="836" y="2172" width="342" height="35" rx="6" fill="#eaf1f7" stroke="none"/>
+<text x="850" y="2195" fill="#152f45" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="600">goals_goal</text>
+<path d="M406 2240 L830 2240" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<text x="442" y="2232" fill="#152f45" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">0..*</text>
+<text x="619" y="2232" fill="#1c6156" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">posting_id   /   PROTECT</text>
+<text x="794" y="2232" fill="#152f45" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">0..1</text>
+<rect x="836" y="2215" width="342" height="35" rx="6" fill="#eaf1f7" stroke="none"/>
+<text x="850" y="2238" fill="#152f45" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="600">transactions_posting</text>
+<rect x="22" y="2291" width="1176" height="91" rx="10" fill="white" stroke="none"/>
+<rect x="34" y="2301" width="372" height="71" rx="10" fill="#daf5ee" stroke="none"/>
+<text x="54" y="2333.5" fill="#114b43" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700">goals_goal</text>
+<text x="54" y="2355.5" fill="#315551" text-anchor="start" font-family="Arial, sans-serif" font-size="14" font-weight="500">PK  id   /   13 columns</text>
+<path d="M406 2343 L830 2343" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<text x="442" y="2335" fill="#152f45" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">0..*</text>
+<text x="619" y="2335" fill="#1c6156" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">owner_id   /   CASCADE</text>
+<text x="794" y="2335" fill="#152f45" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">1</text>
+<rect x="836" y="2318" width="342" height="35" rx="6" fill="#eaf1f7" stroke="none"/>
+<text x="850" y="2341" fill="#152f45" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="600">accounts_user</text>
+<rect x="22" y="2394" width="1176" height="134" rx="10" fill="white" stroke="none"/>
+<rect x="34" y="2404" width="372" height="114" rx="10" fill="#daf5ee" stroke="none"/>
+<text x="54" y="2458.0" fill="#114b43" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700">intelligence_decision</text>
+<text x="54" y="2480.0" fill="#315551" text-anchor="start" font-family="Arial, sans-serif" font-size="14" font-weight="500">PK  id   /   5 columns</text>
+<path d="M406 2446 L830 2446" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<text x="442" y="2438" fill="#152f45" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">0..*</text>
+<text x="619" y="2438" fill="#1c6156" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">owner_id   /   CASCADE</text>
+<text x="794" y="2438" fill="#152f45" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">1</text>
+<rect x="836" y="2421" width="342" height="35" rx="6" fill="#eaf1f7" stroke="none"/>
+<text x="850" y="2444" fill="#152f45" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="600">accounts_user</text>
+<path d="M406 2489 L830 2489" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<text x="442" y="2481" fill="#152f45" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">0..1</text>
+<text x="619" y="2481" fill="#1c6156" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">posting_id   /   CASCADE</text>
+<text x="794" y="2481" fill="#152f45" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">1</text>
+<rect x="836" y="2464" width="342" height="35" rx="6" fill="#eaf1f7" stroke="none"/>
+<text x="850" y="2487" fill="#152f45" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="600">transactions_posting</text>
+<rect x="22" y="2540" width="1176" height="134" rx="10" fill="white" stroke="none"/>
+<rect x="34" y="2550" width="372" height="114" rx="10" fill="#daf5ee" stroke="none"/>
+<text x="54" y="2604.0" fill="#114b43" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700">intelligence_income</text>
+<text x="54" y="2626.0" fill="#315551" text-anchor="start" font-family="Arial, sans-serif" font-size="14" font-weight="500">PK  id   /   8 columns</text>
+<path d="M406 2592 L830 2592" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<text x="442" y="2584" fill="#152f45" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">0..*</text>
+<text x="619" y="2584" fill="#1c6156" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">owner_id   /   CASCADE</text>
+<text x="794" y="2584" fill="#152f45" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">1</text>
+<rect x="836" y="2567" width="342" height="35" rx="6" fill="#eaf1f7" stroke="none"/>
+<text x="850" y="2590" fill="#152f45" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="600">accounts_user</text>
+<path d="M406 2635 L830 2635" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<text x="442" y="2627" fill="#152f45" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">0..1</text>
+<text x="619" y="2627" fill="#1c6156" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">posting_id   /   PROTECT</text>
+<text x="794" y="2627" fill="#152f45" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">0..1</text>
+<rect x="836" y="2610" width="342" height="35" rx="6" fill="#eaf1f7" stroke="none"/>
+<text x="850" y="2633" fill="#152f45" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="600">transactions_posting</text>
+<rect x="22" y="2686" width="1176" height="91" rx="10" fill="white" stroke="none"/>
+<rect x="34" y="2696" width="372" height="71" rx="10" fill="#daf5ee" stroke="none"/>
+<text x="54" y="2728.5" fill="#114b43" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700">intelligence_rule</text>
+<text x="54" y="2750.5" fill="#315551" text-anchor="start" font-family="Arial, sans-serif" font-size="14" font-weight="500">PK  id   /   5 columns</text>
+<path d="M406 2738 L830 2738" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<text x="442" y="2730" fill="#152f45" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">0..*</text>
+<text x="619" y="2730" fill="#1c6156" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">owner_id   /   CASCADE</text>
+<text x="794" y="2730" fill="#152f45" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">1</text>
+<rect x="836" y="2713" width="342" height="35" rx="6" fill="#eaf1f7" stroke="none"/>
+<text x="850" y="2736" fill="#152f45" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="600">accounts_user</text>
+<rect x="22" y="2789" width="1176" height="91" rx="10" fill="white" stroke="none"/>
+<rect x="34" y="2799" width="372" height="71" rx="10" fill="#daf5ee" stroke="none"/>
+<text x="54" y="2831.5" fill="#114b43" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700">notifications_notification</text>
+<text x="54" y="2853.5" fill="#315551" text-anchor="start" font-family="Arial, sans-serif" font-size="14" font-weight="500">PK  id   /   10 columns</text>
+<path d="M406 2841 L830 2841" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<text x="442" y="2833" fill="#152f45" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">0..*</text>
+<text x="619" y="2833" fill="#1c6156" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">owner_id   /   CASCADE</text>
+<text x="794" y="2833" fill="#152f45" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">1</text>
+<rect x="836" y="2816" width="342" height="35" rx="6" fill="#eaf1f7" stroke="none"/>
+<text x="850" y="2839" fill="#152f45" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="600">accounts_user</text>
+<rect x="22" y="2892" width="1176" height="91" rx="10" fill="white" stroke="none"/>
+<rect x="34" y="2902" width="372" height="71" rx="10" fill="#daf5ee" stroke="none"/>
+<text x="54" y="2934.5" fill="#114b43" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700">notifications_preferences</text>
+<text x="54" y="2956.5" fill="#315551" text-anchor="start" font-family="Arial, sans-serif" font-size="14" font-weight="500">PK  id   /   13 columns</text>
+<path d="M406 2944 L830 2944" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<text x="442" y="2936" fill="#152f45" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">0..1</text>
+<text x="619" y="2936" fill="#1c6156" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">owner_id   /   CASCADE</text>
+<text x="794" y="2936" fill="#152f45" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">1</text>
+<rect x="836" y="2919" width="342" height="35" rx="6" fill="#eaf1f7" stroke="none"/>
+<text x="850" y="2942" fill="#152f45" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="600">accounts_user</text>
+<rect x="22" y="2995" width="1176" height="134" rx="10" fill="white" stroke="none"/>
+<rect x="34" y="3005" width="372" height="114" rx="10" fill="#daf5ee" stroke="none"/>
+<text x="54" y="3059.0" fill="#114b43" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700">recurring_bill</text>
+<text x="54" y="3081.0" fill="#315551" text-anchor="start" font-family="Arial, sans-serif" font-size="14" font-weight="500">PK  id   /   17 columns</text>
+<path d="M406 3047 L830 3047" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<text x="442" y="3039" fill="#152f45" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">0..*</text>
+<text x="619" y="3039" fill="#1c6156" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">owner_id   /   CASCADE</text>
+<text x="794" y="3039" fill="#152f45" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">1</text>
+<rect x="836" y="3022" width="342" height="35" rx="6" fill="#eaf1f7" stroke="none"/>
+<text x="850" y="3045" fill="#152f45" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="600">accounts_user</text>
+<path d="M406 3090 L830 3090" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<text x="442" y="3082" fill="#152f45" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">0..*</text>
+<text x="619" y="3082" fill="#1c6156" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">account_id   /   PROTECT</text>
+<text x="794" y="3082" fill="#152f45" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">0..1</text>
+<rect x="836" y="3065" width="342" height="35" rx="6" fill="#eaf1f7" stroke="none"/>
+<text x="850" y="3088" fill="#152f45" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="600">banking_bankaccount</text>
+<rect x="22" y="3141" width="1176" height="177" rx="10" fill="white" stroke="none"/>
+<rect x="34" y="3151" width="372" height="157" rx="10" fill="#daf5ee" stroke="none"/>
+<text x="54" y="3226.5" fill="#114b43" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700">recurring_payment</text>
+<text x="54" y="3248.5" fill="#315551" text-anchor="start" font-family="Arial, sans-serif" font-size="14" font-weight="500">PK  id   /   5 columns</text>
+<path d="M406 3193 L830 3193" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<text x="442" y="3185" fill="#152f45" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">0..*</text>
+<text x="619" y="3185" fill="#1c6156" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">owner_id   /   CASCADE</text>
+<text x="794" y="3185" fill="#152f45" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">1</text>
+<rect x="836" y="3168" width="342" height="35" rx="6" fill="#eaf1f7" stroke="none"/>
+<text x="850" y="3191" fill="#152f45" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="600">accounts_user</text>
+<path d="M406 3236 L830 3236" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<text x="442" y="3228" fill="#152f45" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">0..*</text>
+<text x="619" y="3228" fill="#1c6156" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">bill_id   /   CASCADE</text>
+<text x="794" y="3228" fill="#152f45" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">1</text>
+<rect x="836" y="3211" width="342" height="35" rx="6" fill="#eaf1f7" stroke="none"/>
+<text x="850" y="3234" fill="#152f45" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="600">recurring_bill</text>
+<path d="M406 3279 L830 3279" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<text x="442" y="3271" fill="#152f45" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">0..1</text>
+<text x="619" y="3271" fill="#1c6156" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">posting_id   /   PROTECT</text>
+<text x="794" y="3271" fill="#152f45" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">1</text>
+<rect x="836" y="3254" width="342" height="35" rx="6" fill="#eaf1f7" stroke="none"/>
+<text x="850" y="3277" fill="#152f45" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="600">transactions_posting</text>
+<rect x="22" y="3330" width="1176" height="91" rx="10" fill="white" stroke="none"/>
+<rect x="34" y="3340" width="372" height="71" rx="10" fill="#daf5ee" stroke="none"/>
+<text x="54" y="3372.5" fill="#114b43" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700">recurring_review</text>
+<text x="54" y="3394.5" fill="#315551" text-anchor="start" font-family="Arial, sans-serif" font-size="14" font-weight="500">PK  id   /   4 columns</text>
+<path d="M406 3382 L830 3382" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<text x="442" y="3374" fill="#152f45" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">0..*</text>
+<text x="619" y="3374" fill="#1c6156" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">owner_id   /   CASCADE</text>
+<text x="794" y="3374" fill="#152f45" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">1</text>
+<rect x="836" y="3357" width="342" height="35" rx="6" fill="#eaf1f7" stroke="none"/>
+<text x="850" y="3380" fill="#152f45" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="600">accounts_user</text>
+<rect x="22" y="3433" width="1176" height="91" rx="10" fill="white" stroke="none"/>
+<rect x="34" y="3443" width="372" height="71" rx="10" fill="#daf5ee" stroke="none"/>
+<text x="54" y="3475.5" fill="#114b43" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700">django_session</text>
+<text x="54" y="3497.5" fill="#315551" text-anchor="start" font-family="Arial, sans-serif" font-size="14" font-weight="500">PK  session_key   /   3 columns</text>
+<text x="447" y="3482.5" fill="#496475" text-anchor="start" font-family="Arial, sans-serif" font-size="15" font-weight="500">No outbound foreign key</text>
+<rect x="22" y="3536" width="1176" height="134" rx="10" fill="white" stroke="none"/>
+<rect x="34" y="3546" width="372" height="114" rx="10" fill="#daf5ee" stroke="none"/>
+<text x="54" y="3600.0" fill="#114b43" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700">transactions_posting</text>
+<text x="54" y="3622.0" fill="#315551" text-anchor="start" font-family="Arial, sans-serif" font-size="14" font-weight="500">PK  id   /   10 columns</text>
+<path d="M406 3588 L830 3588" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<text x="442" y="3580" fill="#152f45" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">0..*</text>
+<text x="619" y="3580" fill="#1c6156" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">owner_id   /   CASCADE</text>
+<text x="794" y="3580" fill="#152f45" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">1</text>
+<rect x="836" y="3563" width="342" height="35" rx="6" fill="#eaf1f7" stroke="none"/>
+<text x="850" y="3586" fill="#152f45" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="600">accounts_user</text>
+<path d="M406 3631 L830 3631" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<text x="442" y="3623" fill="#152f45" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">0..*</text>
+<text x="619" y="3623" fill="#1c6156" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">statement_id   /   PROTECT</text>
+<text x="794" y="3623" fill="#152f45" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">1</text>
+<rect x="836" y="3606" width="342" height="35" rx="6" fill="#eaf1f7" stroke="none"/>
+<text x="850" y="3629" fill="#152f45" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="600">banking_statement</text>
+</svg>

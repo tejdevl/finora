@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="660" viewBox="0 0 1200 660" role="img"><title>DFD level 0 · system boundary</title><desc>Read each row from left to right. Repeated labels refer to the same participant or process.</desc><defs><marker id="end" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#197565"/></marker></defs>
+<rect x="0" y="0" width="1200" height="660" rx="0" fill="#f6faf9" stroke="none"/>
+<rect x="0" y="0" width="1200" height="105" rx="0" fill="#10283e" stroke="none"/>
+<text x="32" y="24" fill="#81e3c2" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="700">F I N O R A     /     SYSTEM DESIGN     •     05</text>
+<text x="32" y="58" fill="white" text-anchor="start" font-family="Arial, sans-serif" font-size="25" font-weight="700">DFD level 0 · system boundary</text>
+<text x="32" y="85" fill="#e1f4f2" text-anchor="start" font-family="Arial, sans-serif" font-size="15" font-weight="500">Read each row from left to right. Repeated labels refer to the same participant or process.</text>
+<rect x="18" y="127" width="1164" height="96" rx="10" fill="#ffffff" stroke="none"/>
+<rect x="32" y="141" width="216" height="68" rx="5" fill="#edf4f4" stroke="none"/>
+<text x="140" y="180.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600">Account holder</text>
+<path d="M250 199 L490 199" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<text x="370" y="160.0" fill="#195d53" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">files, preferences and</text>
+<text x="370" y="180.0" fill="#195d53" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">decisions</text>
+<rect x="492" y="141" width="216" height="68" rx="16" fill="#c9f3e3" stroke="none"/>
+<text x="600" y="180.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600">0 Finora</text>
+<path d="M710 199 L950 199" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<text x="830" y="160.0" fill="#195d53" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">insights, alerts and</text>
+<text x="830" y="180.0" fill="#195d53" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">exports</text>
+<rect x="952" y="141" width="216" height="68" rx="5" fill="#edf4f4" stroke="none"/>
+<text x="1060" y="180.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600">Account holder</text>
+<rect x="18" y="231" width="1164" height="96" rx="10" fill="#ffffff" stroke="none"/>
+<rect x="32" y="245" width="216" height="68" rx="5" fill="#edf4f4" stroke="none"/>
+<text x="140" y="284.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600">Visitor</text>
+<path d="M250 303 L490 303" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<text x="370" y="274.0" fill="#195d53" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">identity requests</text>
+<rect x="492" y="245" width="216" height="68" rx="16" fill="#c9f3e3" stroke="none"/>
+<text x="600" y="284.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600">0 Finora</text>
+<path d="M710 303 L950 303" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<text x="830" y="274.0" fill="#195d53" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">status and session</text>
+<rect x="952" y="245" width="216" height="68" rx="5" fill="#edf4f4" stroke="none"/>
+<text x="1060" y="284.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600">Visitor</text>
+<rect x="18" y="335" width="1164" height="96" rx="10" fill="#ffffff" stroke="none"/>
+<rect x="32" y="349" width="216" height="68" rx="5" fill="#edf4f4" stroke="none"/>
+<text x="140" y="388.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600">Authorized staff</text>
+<path d="M250 407 L490 407" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<text x="370" y="378.0" fill="#195d53" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">account action</text>
+<rect x="492" y="349" width="216" height="68" rx="16" fill="#c9f3e3" stroke="none"/>
+<text x="600" y="388.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600">0 Finora</text>
+<path d="M710 407 L950 407" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<text x="830" y="378.0" fill="#195d53" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">action outcome</text>
+<rect x="952" y="349" width="216" height="68" rx="5" fill="#edf4f4" stroke="none"/>
+<text x="1060" y="388.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600">Authorized staff</text>
+<rect x="18" y="439" width="1164" height="96" rx="10" fill="#ffffff" stroke="none"/>
+<rect x="32" y="453" width="216" height="68" rx="5" fill="#edf4f4" stroke="none"/>
+<text x="140" y="492.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600">0 Finora</text>
+<path d="M250 511 L490 511" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<text x="370" y="472.0" fill="#195d53" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">verification or reset</text>
+<text x="370" y="492.0" fill="#195d53" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">message</text>
+<rect x="492" y="453" width="216" height="68" rx="16" fill="#c9f3e3" stroke="none"/>
+<text x="600" y="492.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600">SMTP relay</text>
+<rect x="18" y="543" width="1164" height="96" rx="10" fill="#ffffff" stroke="none"/>
+<rect x="32" y="557" width="216" height="68" rx="5" fill="#edf4f4" stroke="none"/>
+<text x="140" y="596.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600">Local operator</text>
+<path d="M250 615 L490 615" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<text x="370" y="586.0" fill="#195d53" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">synthetic seed request</text>
+<rect x="492" y="557" width="216" height="68" rx="16" fill="#c9f3e3" stroke="none"/>
+<text x="600" y="596.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600">0 Finora</text>
+<path d="M710 615 L950 615" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<text x="830" y="586.0" fill="#195d53" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">fixture status</text>
+<rect x="952" y="557" width="216" height="68" rx="5" fill="#edf4f4" stroke="none"/>
+<text x="1060" y="596.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600">Local operator</text>
+</svg>

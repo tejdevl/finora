@@ -1,0 +1,26 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #197565
+title Sequence · confirmed statement
+participant "Browser" as P0
+participant "Accounts view" as P1
+participant "Parser" as P2
+participant "Review" as P3
+participant "PostgreSQL" as P4
+P0 -> P1 : 1. Upload to owned account
+P1 -> P2 : 2. Parse bounded file
+P2 --> P1 : 3. Table
+P1 -> P4 : 4. Look up file digest
+P1 --> P0 : 5. Signed ticket and proposed mapping
+P0 -> P1 : 6. Send edits and ticket
+P1 -> P3 : 7. Verify and preview
+P3 -> P4 : 8. Check prior fingerprints
+P3 --> P1 : 9. Rows and warnings
+P1 --> P0 : 10. Preview with revision
+P0 -> P1 : 11. Confirm with revision
+P1 -> P4 : 12. Lock owner and account
+P1 -> P3 : 13. Rebuild preview and check revision
+P1 -> P4 : 14. Save audit, postings, matches and event
+P1 --> P0 : 15. 201 after commit
+@enduml

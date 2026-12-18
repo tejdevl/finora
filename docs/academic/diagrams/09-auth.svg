@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="1398" viewBox="0 0 1240 1398" role="img"><title>Sequence · login, rotation and logout</title><desc>Time advances downward. Dashed arrows carry responses. Each numbered message belongs to one scenario.</desc><defs><marker id="end" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#197565"/></marker></defs>
+<rect x="0" y="0" width="1240" height="1398" rx="0" fill="#f6faf9" stroke="none"/>
+<rect x="0" y="0" width="1240" height="105" rx="0" fill="#10283e" stroke="none"/>
+<text x="32" y="24" fill="#81e3c2" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="700">F I N O R A     /     SYSTEM DESIGN     •     09</text>
+<text x="32" y="58" fill="white" text-anchor="start" font-family="Arial, sans-serif" font-size="25" font-weight="700">Sequence · login, rotation and logout</text>
+<text x="32" y="85" fill="#e1f4f2" text-anchor="start" font-family="Arial, sans-serif" font-size="15" font-weight="500">Time advances downward. Dashed arrows carry responses. Each numbered message belongs to one scenario.</text>
+<rect x="25.0" y="125" width="220" height="48" rx="10" fill="#c9f3e3" stroke="none"/>
+<text x="135.0" y="155" fill="#0a5146" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700">Browser</text>
+<path d="M135.0 174 L135.0 1374" stroke="#197565" stroke-width="1.8"  />
+<rect x="348.3333333333333" y="125" width="220" height="48" rx="10" fill="#c9f3e3" stroke="none"/>
+<text x="458.3333333333333" y="155" fill="#0a5146" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700">Identity API</text>
+<path d="M458.3333333333333 174 L458.3333333333333 1374" stroke="#197565" stroke-width="1.8"  />
+<rect x="671.6666666666666" y="125" width="220" height="48" rx="10" fill="#c9f3e3" stroke="none"/>
+<text x="781.6666666666666" y="155" fill="#0a5146" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700">Session service</text>
+<path d="M781.6666666666666 174 L781.6666666666666 1374" stroke="#197565" stroke-width="1.8"  />
+<rect x="995.0" y="125" width="220" height="48" rx="10" fill="#c9f3e3" stroke="none"/>
+<text x="1105.0" y="155" fill="#0a5146" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700">PostgreSQL</text>
+<path d="M1105.0 174 L1105.0 1374" stroke="#197565" stroke-width="1.8"  />
+<path d="M135.0 230 L458.3333333333333 230" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<rect x="139.99999999999997" y="182" width="313.3333333333333" height="44" rx="10" fill="#f6faf9" stroke="none"/>
+<text x="296.66666666666663" y="210.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="600">1. GET csrf</text>
+<path d="M458.3333333333333 296 L135.0 296" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" stroke-dasharray="6 5"/>
+<rect x="139.99999999999997" y="248" width="313.3333333333333" height="44" rx="10" fill="#f6faf9" stroke="none"/>
+<text x="296.66666666666663" y="276.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="600">2. CSRF token and cookie</text>
+<path d="M135.0 362 L458.3333333333333 362" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<rect x="139.99999999999997" y="314" width="313.3333333333333" height="44" rx="10" fill="#f6faf9" stroke="none"/>
+<text x="296.66666666666663" y="342.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="600">3. POST login with CSRF</text>
+<path d="M458.3333333333333 428 L1105.0 428" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<rect x="536.6666666666666" y="380" width="490" height="44" rx="10" fill="#f6faf9" stroke="none"/>
+<text x="781.6666666666666" y="408.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="600">4. Lock account and check eligibility</text>
+<path d="M1105.0 494 L458.3333333333333 494" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" stroke-dasharray="6 5"/>
+<rect x="536.6666666666666" y="446" width="490" height="44" rx="10" fill="#f6faf9" stroke="none"/>
+<text x="781.6666666666666" y="474.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="600">5. Active user</text>
+<path d="M458.3333333333333 560 L781.6666666666666 560" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<rect x="463.33333333333337" y="512" width="313.3333333333333" height="44" rx="10" fill="#f6faf9" stroke="none"/>
+<text x="620.0" y="540.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="600">6. Issue session</text>
+<path d="M781.6666666666666 626 L1105.0 626" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<rect x="786.6666666666665" y="578" width="313.33333333333337" height="44" rx="10" fill="#f6faf9" stroke="none"/>
+<text x="943.3333333333333" y="606.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="600">7. Store family, digest and expiry</text>
+<path d="M781.6666666666666 692 L458.3333333333333 692" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" stroke-dasharray="6 5"/>
+<rect x="463.33333333333337" y="644" width="313.3333333333333" height="44" rx="10" fill="#f6faf9" stroke="none"/>
+<text x="620.0" y="672.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="600">8. Session response</text>
+<path d="M458.3333333333333 758 L135.0 758" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" stroke-dasharray="6 5"/>
+<rect x="139.99999999999997" y="710" width="313.3333333333333" height="44" rx="10" fill="#f6faf9" stroke="none"/>
+<text x="296.66666666666663" y="738.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="600">9. JWT and HttpOnly refresh cookie</text>
+<path d="M135.0 824 L458.3333333333333 824" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<rect x="139.99999999999997" y="776" width="313.3333333333333" height="44" rx="10" fill="#f6faf9" stroke="none"/>
+<text x="296.66666666666663" y="804.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="600">10. POST refresh with CSRF</text>
+<path d="M458.3333333333333 890 L1105.0 890" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<rect x="536.6666666666666" y="842" width="490" height="44" rx="10" fill="#f6faf9" stroke="none"/>
+<text x="781.6666666666666" y="870.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="600">11. Lock session and revoke old row</text>
+<path d="M458.3333333333333 956 L781.6666666666666 956" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<rect x="463.33333333333337" y="908" width="313.3333333333333" height="44" rx="10" fill="#f6faf9" stroke="none"/>
+<text x="620.0" y="936.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="600">12. Issue with same expiry</text>
+<path d="M781.6666666666666 1022 L1105.0 1022" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<rect x="786.6666666666665" y="974" width="313.33333333333337" height="44" rx="10" fill="#f6faf9" stroke="none"/>
+<text x="943.3333333333333" y="1002.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="600">13. Persist rotated session</text>
+<path d="M781.6666666666666 1088 L458.3333333333333 1088" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" stroke-dasharray="6 5"/>
+<rect x="463.33333333333337" y="1040" width="313.3333333333333" height="44" rx="10" fill="#f6faf9" stroke="none"/>
+<text x="620.0" y="1068.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="600">14. Rotated response</text>
+<path d="M458.3333333333333 1154 L135.0 1154" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" stroke-dasharray="6 5"/>
+<rect x="139.99999999999997" y="1106" width="313.3333333333333" height="44" rx="10" fill="#f6faf9" stroke="none"/>
+<text x="296.66666666666663" y="1134.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="600">15. New credentials</text>
+<path d="M135.0 1220 L458.3333333333333 1220" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<rect x="139.99999999999997" y="1172" width="313.3333333333333" height="44" rx="10" fill="#f6faf9" stroke="none"/>
+<text x="296.66666666666663" y="1200.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="600">16. POST logout with CSRF</text>
+<path d="M458.3333333333333 1286 L1105.0 1286" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<rect x="536.6666666666666" y="1238" width="490" height="44" rx="10" fill="#f6faf9" stroke="none"/>
+<text x="781.6666666666666" y="1266.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="600">17. Revoke related family</text>
+<path d="M458.3333333333333 1352 L135.0 1352" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" stroke-dasharray="6 5"/>
+<rect x="139.99999999999997" y="1304" width="313.3333333333333" height="44" rx="10" fill="#f6faf9" stroke="none"/>
+<text x="296.66666666666663" y="1332.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="600">18. Clear cookie and return 204</text>
+</svg>

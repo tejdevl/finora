@@ -1,0 +1,27 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #197565
+title Development architecture
+left to right direction
+rectangle "Browser" as N0
+rectangle "Vite 5173" as N1
+N0 --> N1 : page and assets
+N1 --> N0 : React bundle
+rectangle "React API client" as N2
+N2 --> N1 : same-origin /api/
+rectangle "Django 8001" as N3
+N1 --> N3 : development proxy
+rectangle "PostgreSQL 55432" as N4
+N3 --> N4 : ORM queries
+N4 --> N3 : owned rows
+rectangle "Isolated Python child" as N5
+N3 --> N5 : bounded input
+N5 --> N3 : table or error
+rectangle "Private outbox" as N6
+N3 --> N6 : development mail
+rectangle "Local operator" as N7
+rectangle "Django command" as N8
+N7 --> N8 : seed_demo --local
+N8 --> N4 : synthetic records
+@enduml

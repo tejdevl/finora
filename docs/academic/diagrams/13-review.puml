@@ -1,0 +1,27 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #197565
+title Activity · review and post
+start
+:Select an owned account and upload a file;
+if (Valid, new source?) then (yes)
+else (no)
+:Review error or existing import;
+stop
+endif
+:Map columns and resolve ambiguous rows;
+if (Ready and warnings acknowledged?) then (yes)
+else (no)
+:Return to preview;
+stop
+endif
+:Confirm and lock owner and account;
+if (Still new with current revision?) then (yes)
+else (no)
+:Return prior result or request a fresh review;
+stop
+endif
+:Commit audit, accepted rows, matches and alert;
+stop
+@enduml

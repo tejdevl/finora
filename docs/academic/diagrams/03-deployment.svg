@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="972" viewBox="0 0 1200 972" role="img"><title>Deployment topology · proposed runtime</title><desc>Read each row from left to right. Repeated labels refer to the same participant or process.</desc><defs><marker id="end" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#197565"/></marker></defs>
+<rect x="0" y="0" width="1200" height="972" rx="0" fill="#f6faf9" stroke="none"/>
+<rect x="0" y="0" width="1200" height="105" rx="0" fill="#10283e" stroke="none"/>
+<text x="32" y="24" fill="#81e3c2" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="700">F I N O R A     /     SYSTEM DESIGN     •     03</text>
+<text x="32" y="58" fill="white" text-anchor="start" font-family="Arial, sans-serif" font-size="25" font-weight="700">Deployment topology · proposed runtime</text>
+<text x="32" y="85" fill="#e1f4f2" text-anchor="start" font-family="Arial, sans-serif" font-size="15" font-weight="500">Read each row from left to right. Repeated labels refer to the same participant or process.</text>
+<rect x="18" y="127" width="1164" height="96" rx="10" fill="#ffffff" stroke="none"/>
+<rect x="32" y="141" width="216" height="68" rx="5" fill="#edf4f4" stroke="none"/>
+<text x="140" y="180.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600">Host loopback</text>
+<path d="M250 199 L490 199" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<text x="370" y="170.0" fill="#195d53" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">8080 and 8443 defaults</text>
+<rect x="492" y="141" width="216" height="68" rx="16" fill="#c9f3e3" stroke="none"/>
+<text x="600" y="180.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600">proxy</text>
+<path d="M710 199 L950 199" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<text x="830" y="170.0" fill="#195d53" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">internal edge network</text>
+<rect x="952" y="141" width="216" height="68" rx="5" fill="#edf4f4" stroke="none"/>
+<text x="1060" y="180.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600">api</text>
+<rect x="18" y="231" width="1164" height="96" rx="10" fill="#ffffff" stroke="none"/>
+<rect x="32" y="245" width="216" height="68" rx="5" fill="#edf4f4" stroke="none"/>
+<text x="140" y="284.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600">api</text>
+<path d="M250 303 L490 303" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<text x="370" y="274.0" fill="#195d53" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">shared socket volume</text>
+<rect x="492" y="245" width="216" height="68" rx="16" fill="#c9f3e3" stroke="none"/>
+<text x="600" y="284.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600">parser</text>
+<path d="M710 303 L950 303" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<text x="830" y="274.0" fill="#195d53" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">network mode</text>
+<rect x="952" y="245" width="216" height="68" rx="5" fill="#edf4f4" stroke="none"/>
+<text x="1060" y="284.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600">None</text>
+<rect x="18" y="335" width="1164" height="96" rx="10" fill="#ffffff" stroke="none"/>
+<rect x="32" y="349" width="216" height="68" rx="5" fill="#edf4f4" stroke="none"/>
+<text x="140" y="388.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600">api</text>
+<path d="M250 407 L490 407" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<text x="370" y="378.0" fill="#195d53" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">internal data network</text>
+<rect x="492" y="349" width="216" height="68" rx="16" fill="#c9f3e3" stroke="none"/>
+<text x="600" y="388.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600">db</text>
+<path d="M710 407 L950 407" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<text x="830" y="378.0" fill="#195d53" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">database volume</text>
+<rect x="952" y="349" width="216" height="68" rx="4" fill="#e5eef8" stroke="none"/>
+<rect x="952" y="349" width="8" height="68" rx="2" fill="#36618e" stroke="none"/>
+<text x="1060" y="388.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600">PostgreSQL 17</text>
+<rect x="18" y="439" width="1164" height="96" rx="10" fill="#ffffff" stroke="none"/>
+<rect x="32" y="453" width="216" height="68" rx="5" fill="#edf4f4" stroke="none"/>
+<text x="140" y="492.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600">api</text>
+<path d="M250 511 L490 511" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<text x="370" y="482.0" fill="#195d53" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">internal data network</text>
+<rect x="492" y="453" width="216" height="68" rx="16" fill="#c9f3e3" stroke="none"/>
+<text x="600" y="492.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600">redis</text>
+<path d="M710 511 L950 511" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<text x="830" y="482.0" fill="#195d53" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">counters volume</text>
+<rect x="952" y="453" width="216" height="68" rx="4" fill="#e5eef8" stroke="none"/>
+<rect x="952" y="453" width="8" height="68" rx="2" fill="#36618e" stroke="none"/>
+<text x="1060" y="492.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600">Redis 7.4</text>
+<rect x="18" y="543" width="1164" height="96" rx="10" fill="#ffffff" stroke="none"/>
+<rect x="32" y="557" width="216" height="68" rx="5" fill="#edf4f4" stroke="none"/>
+<text x="140" y="596.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600">migrate</text>
+<path d="M250 615 L490 615" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<text x="370" y="586.0" fill="#195d53" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">schema role and grants</text>
+<rect x="492" y="557" width="216" height="68" rx="16" fill="#c9f3e3" stroke="none"/>
+<text x="600" y="596.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600">db</text>
+<rect x="18" y="647" width="1164" height="96" rx="10" fill="#ffffff" stroke="none"/>
+<rect x="32" y="661" width="216" height="68" rx="5" fill="#edf4f4" stroke="none"/>
+<text x="140" y="700.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600">schedule</text>
+<path d="M250 719 L490 719" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<text x="370" y="690.0" fill="#195d53" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">internal data network</text>
+<rect x="492" y="661" width="216" height="68" rx="16" fill="#c9f3e3" stroke="none"/>
+<text x="600" y="700.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600">db</text>
+<rect x="18" y="751" width="1164" height="96" rx="10" fill="#ffffff" stroke="none"/>
+<rect x="32" y="765" width="216" height="68" rx="5" fill="#edf4f4" stroke="none"/>
+<text x="140" y="804.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600">mail</text>
+<path d="M250 823 L490 823" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<text x="370" y="794.0" fill="#195d53" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">internal data network</text>
+<rect x="492" y="765" width="216" height="68" rx="16" fill="#c9f3e3" stroke="none"/>
+<text x="600" y="804.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600">db</text>
+<rect x="18" y="855" width="1164" height="96" rx="10" fill="#ffffff" stroke="none"/>
+<rect x="32" y="869" width="216" height="68" rx="5" fill="#edf4f4" stroke="none"/>
+<text x="140" y="908.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600">mail</text>
+<path d="M250 927 L490 927" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<text x="370" y="898.0" fill="#195d53" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">outbound network</text>
+<rect x="492" y="869" width="216" height="68" rx="16" fill="#c9f3e3" stroke="none"/>
+<text x="600" y="908.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600">SMTP relay</text>
+</svg>

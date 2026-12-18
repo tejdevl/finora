@@ -1,0 +1,24 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #197565
+title Sequence · voluntary salary confirmation
+participant "Account holder" as P0
+participant "Analysis view" as P1
+participant "Rules and summary" as P2
+participant "PostgreSQL" as P3
+P0 -> P1 : 1. Select period and account
+P1 -> P3 : 2. Read owned history and decisions
+P1 -> P2 : 3. Summarize and score
+P2 --> P1 : 4. Ranked evidence
+P1 --> P0 : 5. Show reasons and amounts
+P0 -> P1 : 6. Choose an eligible deposit
+P1 -> P3 : 7. Lock owner and check existing receipt
+P1 -> P2 : 8. Reclassify the selected posting
+P2 --> P1 : 9. Eligibility
+P1 -> P3 : 10. Save linked salary
+P1 --> P0 : 11. Saved
+P0 -> P1 : 12. Reload selected month
+P1 -> P2 : 13. Build refreshed totals
+P1 --> P0 : 14. Confirmed income and savings
+@enduml

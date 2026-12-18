@@ -1,0 +1,27 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #197565
+title Production architecture · configuration
+left to right direction
+rectangle "Browser" as N0
+rectangle "Nginx" as N1
+N0 --> N1 : HTTPS
+N1 --> N0 : SPA and assets
+rectangle "Gunicorn and Django" as N2
+N1 --> N2 : trusted forwarded API
+database "PostgreSQL" as N3
+N2 --> N3 : ORM
+database "Redis" as N4
+N2 --> N4 : atomic rate limits
+rectangle "Networkless parser" as N5
+N2 --> N5 : Unix socket
+rectangle "Isolated Python child" as N6
+N5 --> N6 : bounded parse
+rectangle "Schedule worker" as N7
+N7 --> N3 : alerts and cleanup
+rectangle "Mail worker" as N8
+N8 --> N3 : outbox queries
+rectangle "SMTP relay" as N9
+N8 --> N9 : verification and reset
+@enduml

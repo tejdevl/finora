@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="738" viewBox="0 0 1240 738" role="img"><title>Sequence · report download</title><desc>Time advances downward. Dashed arrows carry responses. Each numbered message belongs to one scenario.</desc><defs><marker id="end" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#197565"/></marker></defs>
+<rect x="0" y="0" width="1240" height="738" rx="0" fill="#f6faf9" stroke="none"/>
+<rect x="0" y="0" width="1240" height="105" rx="0" fill="#10283e" stroke="none"/>
+<text x="32" y="24" fill="#81e3c2" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="700">F I N O R A     /     SYSTEM DESIGN     •     12</text>
+<text x="32" y="58" fill="white" text-anchor="start" font-family="Arial, sans-serif" font-size="25" font-weight="700">Sequence · report download</text>
+<text x="32" y="85" fill="#e1f4f2" text-anchor="start" font-family="Arial, sans-serif" font-size="15" font-weight="500">Time advances downward. Dashed arrows carry responses. Each numbered message belongs to one scenario.</text>
+<rect x="25.0" y="125" width="220" height="48" rx="10" fill="#c9f3e3" stroke="none"/>
+<text x="135.0" y="155" fill="#0a5146" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700">Browser</text>
+<path d="M135.0 174 L135.0 714" stroke="#197565" stroke-width="1.8"  />
+<rect x="267.5" y="125" width="220" height="48" rx="10" fill="#c9f3e3" stroke="none"/>
+<text x="377.5" y="155" fill="#0a5146" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700">Reports view</text>
+<path d="M377.5 174 L377.5 714" stroke="#197565" stroke-width="1.8"  />
+<rect x="510.0" y="125" width="220" height="48" rx="10" fill="#c9f3e3" stroke="none"/>
+<text x="620.0" y="155" fill="#0a5146" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700">Report service</text>
+<path d="M620.0 174 L620.0 714" stroke="#197565" stroke-width="1.8"  />
+<rect x="752.5" y="125" width="220" height="48" rx="10" fill="#c9f3e3" stroke="none"/>
+<text x="862.5" y="155" fill="#0a5146" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700">PostgreSQL</text>
+<path d="M862.5 174 L862.5 714" stroke="#197565" stroke-width="1.8"  />
+<rect x="995.0" y="125" width="220" height="48" rx="10" fill="#c9f3e3" stroke="none"/>
+<text x="1105.0" y="155" fill="#0a5146" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700">Export formatter</text>
+<path d="M1105.0 174 L1105.0 714" stroke="#197565" stroke-width="1.8"  />
+<path d="M135.0 230 L377.5 230" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<rect x="140.0" y="182" width="232.5" height="44" rx="10" fill="#f6faf9" stroke="none"/>
+<text x="256.25" y="200.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="600">1. POST date, account and</text>
+<text x="256.25" y="220.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="600">file filters</text>
+<path d="M377.5 296 L620.0 296" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<rect x="382.5" y="248" width="232.5" height="44" rx="10" fill="#f6faf9" stroke="none"/>
+<text x="498.75" y="276.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="600">2. Validate and build</text>
+<path d="M620.0 362 L862.5 362" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<rect x="625.0" y="314" width="232.5" height="44" rx="10" fill="#f6faf9" stroke="none"/>
+<text x="741.25" y="332.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="600">3. Bound owned rows and</text>
+<text x="741.25" y="352.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="600">prior period</text>
+<path d="M862.5 428 L620.0 428" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" stroke-dasharray="6 5"/>
+<rect x="625.0" y="380" width="232.5" height="44" rx="10" fill="#f6faf9" stroke="none"/>
+<text x="741.25" y="398.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="600">4. Postings, receipts and</text>
+<text x="741.25" y="418.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="600">plans</text>
+<path d="M620.0 494 L377.5 494" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" stroke-dasharray="6 5"/>
+<rect x="382.5" y="446" width="232.5" height="44" rx="10" fill="#f6faf9" stroke="none"/>
+<text x="498.75" y="464.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="600">5. Totals, comparisons and</text>
+<text x="498.75" y="484.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="600">coverage</text>
+<path d="M377.5 560 L1105.0 560" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<rect x="496.25" y="512" width="490" height="44" rx="10" fill="#f6faf9" stroke="none"/>
+<text x="741.25" y="540.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="600">6. Format the same report structure</text>
+<path d="M1105.0 626 L377.5 626" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" stroke-dasharray="6 5"/>
+<rect x="496.25" y="578" width="490" height="44" rx="10" fill="#f6faf9" stroke="none"/>
+<text x="741.25" y="606.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="600">7. Private file response</text>
+<path d="M377.5 692 L135.0 692" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" stroke-dasharray="6 5"/>
+<rect x="140.0" y="644" width="232.5" height="44" rx="10" fill="#f6faf9" stroke="none"/>
+<text x="256.25" y="672.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="600">8. PDF, XLSX or CSV</text>
+</svg>

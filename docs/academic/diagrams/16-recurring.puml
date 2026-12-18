@@ -1,0 +1,27 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #197565
+title Activity · recurring debit review
+start
+:Group up to a year of owned debit history;
+if (Recognizable cadence and evidence?) then (yes)
+else (no)
+:Leave entries available for manual review;
+stop
+endif
+:Show confidence, matching rows and estimated amount;
+if (Series still current on submission?) then (yes)
+else (no)
+:Refresh proposals;
+stop
+endif
+if (Confirm plan?) then (yes)
+else (no)
+:Record rejection or dismissal;
+stop
+endif
+:Validate fields and record plan with matching history;
+:Keep future estimates separate from actual spending;
+stop
+@enduml

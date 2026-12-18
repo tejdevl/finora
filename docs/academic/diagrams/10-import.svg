@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="1200" viewBox="0 0 1240 1200" role="img"><title>Sequence · confirmed statement</title><desc>Time advances downward. Dashed arrows carry responses. Each numbered message belongs to one scenario.</desc><defs><marker id="end" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#197565"/></marker></defs>
+<rect x="0" y="0" width="1240" height="1200" rx="0" fill="#f6faf9" stroke="none"/>
+<rect x="0" y="0" width="1240" height="105" rx="0" fill="#10283e" stroke="none"/>
+<text x="32" y="24" fill="#81e3c2" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="700">F I N O R A     /     SYSTEM DESIGN     •     10</text>
+<text x="32" y="58" fill="white" text-anchor="start" font-family="Arial, sans-serif" font-size="25" font-weight="700">Sequence · confirmed statement</text>
+<text x="32" y="85" fill="#e1f4f2" text-anchor="start" font-family="Arial, sans-serif" font-size="15" font-weight="500">Time advances downward. Dashed arrows carry responses. Each numbered message belongs to one scenario.</text>
+<rect x="25.0" y="125" width="220" height="48" rx="10" fill="#c9f3e3" stroke="none"/>
+<text x="135.0" y="155" fill="#0a5146" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700">Browser</text>
+<path d="M135.0 174 L135.0 1176" stroke="#197565" stroke-width="1.8"  />
+<rect x="267.5" y="125" width="220" height="48" rx="10" fill="#c9f3e3" stroke="none"/>
+<text x="377.5" y="155" fill="#0a5146" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700">Accounts view</text>
+<path d="M377.5 174 L377.5 1176" stroke="#197565" stroke-width="1.8"  />
+<rect x="510.0" y="125" width="220" height="48" rx="10" fill="#c9f3e3" stroke="none"/>
+<text x="620.0" y="155" fill="#0a5146" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700">Parser</text>
+<path d="M620.0 174 L620.0 1176" stroke="#197565" stroke-width="1.8"  />
+<rect x="752.5" y="125" width="220" height="48" rx="10" fill="#c9f3e3" stroke="none"/>
+<text x="862.5" y="155" fill="#0a5146" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700">Review</text>
+<path d="M862.5 174 L862.5 1176" stroke="#197565" stroke-width="1.8"  />
+<rect x="995.0" y="125" width="220" height="48" rx="10" fill="#c9f3e3" stroke="none"/>
+<text x="1105.0" y="155" fill="#0a5146" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700">PostgreSQL</text>
+<path d="M1105.0 174 L1105.0 1176" stroke="#197565" stroke-width="1.8"  />
+<path d="M135.0 230 L377.5 230" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<rect x="140.0" y="182" width="232.5" height="44" rx="10" fill="#f6faf9" stroke="none"/>
+<text x="256.25" y="210.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="600">1. Upload to owned account</text>
+<path d="M377.5 296 L620.0 296" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<rect x="382.5" y="248" width="232.5" height="44" rx="10" fill="#f6faf9" stroke="none"/>
+<text x="498.75" y="276.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="600">2. Parse bounded file</text>
+<path d="M620.0 362 L377.5 362" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" stroke-dasharray="6 5"/>
+<rect x="382.5" y="314" width="232.5" height="44" rx="10" fill="#f6faf9" stroke="none"/>
+<text x="498.75" y="342.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="600">3. Table</text>
+<path d="M377.5 428 L1105.0 428" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<rect x="496.25" y="380" width="490" height="44" rx="10" fill="#f6faf9" stroke="none"/>
+<text x="741.25" y="408.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="600">4. Look up file digest</text>
+<path d="M377.5 494 L135.0 494" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" stroke-dasharray="6 5"/>
+<rect x="140.0" y="446" width="232.5" height="44" rx="10" fill="#f6faf9" stroke="none"/>
+<text x="256.25" y="464.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="600">5. Signed ticket and</text>
+<text x="256.25" y="484.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="600">proposed mapping</text>
+<path d="M135.0 560 L377.5 560" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<rect x="140.0" y="512" width="232.5" height="44" rx="10" fill="#f6faf9" stroke="none"/>
+<text x="256.25" y="540.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="600">6. Send edits and ticket</text>
+<path d="M377.5 626 L862.5 626" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<rect x="382.5" y="578" width="475.0" height="44" rx="10" fill="#f6faf9" stroke="none"/>
+<text x="620.0" y="606.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="600">7. Verify and preview</text>
+<path d="M862.5 692 L1105.0 692" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<rect x="867.5" y="644" width="232.5" height="44" rx="10" fill="#f6faf9" stroke="none"/>
+<text x="983.75" y="672.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="600">8. Check prior fingerprints</text>
+<path d="M862.5 758 L377.5 758" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" stroke-dasharray="6 5"/>
+<rect x="382.5" y="710" width="475.0" height="44" rx="10" fill="#f6faf9" stroke="none"/>
+<text x="620.0" y="738.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="600">9. Rows and warnings</text>
+<path d="M377.5 824 L135.0 824" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" stroke-dasharray="6 5"/>
+<rect x="140.0" y="776" width="232.5" height="44" rx="10" fill="#f6faf9" stroke="none"/>
+<text x="256.25" y="804.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="600">10. Preview with revision</text>
+<path d="M135.0 890 L377.5 890" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<rect x="140.0" y="842" width="232.5" height="44" rx="10" fill="#f6faf9" stroke="none"/>
+<text x="256.25" y="870.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="600">11. Confirm with revision</text>
+<path d="M377.5 956 L1105.0 956" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<rect x="496.25" y="908" width="490" height="44" rx="10" fill="#f6faf9" stroke="none"/>
+<text x="741.25" y="936.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="600">12. Lock owner and account</text>
+<path d="M377.5 1022 L862.5 1022" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<rect x="382.5" y="974" width="475.0" height="44" rx="10" fill="#f6faf9" stroke="none"/>
+<text x="620.0" y="1002.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="600">13. Rebuild preview and check revision</text>
+<path d="M377.5 1088 L1105.0 1088" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<rect x="496.25" y="1040" width="490" height="44" rx="10" fill="#f6faf9" stroke="none"/>
+<text x="741.25" y="1068.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="600">14. Save audit, postings, matches and event</text>
+<path d="M377.5 1154 L135.0 1154" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" stroke-dasharray="6 5"/>
+<rect x="140.0" y="1106" width="232.5" height="44" rx="10" fill="#f6faf9" stroke="none"/>
+<text x="256.25" y="1134.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="600">15. 201 after commit</text>
+</svg>

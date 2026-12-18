@@ -1,0 +1,35 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #197565
+title UML use cases · principal actors
+left to right direction
+actor "Visitor" as A0
+actor "Account holder" as A1
+actor "Staff" as A2
+actor "Operator" as A3
+rectangle "Finora" {
+usecase "Explore public features" as U0
+A0 -- U0
+usecase "Register, verify or recover access" as U1
+A0 -- U1
+usecase "Maintain profile and sessions" as U2
+A1 -- U2
+usecase "Review statements and categories" as U3
+A1 -- U3
+usecase "Confirm salary and additional income" as U4
+A1 -- U4
+usecase "Manage budgets and savings goals" as U5
+A1 -- U5
+usecase "Review recurring bills and alerts" as U6
+A1 -- U6
+usecase "Compare and export reports" as U7
+A1 -- U7
+usecase "Activate, suspend or revoke sessions" as U8
+A2 -- U8
+usecase "Run workers and inspect health" as U9
+A3 -- U9
+usecase "Provision local demo with proof" as U10
+A3 -- U10
+}
+@enduml

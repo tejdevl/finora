@@ -1,0 +1,26 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #197565
+title DFD level 2 · income analysis
+left to right direction
+database "D2 Ledger" as N0
+rectangle "3.1 Classify" as N1
+N0 --> N1 : owned history
+rectangle "3.2 Score" as N2
+N1 --> N2 : eligible credits
+database "D3 Decisions" as N3
+N3 --> N1 : rules and corrections
+rectangle "3.4 Summarize" as N4
+N1 --> N4 : classified rows
+rectangle "Account holder" as N5
+N2 --> N5 : candidate evidence
+rectangle "3.3 Validate" as N6
+N5 --> N6 : choice or manual receipt
+N0 --> N6 : deposit evidence
+N6 --> N3 : confirmed receipt
+N3 --> N4 : linked and external income
+rectangle "4 Plan" as N7
+N4 --> N7 : monthly totals
+N4 --> N5 : totals and coverage
+@enduml

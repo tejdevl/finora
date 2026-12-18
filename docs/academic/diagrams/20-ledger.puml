@@ -1,0 +1,152 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #197565
+title ERD detail · ledger and financial decisions
+entity "accounts_user" as accounts_user {
+  * id : bigint <<PK>>
+  * password : varchar(128)
+  last_login : timestamp with time zone
+  * is_superuser : boolean
+  * username : varchar(150)
+  * first_name : varchar(150)
+  * last_name : varchar(150)
+  * email : varchar(254)
+  * is_staff : boolean
+  * is_active : boolean
+  * date_joined : timestamp with time zone
+  email_verified : boolean
+  session_epoch : integer
+  * currency : varchar(3)
+}
+entity "banking_bankaccount" as banking_bankaccount {
+  * id : bigint <<PK>>
+  * owner_id : bigint <<FK>>
+  * alias : varchar(80)
+  * bank : varchar(80)
+  * kind : varchar(12)
+  * last_four : varchar(4)
+}
+entity "banking_statement" as banking_statement {
+  * id : bigint <<PK>>
+  * owner_id : bigint <<FK>>
+  * account_id : bigint <<FK>>
+  * digest : varchar(64)
+  * format : varchar(4)
+  * created : timestamp with time zone
+  * count : integer
+  * audit : jsonb
+}
+entity "goals_allocation" as goals_allocation {
+  * id : bigint <<PK>>
+  * owner_id : bigint <<FK>>
+  * goal_id : bigint <<FK>>
+  posting_id : bigint <<FK>>
+  * date : date
+  * note : varchar(250)
+  * amount : numeric(18, 2)
+}
+entity "goals_goal" as goals_goal {
+  * id : bigint <<PK>>
+  * owner_id : bigint <<FK>>
+  * name : varchar(80)
+  * description : varchar(400)
+  * category : varchar(24)
+  * icon : varchar(20)
+  * priority : varchar(10)
+  * target : numeric(18, 2)
+  * initial : numeric(18, 2)
+  monthly : numeric(18, 2)
+  deadline : date
+  * archived : boolean
+  * version : bigint
+}
+entity "intelligence_decision" as intelligence_decision {
+  * id : bigint <<PK>>
+  * owner_id : bigint <<FK>>
+  * posting_id : bigint <<FK>>
+  * category : varchar(32)
+  * rejected : boolean
+}
+entity "intelligence_income" as intelligence_income {
+  * id : bigint <<PK>>
+  * owner_id : bigint <<FK>>
+  posting_id : bigint <<FK>>
+  * month : date
+  * date : date
+  * amount : numeric(18, 2)
+  * kind : varchar(16)
+  * description : varchar(200)
+}
+entity "intelligence_rule" as intelligence_rule {
+  * id : bigint <<PK>>
+  * owner_id : bigint <<FK>>
+  * keyword : varchar(80)
+  * direction : varchar(6)
+  * category : varchar(32)
+}
+entity "recurring_bill" as recurring_bill {
+  * id : bigint <<PK>>
+  * owner_id : bigint <<FK>>
+  * name : varchar(100)
+  * merchant : varchar(160)
+  account_id : bigint <<FK>>
+  * category : varchar(24)
+  * amount : numeric(18, 2)
+  low : numeric(18, 2)
+  high : numeric(18, 2)
+  * frequency : varchar(12)
+  days : smallint
+  * anchor : date
+  * since : date
+  * notes : varchar(500)
+  * reminder : boolean
+  * status : varchar(12)
+  * version : bigint
+}
+entity "recurring_payment" as recurring_payment {
+  * id : bigint <<PK>>
+  * owner_id : bigint <<FK>>
+  * bill_id : bigint <<FK>>
+  * posting_id : bigint <<FK>>
+  * due : date
+}
+entity "recurring_review" as recurring_review {
+  * id : bigint <<PK>>
+  * owner_id : bigint <<FK>>
+  * key : varchar(64)
+  * decision : varchar(12)
+}
+entity "transactions_posting" as transactions_posting {
+  * id : bigint <<PK>>
+  * owner_id : bigint <<FK>>
+  * statement_id : bigint <<FK>>
+  * line : integer
+  * date : date
+  * description : text
+  * reference : varchar(200)
+  * amount : numeric(18, 2)
+  balance : numeric(18, 2)
+  * fingerprint : varchar(64)
+}
+banking_bankaccount "0..*" --> "1" accounts_user : owner_id
+banking_statement "0..*" --> "1" accounts_user : owner_id
+banking_statement "0..*" --> "1" banking_bankaccount : account_id
+transactions_posting "0..*" --> "1" accounts_user : owner_id
+transactions_posting "0..*" --> "1" banking_statement : statement_id
+intelligence_decision "0..*" --> "1" accounts_user : owner_id
+intelligence_decision "0..1" --> "1" transactions_posting : posting_id
+intelligence_rule "0..*" --> "1" accounts_user : owner_id
+intelligence_income "0..*" --> "1" accounts_user : owner_id
+intelligence_income "0..1" --> "0..1" transactions_posting : posting_id
+goals_goal "0..*" --> "1" accounts_user : owner_id
+goals_allocation "0..*" --> "1" accounts_user : owner_id
+goals_allocation "0..*" --> "1" goals_goal : goal_id
+goals_allocation "0..*" --> "0..1" transactions_posting : posting_id
+recurring_bill "0..*" --> "1" accounts_user : owner_id
+recurring_bill "0..*" --> "0..1" banking_bankaccount : account_id
+recurring_review "0..*" --> "1" accounts_user : owner_id
+recurring_payment "0..*" --> "1" accounts_user : owner_id
+recurring_payment "0..*" --> "1" recurring_bill : bill_id
+recurring_payment "0..1" --> "1" transactions_posting : posting_id
+@enduml

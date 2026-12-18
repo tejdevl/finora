@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="1000" viewBox="0 0 1100 1000" role="img"><title>UML use cases · principal actors</title><desc>An association indicates participation. Staff controls do not include reading private financial records.</desc><defs><marker id="end" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#197565"/></marker></defs>
+<rect x="0" y="0" width="1100" height="1000" rx="0" fill="#f6faf9" stroke="none"/>
+<rect x="0" y="0" width="1100" height="105" rx="0" fill="#10283e" stroke="none"/>
+<text x="32" y="24" fill="#81e3c2" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="700">F I N O R A     /     SYSTEM DESIGN     •     17</text>
+<text x="32" y="58" fill="white" text-anchor="start" font-family="Arial, sans-serif" font-size="25" font-weight="700">UML use cases · principal actors</text>
+<text x="32" y="85" fill="#e1f4f2" text-anchor="start" font-family="Arial, sans-serif" font-size="15" font-weight="500">An association indicates participation. Staff controls do not include reading private financial records.</text>
+<rect x="420" y="126" width="650" height="850" rx="12" fill="white" stroke="#86baad"/>
+<text x="450" y="155" fill="#165848" text-anchor="start" font-family="Arial, sans-serif" font-size="15" font-weight="700">FINORA</text>
+<text x="165" y="289.0" fill="#15384b" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="700">Visitor</text>
+<rect x="152" y="196.0" width="26" height="26" rx="13" fill="#197565" stroke="none"/>
+<path d="M165 221.0 L165 246.0" stroke="#197565" stroke-width="1.8"  />
+<path d="M138 232.0 L192 232.0" stroke="#197565" stroke-width="1.8"  />
+<path d="M165 246.0 L145 265.0" stroke="#197565" stroke-width="1.8"  />
+<path d="M165 246.0 L185 265.0" stroke="#197565" stroke-width="1.8"  />
+<path d="M193 232.0 L500 200" stroke="#197565" stroke-width="1.8"  />
+<ellipse cx="745" cy="200" rx="245" ry="29" fill="#dcf6ef" stroke="#197565"/>
+<text x="745" y="205" fill="#152f45" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="500">Explore public features</text>
+<path d="M193 232.0 L500 272" stroke="#197565" stroke-width="1.8"  />
+<ellipse cx="745" cy="272" rx="245" ry="29" fill="#dcf6ef" stroke="#197565"/>
+<text x="745" y="277" fill="#152f45" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="500">Register, verify or recover access</text>
+<text x="165" y="577.0" fill="#15384b" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="700">Account holder</text>
+<rect x="152" y="484.0" width="26" height="26" rx="13" fill="#197565" stroke="none"/>
+<path d="M165 509.0 L165 534.0" stroke="#197565" stroke-width="1.8"  />
+<path d="M138 520.0 L192 520.0" stroke="#197565" stroke-width="1.8"  />
+<path d="M165 534.0 L145 553.0" stroke="#197565" stroke-width="1.8"  />
+<path d="M165 534.0 L185 553.0" stroke="#197565" stroke-width="1.8"  />
+<path d="M193 520.0 L500 344" stroke="#197565" stroke-width="1.8"  />
+<ellipse cx="745" cy="344" rx="245" ry="29" fill="#dcf6ef" stroke="#197565"/>
+<text x="745" y="349" fill="#152f45" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="500">Maintain profile and sessions</text>
+<path d="M193 520.0 L500 416" stroke="#197565" stroke-width="1.8"  />
+<ellipse cx="745" cy="416" rx="245" ry="29" fill="#dcf6ef" stroke="#197565"/>
+<text x="745" y="421" fill="#152f45" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="500">Review statements and categories</text>
+<path d="M193 520.0 L500 488" stroke="#197565" stroke-width="1.8"  />
+<ellipse cx="745" cy="488" rx="245" ry="29" fill="#dcf6ef" stroke="#197565"/>
+<text x="745" y="493" fill="#152f45" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="500">Confirm salary and additional income</text>
+<path d="M193 520.0 L500 560" stroke="#197565" stroke-width="1.8"  />
+<ellipse cx="745" cy="560" rx="245" ry="29" fill="#dcf6ef" stroke="#197565"/>
+<text x="745" y="565" fill="#152f45" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="500">Manage budgets and savings goals</text>
+<path d="M193 520.0 L500 632" stroke="#197565" stroke-width="1.8"  />
+<ellipse cx="745" cy="632" rx="245" ry="29" fill="#dcf6ef" stroke="#197565"/>
+<text x="745" y="637" fill="#152f45" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="500">Review recurring bills and alerts</text>
+<path d="M193 520.0 L500 704" stroke="#197565" stroke-width="1.8"  />
+<ellipse cx="745" cy="704" rx="245" ry="29" fill="#dcf6ef" stroke="#197565"/>
+<text x="745" y="709" fill="#152f45" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="500">Compare and export reports</text>
+<text x="165" y="829.0" fill="#15384b" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="700">Staff</text>
+<rect x="152" y="736.0" width="26" height="26" rx="13" fill="#197565" stroke="none"/>
+<path d="M165 761.0 L165 786.0" stroke="#197565" stroke-width="1.8"  />
+<path d="M138 772.0 L192 772.0" stroke="#197565" stroke-width="1.8"  />
+<path d="M165 786.0 L145 805.0" stroke="#197565" stroke-width="1.8"  />
+<path d="M165 786.0 L185 805.0" stroke="#197565" stroke-width="1.8"  />
+<path d="M193 772.0 L500 776" stroke="#197565" stroke-width="1.8"  />
+<ellipse cx="745" cy="776" rx="245" ry="29" fill="#dcf6ef" stroke="#197565"/>
+<text x="745" y="781" fill="#152f45" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="500">Activate, suspend or revoke sessions</text>
+<text x="165" y="937.0" fill="#15384b" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="700">Operator</text>
+<rect x="152" y="844.0" width="26" height="26" rx="13" fill="#197565" stroke="none"/>
+<path d="M165 869.0 L165 894.0" stroke="#197565" stroke-width="1.8"  />
+<path d="M138 880.0 L192 880.0" stroke="#197565" stroke-width="1.8"  />
+<path d="M165 894.0 L145 913.0" stroke="#197565" stroke-width="1.8"  />
+<path d="M165 894.0 L185 913.0" stroke="#197565" stroke-width="1.8"  />
+<path d="M193 880.0 L500 848" stroke="#197565" stroke-width="1.8"  />
+<ellipse cx="745" cy="848" rx="245" ry="29" fill="#dcf6ef" stroke="#197565"/>
+<text x="745" y="853" fill="#152f45" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="500">Run workers and inspect health</text>
+<path d="M193 880.0 L500 920" stroke="#197565" stroke-width="1.8"  />
+<ellipse cx="745" cy="920" rx="245" ry="29" fill="#dcf6ef" stroke="#197565"/>
+<text x="745" y="925" fill="#152f45" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="500">Provision local demo with proof</text>
+</svg>

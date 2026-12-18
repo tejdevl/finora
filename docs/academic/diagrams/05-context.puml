@@ -1,0 +1,22 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #197565
+title DFD level 0 · system boundary
+left to right direction
+rectangle "Account holder" as N0
+rectangle "0 Finora" as N1
+N0 --> N1 : files, preferences and decisions
+N1 --> N0 : insights, alerts and exports
+rectangle "Visitor" as N2
+N2 --> N1 : identity requests
+N1 --> N2 : status and session
+rectangle "Authorized staff" as N3
+N3 --> N1 : account action
+N1 --> N3 : action outcome
+rectangle "SMTP relay" as N4
+N1 --> N4 : verification or reset message
+rectangle "Local operator" as N5
+N5 --> N1 : synthetic seed request
+N1 --> N5 : fixture status
+@enduml

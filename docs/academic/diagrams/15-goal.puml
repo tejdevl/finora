@@ -1,0 +1,27 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #197565
+title Activity · contribution or withdrawal
+start
+:Choose goal and submit dated entry;
+if (Owned and version current?) then (yes)
+else (no)
+:Reload or deny;
+stop
+endif
+:Validate entry and optional contribution link;
+if (Within posting capacity?) then (yes)
+else (no)
+:Reject over-allocation;
+stop
+endif
+:Apply signed amount and replay history in transaction;
+if (All running balances nonnegative?) then (yes)
+else (no)
+:Roll back entry;
+stop
+endif
+:Advance version and return updated goal state on reload;
+stop
+@enduml

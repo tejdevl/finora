@@ -1,0 +1,53 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #197565
+title UML classes · banking request boundary
+class PrivateViewSet {
+get_queryset()
+perform_create()
+}
+class Endpoint {
+initial()
+finalize_response()
+}
+abstract class PrivateRecord {
+owner : User
+}
+class Accounts {
+extract()
+review()
+confirm()
+}
+class AccountSerializer {
+validate(attrs)
+}
+class BankAccount {
+alias
+bank
+kind
+last_four
+}
+class History {
+get(request)
+}
+class Statement {
+digest
+audit
+count
+}
+class Posting {
+line
+date
+amount
+balance
+}
+Accounts --|> PrivateViewSet
+Accounts --|> Endpoint
+BankAccount --|> PrivateRecord
+Accounts ..> AccountSerializer
+AccountSerializer ..> BankAccount
+History ..> Statement
+Posting --> Statement
+Statement --> BankAccount
+@enduml

@@ -1,0 +1,28 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #197565
+title Sequence · login, rotation and logout
+participant "Browser" as P0
+participant "Identity API" as P1
+participant "Session service" as P2
+participant "PostgreSQL" as P3
+P0 -> P1 : 1. GET csrf
+P1 --> P0 : 2. CSRF token and cookie
+P0 -> P1 : 3. POST login with CSRF
+P1 -> P3 : 4. Lock account and check eligibility
+P3 --> P1 : 5. Active user
+P1 -> P2 : 6. Issue session
+P2 -> P3 : 7. Store family, digest and expiry
+P2 --> P1 : 8. Session response
+P1 --> P0 : 9. JWT and HttpOnly refresh cookie
+P0 -> P1 : 10. POST refresh with CSRF
+P1 -> P3 : 11. Lock session and revoke old row
+P1 -> P2 : 12. Issue with same expiry
+P2 -> P3 : 13. Persist rotated session
+P2 --> P1 : 14. Rotated response
+P1 --> P0 : 15. New credentials
+P0 -> P1 : 16. POST logout with CSRF
+P1 -> P3 : 17. Revoke related family
+P1 --> P0 : 18. Clear cookie and return 204
+@enduml

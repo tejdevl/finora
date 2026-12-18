@@ -1,0 +1,60 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #197565
+title DFD level 1 · information flows
+left to right direction
+rectangle "Visitor" as N0
+rectangle "1 Identity" as N1
+N0 --> N1 : identity requests
+N1 --> N0 : status and session
+rectangle "Authorized staff" as N2
+N2 --> N1 : account action
+N1 --> N2 : action outcome
+rectangle "Account holder" as N3
+N3 --> N1 : profile preferences
+database "D1 Identity" as N4
+N1 --> N4 : profile and sessions
+N4 --> N1 : mail task
+rectangle "SMTP relay" as N5
+N1 --> N5 : account message
+rectangle "2 Import" as N6
+N3 --> N6 : files and decisions
+database "D2 Ledger" as N7
+N6 --> N7 : statements and postings
+database "D4 Planning" as N8
+N6 --> N8 : match evidence
+database "D5 Inbox" as N9
+N6 --> N9 : import events
+N6 --> N3 : preview and outcome
+rectangle "3 Analyse" as N10
+N7 --> N10 : owned postings
+N10 --> N3 : insights
+N3 --> N10 : income decisions
+database "D3 Decisions" as N11
+N10 --> N11 : rules and receipts
+N11 --> N10 : confirmed income
+rectangle "4 Plan" as N12
+N10 --> N12 : monthly totals
+N3 --> N12 : limits and schedules
+N12 --> N8 : plans and allocations
+N7 --> N12 : owned postings
+N12 --> N8 : matches
+rectangle "5 Report and alert" as N13
+N7 --> N13 : bank rows
+N13 --> N3 : exports and alerts
+N11 --> N13 : receipts and rules
+N13 --> N9 : event keys
+N8 --> N13 : targets and plans
+N13 --> N3 : summaries
+N9 --> N13 : inbox state
+N13 --> N3 : unread counts
+rectangle "Local operator" as N14
+rectangle "6 Demo" as N15
+N14 --> N15 : synthetic seed request
+N15 --> N14 : fixture status
+N15 --> N1 : synthetic inputs
+N15 --> N6 : synthetic statements
+N15 --> N10 : synthetic receipts
+N15 --> N12 : synthetic plans
+@enduml

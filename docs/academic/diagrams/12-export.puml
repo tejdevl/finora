@@ -1,0 +1,19 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #197565
+title Sequence · report download
+participant "Browser" as P0
+participant "Reports view" as P1
+participant "Report service" as P2
+participant "PostgreSQL" as P3
+participant "Export formatter" as P4
+P0 -> P1 : 1. POST date, account and file filters
+P1 -> P2 : 2. Validate and build
+P2 -> P3 : 3. Bound owned rows and prior period
+P3 --> P2 : 4. Postings, receipts and plans
+P2 --> P1 : 5. Totals, comparisons and coverage
+P1 -> P4 : 6. Format the same report structure
+P4 --> P1 : 7. Private file response
+P1 --> P0 : 8. PDF, XLSX or CSV
+@enduml

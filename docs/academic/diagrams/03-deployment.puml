@@ -1,0 +1,32 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #197565
+title Deployment topology · proposed runtime
+left to right direction
+rectangle "Host loopback" as N0
+rectangle "proxy" as N1
+N0 --> N1 : 8080 and 8443 defaults
+rectangle "api" as N2
+N1 --> N2 : internal edge network
+rectangle "parser" as N3
+N2 --> N3 : shared socket volume
+rectangle "None" as N4
+N3 --> N4 : network mode
+rectangle "db" as N5
+N2 --> N5 : internal data network
+database "PostgreSQL 17" as N6
+N5 --> N6 : database volume
+rectangle "redis" as N7
+N2 --> N7 : internal data network
+database "Redis 7.4" as N8
+N7 --> N8 : counters volume
+rectangle "migrate" as N9
+N9 --> N5 : schema role and grants
+rectangle "schedule" as N10
+N10 --> N5 : internal data network
+rectangle "mail" as N11
+N11 --> N5 : internal data network
+rectangle "SMTP relay" as N12
+N11 --> N12 : outbound network
+@enduml

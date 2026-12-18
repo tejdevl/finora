@@ -1,0 +1,237 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="2428" viewBox="0 0 1200 2428" role="img"><title>DFD level 1 · information flows</title><desc>Read each row from left to right. Repeated labels refer to the same participant or process.</desc><defs><marker id="end" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#197565"/></marker></defs>
+<rect x="0" y="0" width="1200" height="2428" rx="0" fill="#f6faf9" stroke="none"/>
+<rect x="0" y="0" width="1200" height="105" rx="0" fill="#10283e" stroke="none"/>
+<text x="32" y="24" fill="#81e3c2" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="700">F I N O R A     /     SYSTEM DESIGN     •     06</text>
+<text x="32" y="58" fill="white" text-anchor="start" font-family="Arial, sans-serif" font-size="25" font-weight="700">DFD level 1 · information flows</text>
+<text x="32" y="85" fill="#e1f4f2" text-anchor="start" font-family="Arial, sans-serif" font-size="15" font-weight="500">Read each row from left to right. Repeated labels refer to the same participant or process.</text>
+<rect x="18" y="127" width="1164" height="96" rx="10" fill="#ffffff" stroke="none"/>
+<rect x="32" y="141" width="216" height="68" rx="5" fill="#edf4f4" stroke="none"/>
+<text x="140" y="180.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600">Visitor</text>
+<path d="M250 199 L490 199" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<text x="370" y="170.0" fill="#195d53" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">identity requests</text>
+<rect x="492" y="141" width="216" height="68" rx="16" fill="#c9f3e3" stroke="none"/>
+<text x="600" y="180.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600">1 Identity</text>
+<path d="M710 199 L950 199" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<text x="830" y="170.0" fill="#195d53" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">status and session</text>
+<rect x="952" y="141" width="216" height="68" rx="5" fill="#edf4f4" stroke="none"/>
+<text x="1060" y="180.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600">Visitor</text>
+<rect x="18" y="231" width="1164" height="96" rx="10" fill="#ffffff" stroke="none"/>
+<rect x="32" y="245" width="216" height="68" rx="5" fill="#edf4f4" stroke="none"/>
+<text x="140" y="284.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600">Authorized staff</text>
+<path d="M250 303 L490 303" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<text x="370" y="274.0" fill="#195d53" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">account action</text>
+<rect x="492" y="245" width="216" height="68" rx="16" fill="#c9f3e3" stroke="none"/>
+<text x="600" y="284.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600">1 Identity</text>
+<path d="M710 303 L950 303" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<text x="830" y="274.0" fill="#195d53" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">action outcome</text>
+<rect x="952" y="245" width="216" height="68" rx="5" fill="#edf4f4" stroke="none"/>
+<text x="1060" y="284.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600">Authorized staff</text>
+<rect x="18" y="335" width="1164" height="96" rx="10" fill="#ffffff" stroke="none"/>
+<rect x="32" y="349" width="216" height="68" rx="5" fill="#edf4f4" stroke="none"/>
+<text x="140" y="388.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600">Account holder</text>
+<path d="M250 407 L490 407" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<text x="370" y="378.0" fill="#195d53" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">profile preferences</text>
+<rect x="492" y="349" width="216" height="68" rx="16" fill="#c9f3e3" stroke="none"/>
+<text x="600" y="388.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600">1 Identity</text>
+<path d="M710 407 L950 407" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<text x="830" y="378.0" fill="#195d53" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">profile and sessions</text>
+<rect x="952" y="349" width="216" height="68" rx="4" fill="#e5eef8" stroke="none"/>
+<rect x="952" y="349" width="8" height="68" rx="2" fill="#36618e" stroke="none"/>
+<text x="1060" y="388.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600">D1 Identity</text>
+<rect x="18" y="439" width="1164" height="96" rx="10" fill="#ffffff" stroke="none"/>
+<rect x="32" y="453" width="216" height="68" rx="4" fill="#e5eef8" stroke="none"/>
+<rect x="32" y="453" width="8" height="68" rx="2" fill="#36618e" stroke="none"/>
+<text x="140" y="492.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600">D1 Identity</text>
+<path d="M250 511 L490 511" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<text x="370" y="482.0" fill="#195d53" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">mail task</text>
+<rect x="492" y="453" width="216" height="68" rx="16" fill="#c9f3e3" stroke="none"/>
+<text x="600" y="492.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600">1 Identity</text>
+<path d="M710 511 L950 511" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<text x="830" y="482.0" fill="#195d53" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">account message</text>
+<rect x="952" y="453" width="216" height="68" rx="5" fill="#edf4f4" stroke="none"/>
+<text x="1060" y="492.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600">SMTP relay</text>
+<rect x="18" y="543" width="1164" height="96" rx="10" fill="#ffffff" stroke="none"/>
+<rect x="32" y="557" width="216" height="68" rx="5" fill="#edf4f4" stroke="none"/>
+<text x="140" y="596.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600">Account holder</text>
+<path d="M250 615 L490 615" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<text x="370" y="586.0" fill="#195d53" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">files and decisions</text>
+<rect x="492" y="557" width="216" height="68" rx="16" fill="#c9f3e3" stroke="none"/>
+<text x="600" y="596.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600">2 Import</text>
+<path d="M710 615 L950 615" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<text x="830" y="586.0" fill="#195d53" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">statements and postings</text>
+<rect x="952" y="557" width="216" height="68" rx="4" fill="#e5eef8" stroke="none"/>
+<rect x="952" y="557" width="8" height="68" rx="2" fill="#36618e" stroke="none"/>
+<text x="1060" y="596.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600">D2 Ledger</text>
+<rect x="18" y="647" width="1164" height="96" rx="10" fill="#ffffff" stroke="none"/>
+<rect x="32" y="661" width="216" height="68" rx="5" fill="#edf4f4" stroke="none"/>
+<text x="140" y="700.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600">2 Import</text>
+<path d="M250 719 L490 719" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<text x="370" y="690.0" fill="#195d53" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">match evidence</text>
+<rect x="492" y="661" width="216" height="68" rx="4" fill="#e5eef8" stroke="none"/>
+<rect x="492" y="661" width="8" height="68" rx="2" fill="#36618e" stroke="none"/>
+<text x="600" y="700.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600">D4 Planning</text>
+<rect x="18" y="751" width="1164" height="96" rx="10" fill="#ffffff" stroke="none"/>
+<rect x="32" y="765" width="216" height="68" rx="5" fill="#edf4f4" stroke="none"/>
+<text x="140" y="804.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600">2 Import</text>
+<path d="M250 823 L490 823" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<text x="370" y="794.0" fill="#195d53" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">import events</text>
+<rect x="492" y="765" width="216" height="68" rx="4" fill="#e5eef8" stroke="none"/>
+<rect x="492" y="765" width="8" height="68" rx="2" fill="#36618e" stroke="none"/>
+<text x="600" y="804.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600">D5 Inbox</text>
+<rect x="18" y="855" width="1164" height="96" rx="10" fill="#ffffff" stroke="none"/>
+<rect x="32" y="869" width="216" height="68" rx="5" fill="#edf4f4" stroke="none"/>
+<text x="140" y="908.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600">2 Import</text>
+<path d="M250 927 L490 927" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<text x="370" y="898.0" fill="#195d53" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">preview and outcome</text>
+<rect x="492" y="869" width="216" height="68" rx="16" fill="#c9f3e3" stroke="none"/>
+<text x="600" y="908.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600">Account holder</text>
+<rect x="18" y="959" width="1164" height="96" rx="10" fill="#ffffff" stroke="none"/>
+<rect x="32" y="973" width="216" height="68" rx="4" fill="#e5eef8" stroke="none"/>
+<rect x="32" y="973" width="8" height="68" rx="2" fill="#36618e" stroke="none"/>
+<text x="140" y="1012.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600">D2 Ledger</text>
+<path d="M250 1031 L490 1031" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<text x="370" y="1002.0" fill="#195d53" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">owned postings</text>
+<rect x="492" y="973" width="216" height="68" rx="16" fill="#c9f3e3" stroke="none"/>
+<text x="600" y="1012.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600">3 Analyse</text>
+<path d="M710 1031 L950 1031" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<text x="830" y="1002.0" fill="#195d53" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">insights</text>
+<rect x="952" y="973" width="216" height="68" rx="5" fill="#edf4f4" stroke="none"/>
+<text x="1060" y="1012.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600">Account holder</text>
+<rect x="18" y="1063" width="1164" height="96" rx="10" fill="#ffffff" stroke="none"/>
+<rect x="32" y="1077" width="216" height="68" rx="5" fill="#edf4f4" stroke="none"/>
+<text x="140" y="1116.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600">Account holder</text>
+<path d="M250 1135 L490 1135" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<text x="370" y="1106.0" fill="#195d53" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">income decisions</text>
+<rect x="492" y="1077" width="216" height="68" rx="16" fill="#c9f3e3" stroke="none"/>
+<text x="600" y="1116.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600">3 Analyse</text>
+<path d="M710 1135 L950 1135" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<text x="830" y="1106.0" fill="#195d53" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">rules and receipts</text>
+<rect x="952" y="1077" width="216" height="68" rx="4" fill="#e5eef8" stroke="none"/>
+<rect x="952" y="1077" width="8" height="68" rx="2" fill="#36618e" stroke="none"/>
+<text x="1060" y="1116.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600">D3 Decisions</text>
+<rect x="18" y="1167" width="1164" height="96" rx="10" fill="#ffffff" stroke="none"/>
+<rect x="32" y="1181" width="216" height="68" rx="4" fill="#e5eef8" stroke="none"/>
+<rect x="32" y="1181" width="8" height="68" rx="2" fill="#36618e" stroke="none"/>
+<text x="140" y="1220.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600">D3 Decisions</text>
+<path d="M250 1239 L490 1239" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<text x="370" y="1210.0" fill="#195d53" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">confirmed income</text>
+<rect x="492" y="1181" width="216" height="68" rx="16" fill="#c9f3e3" stroke="none"/>
+<text x="600" y="1220.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600">3 Analyse</text>
+<path d="M710 1239 L950 1239" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<text x="830" y="1210.0" fill="#195d53" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">monthly totals</text>
+<rect x="952" y="1181" width="216" height="68" rx="5" fill="#edf4f4" stroke="none"/>
+<text x="1060" y="1220.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600">4 Plan</text>
+<rect x="18" y="1271" width="1164" height="96" rx="10" fill="#ffffff" stroke="none"/>
+<rect x="32" y="1285" width="216" height="68" rx="5" fill="#edf4f4" stroke="none"/>
+<text x="140" y="1324.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600">Account holder</text>
+<path d="M250 1343 L490 1343" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<text x="370" y="1314.0" fill="#195d53" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">limits and schedules</text>
+<rect x="492" y="1285" width="216" height="68" rx="16" fill="#c9f3e3" stroke="none"/>
+<text x="600" y="1324.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600">4 Plan</text>
+<path d="M710 1343 L950 1343" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<text x="830" y="1314.0" fill="#195d53" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">plans and allocations</text>
+<rect x="952" y="1285" width="216" height="68" rx="4" fill="#e5eef8" stroke="none"/>
+<rect x="952" y="1285" width="8" height="68" rx="2" fill="#36618e" stroke="none"/>
+<text x="1060" y="1324.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600">D4 Planning</text>
+<rect x="18" y="1375" width="1164" height="96" rx="10" fill="#ffffff" stroke="none"/>
+<rect x="32" y="1389" width="216" height="68" rx="4" fill="#e5eef8" stroke="none"/>
+<rect x="32" y="1389" width="8" height="68" rx="2" fill="#36618e" stroke="none"/>
+<text x="140" y="1428.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600">D2 Ledger</text>
+<path d="M250 1447 L490 1447" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<text x="370" y="1418.0" fill="#195d53" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">owned postings</text>
+<rect x="492" y="1389" width="216" height="68" rx="16" fill="#c9f3e3" stroke="none"/>
+<text x="600" y="1428.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600">4 Plan</text>
+<path d="M710 1447 L950 1447" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<text x="830" y="1418.0" fill="#195d53" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">matches</text>
+<rect x="952" y="1389" width="216" height="68" rx="4" fill="#e5eef8" stroke="none"/>
+<rect x="952" y="1389" width="8" height="68" rx="2" fill="#36618e" stroke="none"/>
+<text x="1060" y="1428.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600">D4 Planning</text>
+<rect x="18" y="1479" width="1164" height="96" rx="10" fill="#ffffff" stroke="none"/>
+<rect x="32" y="1493" width="216" height="68" rx="4" fill="#e5eef8" stroke="none"/>
+<rect x="32" y="1493" width="8" height="68" rx="2" fill="#36618e" stroke="none"/>
+<text x="140" y="1532.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600">D2 Ledger</text>
+<path d="M250 1551 L490 1551" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<text x="370" y="1522.0" fill="#195d53" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">bank rows</text>
+<rect x="492" y="1493" width="216" height="68" rx="16" fill="#c9f3e3" stroke="none"/>
+<text x="600" y="1532.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600">5 Report and alert</text>
+<path d="M710 1551 L950 1551" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<text x="830" y="1522.0" fill="#195d53" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">exports and alerts</text>
+<rect x="952" y="1493" width="216" height="68" rx="5" fill="#edf4f4" stroke="none"/>
+<text x="1060" y="1532.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600">Account holder</text>
+<rect x="18" y="1583" width="1164" height="96" rx="10" fill="#ffffff" stroke="none"/>
+<rect x="32" y="1597" width="216" height="68" rx="4" fill="#e5eef8" stroke="none"/>
+<rect x="32" y="1597" width="8" height="68" rx="2" fill="#36618e" stroke="none"/>
+<text x="140" y="1636.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600">D3 Decisions</text>
+<path d="M250 1655 L490 1655" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<text x="370" y="1626.0" fill="#195d53" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">receipts and rules</text>
+<rect x="492" y="1597" width="216" height="68" rx="16" fill="#c9f3e3" stroke="none"/>
+<text x="600" y="1636.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600">5 Report and alert</text>
+<path d="M710 1655 L950 1655" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<text x="830" y="1626.0" fill="#195d53" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">event keys</text>
+<rect x="952" y="1597" width="216" height="68" rx="4" fill="#e5eef8" stroke="none"/>
+<rect x="952" y="1597" width="8" height="68" rx="2" fill="#36618e" stroke="none"/>
+<text x="1060" y="1636.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600">D5 Inbox</text>
+<rect x="18" y="1687" width="1164" height="96" rx="10" fill="#ffffff" stroke="none"/>
+<rect x="32" y="1701" width="216" height="68" rx="4" fill="#e5eef8" stroke="none"/>
+<rect x="32" y="1701" width="8" height="68" rx="2" fill="#36618e" stroke="none"/>
+<text x="140" y="1740.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600">D4 Planning</text>
+<path d="M250 1759 L490 1759" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<text x="370" y="1730.0" fill="#195d53" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">targets and plans</text>
+<rect x="492" y="1701" width="216" height="68" rx="16" fill="#c9f3e3" stroke="none"/>
+<text x="600" y="1740.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600">5 Report and alert</text>
+<path d="M710 1759 L950 1759" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<text x="830" y="1730.0" fill="#195d53" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">summaries</text>
+<rect x="952" y="1701" width="216" height="68" rx="5" fill="#edf4f4" stroke="none"/>
+<text x="1060" y="1740.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600">Account holder</text>
+<rect x="18" y="1791" width="1164" height="96" rx="10" fill="#ffffff" stroke="none"/>
+<rect x="32" y="1805" width="216" height="68" rx="4" fill="#e5eef8" stroke="none"/>
+<rect x="32" y="1805" width="8" height="68" rx="2" fill="#36618e" stroke="none"/>
+<text x="140" y="1844.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600">D5 Inbox</text>
+<path d="M250 1863 L490 1863" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<text x="370" y="1834.0" fill="#195d53" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">inbox state</text>
+<rect x="492" y="1805" width="216" height="68" rx="16" fill="#c9f3e3" stroke="none"/>
+<text x="600" y="1844.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600">5 Report and alert</text>
+<path d="M710 1863 L950 1863" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<text x="830" y="1834.0" fill="#195d53" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">unread counts</text>
+<rect x="952" y="1805" width="216" height="68" rx="5" fill="#edf4f4" stroke="none"/>
+<text x="1060" y="1844.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600">Account holder</text>
+<rect x="18" y="1895" width="1164" height="96" rx="10" fill="#ffffff" stroke="none"/>
+<rect x="32" y="1909" width="216" height="68" rx="5" fill="#edf4f4" stroke="none"/>
+<text x="140" y="1948.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600">Local operator</text>
+<path d="M250 1967 L490 1967" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<text x="370" y="1938.0" fill="#195d53" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">synthetic seed request</text>
+<rect x="492" y="1909" width="216" height="68" rx="16" fill="#c9f3e3" stroke="none"/>
+<text x="600" y="1948.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600">6 Demo</text>
+<path d="M710 1967 L950 1967" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<text x="830" y="1938.0" fill="#195d53" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">fixture status</text>
+<rect x="952" y="1909" width="216" height="68" rx="5" fill="#edf4f4" stroke="none"/>
+<text x="1060" y="1948.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600">Local operator</text>
+<rect x="18" y="1999" width="1164" height="96" rx="10" fill="#ffffff" stroke="none"/>
+<rect x="32" y="2013" width="216" height="68" rx="5" fill="#edf4f4" stroke="none"/>
+<text x="140" y="2052.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600">6 Demo</text>
+<path d="M250 2071 L490 2071" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<text x="370" y="2042.0" fill="#195d53" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">synthetic inputs</text>
+<rect x="492" y="2013" width="216" height="68" rx="16" fill="#c9f3e3" stroke="none"/>
+<text x="600" y="2052.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600">1 Identity</text>
+<rect x="18" y="2103" width="1164" height="96" rx="10" fill="#ffffff" stroke="none"/>
+<rect x="32" y="2117" width="216" height="68" rx="5" fill="#edf4f4" stroke="none"/>
+<text x="140" y="2156.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600">6 Demo</text>
+<path d="M250 2175 L490 2175" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<text x="370" y="2146.0" fill="#195d53" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">synthetic statements</text>
+<rect x="492" y="2117" width="216" height="68" rx="16" fill="#c9f3e3" stroke="none"/>
+<text x="600" y="2156.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600">2 Import</text>
+<rect x="18" y="2207" width="1164" height="96" rx="10" fill="#ffffff" stroke="none"/>
+<rect x="32" y="2221" width="216" height="68" rx="5" fill="#edf4f4" stroke="none"/>
+<text x="140" y="2260.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600">6 Demo</text>
+<path d="M250 2279 L490 2279" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<text x="370" y="2250.0" fill="#195d53" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">synthetic receipts</text>
+<rect x="492" y="2221" width="216" height="68" rx="16" fill="#c9f3e3" stroke="none"/>
+<text x="600" y="2260.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600">3 Analyse</text>
+<rect x="18" y="2311" width="1164" height="96" rx="10" fill="#ffffff" stroke="none"/>
+<rect x="32" y="2325" width="216" height="68" rx="5" fill="#edf4f4" stroke="none"/>
+<text x="140" y="2364.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600">6 Demo</text>
+<path d="M250 2383 L490 2383" stroke="#197565" stroke-width="1.8" marker-end="url(#end)" />
+<text x="370" y="2354.0" fill="#195d53" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="500">synthetic plans</text>
+<rect x="492" y="2325" width="216" height="68" rx="16" fill="#c9f3e3" stroke="none"/>
+<text x="600" y="2364.0" fill="#132d42" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600">4 Plan</text>
+</svg>

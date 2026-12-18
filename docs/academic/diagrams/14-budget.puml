@@ -1,0 +1,23 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #197565
+title Activity · monthly budget
+start
+:Choose month and inspect effective limits;
+:Read prior observed spending and confirmed income;
+if (Set a new limit?) then (yes)
+else (no)
+:Keep current plan;
+stop
+endif
+:Choose category, amount and monthly or series scope;
+if (Valid and available?) then (yes)
+else (no)
+:Correct input or edit existing limit;
+stop
+endif
+:Save under owner lock and recalculate usage;
+:Display remaining allowance and warnings;
+stop
+@enduml
